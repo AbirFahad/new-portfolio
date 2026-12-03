@@ -1,0 +1,19 @@
+/* Blog posts: the Blog page and the home page "From the blog" both read this list.
+   Newest first. To add this week's post, copy one { ... } block to the top of the list and change the words:
+   - title: the post's name
+   - date:  like 'Dec 2026'
+   - cat:   the group shown on the card and in the filter buttons
+   - img:   a picture in the images or img folder
+   - text:  one short line about the post
+   - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from blog/post-template.html */
+const POSTS = [
+  { title: 'Claude Design is coming', date: 'Nov 2026', cat: 'AI & tools',
+    img: 'img/posts/post-claude-600.jpg', text: 'From a text tool to a full creative workspace.',
+    link: 'https://www.linkedin.com/in/abdullah-al-fahad1/recent-activity/all/' },
+  { title: 'Inside Mahtab Flexible Printing', date: 'Oct 2026', cat: 'Factory visit',
+    img: 'images/thumbs/mahtab.jpg', text: 'A foil quality visit that became a process lesson.',
+    link: 'https://www.linkedin.com/in/abdullah-al-fahad1/recent-activity/all/' },
+  { title: 'Foil making, A to Z at KR Flexipack', date: 'Oct 2026', cat: 'Factory visit',
+    img: 'images/thumbs/KR_Flexpack_factory_floor_process_flowchart.jpeg', text: 'What no classroom or ERP screen can replace.',
+    link: 'https://www.linkedin.com/in/abdullah-al-fahad1/recent-activity/all/' },
+];

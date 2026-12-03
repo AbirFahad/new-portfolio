@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Abdullah Al Fahad</title>
+<meta name="description" content="Photos from factory visits, events and work by Abdullah Al Fahad.">
+<meta name="theme-color" content="#141414">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery · Abdullah Al Fahad">
+<meta property="og:description" content="Photos from factory visits, events and work by Abdullah Al Fahad.">
+<meta property="og:image" content="images/headshot.jpg">
+<link rel="icon" href="favicon.ico?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Loader: blinking "AF." over a red counter 0 to 100, then three panels slide up one after another to open the page -->
+<div class="loader" id="loader" aria-hidden="true"><span class="ld-cols"><i></i><i></i><i></i></span><div class="ld"><b class="ld-logo">AF<span>.</span></b><span id="loader-n">0</span></div><i></i></div>
+
+<!-- Red reading bar along the top -->
+<div class="topbar" id="topbar"></div>
+
+<!-- Menu: full bar on computers, small drop-down card on phones -->
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Abdullah Al Fahad, home">AF</a>
+  <nav class="links" id="menu" aria-label="Main">
+    <a class="link" href="index.html">Home +</a>
+    <a class="link" href="experience.html">Experience +</a>
+    <a class="link" href="certificates.html">Certificates +</a>
+    <a class="link" href="projects.html">Projects +</a>
+    <a class="link" href="blog.html">Blog +</a>
+    <a class="link active" href="gallery.html" aria-current="page">Gallery +</a>
+    <a class="link" href="contact.html">Get in Touch +</a>
+  </nav>
+  <div class="nav-social">
+    <a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:abirfahad2003@gmail.com">Email</a>
+    <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+  </div>
+  <button class="theme" id="theme" aria-label="Switch to light mode"><span aria-hidden="true">☀</span></button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- Page header: giant sliding word behind, red pill, title that drops in letter by letter -->
+<header class="phead">
+  <span class="ghost-word slide" aria-hidden="true">Moments</span>
+  <span class="tag reveal">Gallery</span>
+  <h1 class="ptitle" data-split>Moments along the way.</h1>
+  <p class="crumbs reveal"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Gallery</span></p>
+  <p class="sub reveal">Work, factory floors, events and the days in between. Tap a photo to open it.</p>
+  <div class="filters reveal" role="group" aria-label="Show photos">
+    <button class="on" data-f="all" aria-pressed="true">All</button>
+    <button data-f="work" aria-pressed="false">Work</button>
+    <button data-f="factory" aria-pressed="false">Factory</button>
+    <button data-f="events" aria-pressed="false">Events</button>
+    <button data-f="life" aria-pressed="false">Life</button>
+  </div>
+</header>
+
+<!-- Photo wall: columns of different heights (js part 14 filters, part 16 opens the big view) -->
+<section class="g-sec">
+  <div class="g-wall" id="g-wall">
+    <button class="g-item reveal" type="button" data-cat="factory" data-full="images/mahtab.jpg" data-date="October 2026" data-place="Singair, Manikganj">
+      <img src="images/thumbs/mahtab.jpg" srcset="images/thumbs/mahtab.jpg 600w, images/mahtab.jpg 1280w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Mahtab Flexible Printing Ltd. · Foil Factory" width="1280" height="960" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Factory</small><b>Mahtab Flexible Printing Ltd. · Foil Factory</b><span class="g-meta"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> October 2026</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path pathLength="1" d="M12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6"/></svg> Singair, Manikganj</span></span></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/TEDxDhanmondi_orientation_July_2025_speaking.jpg" data-date="July 2025" data-place="">
+      <img src="images/thumbs/TEDxDhanmondi_orientation_July_2025_speaking.jpg" srcset="images/thumbs/TEDxDhanmondi_orientation_July_2025_speaking.jpg 600w, images/TEDxDhanmondi_orientation_July_2025_speaking.jpg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Speaking at the TEDxDhanmondi orientation" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Speaking at the TEDxDhanmondi orientation</b><span class="g-meta"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> July 2025</span></span></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="factory" data-full="images/Biscuit_production_line_conveyor.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Biscuit_production_line_conveyor.jpeg" srcset="images/thumbs/Biscuit_production_line_conveyor.jpeg 600w, images/Biscuit_production_line_conveyor.jpeg 1050w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Biscuit production line" width="1050" height="1400" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Factory</small><b>Biscuit production line</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Bizz_Master_Ad_Maker_1st_Runner_Up.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Bizz_Master_Ad_Maker_1st_Runner_Up.jpeg" srcset="images/thumbs/Bizz_Master_Ad_Maker_1st_Runner_Up.jpeg 600w, images/Bizz_Master_Ad_Maker_1st_Runner_Up.jpeg 1051w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Bizz Masters Ad Maker · 1st Runner-up" width="1051" height="1401" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Bizz Masters Ad Maker · 1st Runner-up</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="work" data-full="images/Pathao_office_sign_portrait.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Pathao_office_sign_portrait.jpeg" srcset="images/thumbs/Pathao_office_sign_portrait.jpeg 600w, images/Pathao_office_sign_portrait.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="At the Pathao office" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Work</small><b>At the Pathao office</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="life" data-full="images/Selfie_drinking_coffee_at_cafe.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Selfie_drinking_coffee_at_cafe.jpeg" srcset="images/thumbs/Selfie_drinking_coffee_at_cafe.jpeg 600w, images/Selfie_drinking_coffee_at_cafe.jpeg 787w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Coffee break" width="787" height="1399" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Life</small><b>Coffee break</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Rotary_Installation_Ceremony_Dhaka_Dynamic_group.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Rotary_Installation_Ceremony_Dhaka_Dynamic_group.jpeg" srcset="images/thumbs/Rotary_Installation_Ceremony_Dhaka_Dynamic_group.jpeg 600w, images/Rotary_Installation_Ceremony_Dhaka_Dynamic_group.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Installation Ceremony · Dhaka Dynamic" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Installation Ceremony · Dhaka Dynamic</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="factory" data-full="images/KR_Flexpack_factory_floor_process_flowchart.jpeg" data-date="October 2026" data-place="Sitakunda, Chattogram">
+      <img src="images/thumbs/KR_Flexpack_factory_floor_process_flowchart.jpeg" srcset="images/thumbs/KR_Flexpack_factory_floor_process_flowchart.jpeg 600w, images/KR_Flexpack_factory_floor_process_flowchart.jpeg 1050w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="KR Flexipack · production process flowchart" width="1050" height="1400" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Factory</small><b>KR Flexipack · production process flowchart</b><span class="g-meta"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> October 2026</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path pathLength="1" d="M12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6"/></svg> Sitakunda, Chattogram</span></span></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="work" data-full="images/Creative_IT_Institute_team_group_photo.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Creative_IT_Institute_team_group_photo.jpeg" srcset="images/thumbs/Creative_IT_Institute_team_group_photo.jpeg 600w, images/Creative_IT_Institute_team_group_photo.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Team photo · Creative IT Institute" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Work</small><b>Team photo · Creative IT Institute</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Hult_Prize_OnCampus_Video_Editor_plaque.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Hult_Prize_OnCampus_Video_Editor_plaque.jpeg" srcset="images/thumbs/Hult_Prize_OnCampus_Video_Editor_plaque.jpeg 600w, images/Hult_Prize_OnCampus_Video_Editor_plaque.jpeg 787w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Hult Prize OnCampus · Video Editor plaque" width="787" height="1399" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Hult Prize OnCampus · Video Editor plaque</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="work" data-full="images/At_the_office_15_Oct_2026.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/At_the_office_15_Oct_2026.jpeg" srcset="images/thumbs/At_the_office_15_Oct_2026.jpeg 600w, images/At_the_office_15_Oct_2026.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="At the office" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Work</small><b>At the office</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="life" data-full="images/Portrait_black_shirt_calligraphy_wall.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Portrait_black_shirt_calligraphy_wall.jpeg" srcset="images/thumbs/Portrait_black_shirt_calligraphy_wall.jpeg 600w, images/Portrait_black_shirt_calligraphy_wall.jpeg 1051w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="By the calligraphy wall" width="1051" height="1401" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Life</small><b>By the calligraphy wall</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Bizz_Master_Season1_booth_camp_BUBT_Business_Club.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Bizz_Master_Season1_booth_camp_BUBT_Business_Club.jpeg" srcset="images/thumbs/Bizz_Master_Season1_booth_camp_BUBT_Business_Club.jpeg 600w, images/Bizz_Master_Season1_booth_camp_BUBT_Business_Club.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Bizz Masters Season 1 booth camp · BUBT Business Club" width="1400" height="788" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Bizz Masters Season 1 booth camp · BUBT Business Club</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="factory" data-full="images/Selfie_in_factory_with_hairnet.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Selfie_in_factory_with_hairnet.jpeg" srcset="images/thumbs/Selfie_in_factory_with_hairnet.jpeg 600w, images/Selfie_in_factory_with_hairnet.jpeg 1050w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="On the production floor" width="1050" height="1400" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Factory</small><b>On the production floor</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Rotaract_Dhaka_Dynamic_regular_meeting_President_Secretary.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Rotaract_Dhaka_Dynamic_regular_meeting_President_Secretary.jpeg" srcset="images/thumbs/Rotaract_Dhaka_Dynamic_regular_meeting_President_Secretary.jpeg 600w, images/Rotaract_Dhaka_Dynamic_regular_meeting_President_Secretary.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Regular meeting · Rotaract Club of Dhaka Dynamic" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Regular meeting · Rotaract Club of Dhaka Dynamic</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/ISCEA_certificate_folder_at_Mind_Mapper.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/ISCEA_certificate_folder_at_Mind_Mapper.jpeg" srcset="images/thumbs/ISCEA_certificate_folder_at_Mind_Mapper.jpeg 600w, images/ISCEA_certificate_folder_at_Mind_Mapper.jpeg 1050w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="ISCEA certificate at Mind Mapper" width="1050" height="1400" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>ISCEA certificate at Mind Mapper</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="work" data-full="images/Pathao_team_photo_with_Artisan_gift_bag.jpg" data-date="" data-place="">
+      <img src="images/thumbs/Pathao_team_photo_with_Artisan_gift_bag.jpg" srcset="images/thumbs/Pathao_team_photo_with_Artisan_gift_bag.jpg 600w, images/Pathao_team_photo_with_Artisan_gift_bag.jpg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="With the Pathao team" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Work</small><b>With the Pathao team</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/TEDx_Dhanmondi_sign_portrait.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/TEDx_Dhanmondi_sign_portrait.jpeg" srcset="images/thumbs/TEDx_Dhanmondi_sign_portrait.jpeg 600w, images/TEDx_Dhanmondi_sign_portrait.jpeg 1071w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="TEDx Dhanmondi" width="1071" height="1428" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>TEDx Dhanmondi</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/AI_in_Digital_Marketing_registration_booth.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/AI_in_Digital_Marketing_registration_booth.jpeg" srcset="images/thumbs/AI_in_Digital_Marketing_registration_booth.jpeg 600w, images/AI_in_Digital_Marketing_registration_booth.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="AI in Digital Marketing · registration booth" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>AI in Digital Marketing · registration booth</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Rotaract_End_Polio_Now_tshirt_portrait.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Rotaract_End_Polio_Now_tshirt_portrait.jpeg" srcset="images/thumbs/Rotaract_End_Polio_Now_tshirt_portrait.jpeg 600w, images/Rotaract_End_Polio_Now_tshirt_portrait.jpeg 864w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="End Polio Now · Rotaract" width="864" height="1152" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>End Polio Now · Rotaract</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="factory" data-full="images/Selfie_outside_factory_building_at_night.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Selfie_outside_factory_building_at_night.jpeg" srcset="images/thumbs/Selfie_outside_factory_building_at_night.jpeg 600w, images/Selfie_outside_factory_building_at_night.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Outside the factory at night" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Factory</small><b>Outside the factory at night</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="work" data-full="images/BUBT_internship_report_Dept_of_Marketing.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/BUBT_internship_report_Dept_of_Marketing.jpeg" srcset="images/thumbs/BUBT_internship_report_Dept_of_Marketing.jpeg 600w, images/BUBT_internship_report_Dept_of_Marketing.jpeg 1050w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Internship report · Dept. of Marketing, BUBT" width="1050" height="1400" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Work</small><b>Internship report · Dept. of Marketing, BUBT</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="work" data-full="images/Team_group_photo_in_conference_room.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Team_group_photo_in_conference_room.jpeg" srcset="images/thumbs/Team_group_photo_in_conference_room.jpeg 600w, images/Team_group_photo_in_conference_room.jpeg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Team photo in the conference room" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Work</small><b>Team photo in the conference room</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Holding_two_Certificates_of_Achievement.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Holding_two_Certificates_of_Achievement.jpeg" srcset="images/thumbs/Holding_two_Certificates_of_Achievement.jpeg 600w, images/Holding_two_Certificates_of_Achievement.jpeg 961w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Two Certificates of Achievement" width="961" height="1281" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Two Certificates of Achievement</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="work" data-full="images/Creative_IT_Institute_street_outreach_with_students.jpg" data-date="" data-place="">
+      <img src="images/thumbs/Creative_IT_Institute_street_outreach_with_students.jpg" srcset="images/thumbs/Creative_IT_Institute_street_outreach_with_students.jpg 600w, images/Creative_IT_Institute_street_outreach_with_students.jpg 696w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Street outreach with students · Creative IT Institute" width="696" height="928" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Work</small><b>Street outreach with students · Creative IT Institute</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="life" data-full="images/BUBT_class_project_team_with_WASH_board.jpg" data-date="" data-place="">
+      <img src="images/thumbs/BUBT_class_project_team_with_WASH_board.jpg" srcset="images/thumbs/BUBT_class_project_team_with_WASH_board.jpg 600w, images/BUBT_class_project_team_with_WASH_board.jpg 1400w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Class project team · BUBT" width="1400" height="1050" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Life</small><b>Class project team · BUBT</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Rotaract_conference_BMA_Auditorium_28_Feb_with_award.jpeg" data-date="28 February" data-place="BMA Auditorium">
+      <img src="images/thumbs/Rotaract_conference_BMA_Auditorium_28_Feb_with_award.jpeg" srcset="images/thumbs/Rotaract_conference_BMA_Auditorium_28_Feb_with_award.jpeg 600w, images/Rotaract_conference_BMA_Auditorium_28_Feb_with_award.jpeg 1050w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Rotaract conference, with an award" width="1050" height="1400" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Rotaract conference, with an award</b><span class="g-meta"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> 28 February</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path pathLength="1" d="M12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6"/></svg> BMA Auditorium</span></span></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Microsoft_event_with_speaker.jpg" data-date="" data-place="">
+      <img src="images/thumbs/Microsoft_event_with_speaker.jpg" srcset="images/thumbs/Microsoft_event_with_speaker.jpg 600w, images/Microsoft_event_with_speaker.jpg 1050w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Microsoft event, with the speaker" width="1050" height="1400" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Microsoft event, with the speaker</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/Portrait_at_Installation_Ceremony_Board_of_Directors_backdrop.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/Portrait_at_Installation_Ceremony_Board_of_Directors_backdrop.jpeg" srcset="images/thumbs/Portrait_at_Installation_Ceremony_Board_of_Directors_backdrop.jpeg 600w, images/Portrait_at_Installation_Ceremony_Board_of_Directors_backdrop.jpeg 1050w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="At the Installation Ceremony" width="1050" height="1400" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>At the Installation Ceremony</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="events" data-full="images/BUBT_Business_Club_appreciation_crest_Bizz_Master.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/BUBT_Business_Club_appreciation_crest_Bizz_Master.jpeg" srcset="images/thumbs/BUBT_Business_Club_appreciation_crest_Bizz_Master.jpeg 600w, images/BUBT_Business_Club_appreciation_crest_Bizz_Master.jpeg 1051w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="Appreciation crest · BUBT Business Club, Bizz Masters" width="1051" height="1401" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Events</small><b>Appreciation crest · BUBT Business Club, Bizz Masters</b></span>
+    </button>
+    <button class="g-item reveal" type="button" data-cat="life" data-full="images/With_friend_in_blazer_and_ID_cards.jpeg" data-date="" data-place="">
+      <img src="images/thumbs/With_friend_in_blazer_and_ID_cards.jpeg" srcset="images/thumbs/With_friend_in_blazer_and_ID_cards.jpeg 600w, images/With_friend_in_blazer_and_ID_cards.jpeg 1051w" sizes="(max-width:600px) 50vw, (max-width:1050px) 33vw, 300px" alt="With a friend, ID cards on" width="1051" height="1401" loading="lazy" decoding="async">
+      <span class="g-cap"><small>Life</small><b>With a friend, ID cards on</b></span>
+    </button>
+  </div>
+</section>
+
+<!-- Big photo view (lightbox) -->
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <figure><img id="lb-img" alt=""><figcaption><b id="lb-cap"></b><span id="lb-meta"></span><small id="lb-n"></small></figcaption></figure>
+  <button class="lb-x" id="lb-x" aria-label="Close">✕</button>
+  <button class="fcar-btn lb-prev" id="lb-prev" aria-label="Previous photo">←</button>
+  <button class="fcar-btn lb-next" id="lb-next" aria-label="Next photo">→</button>
+</dialog>
+</main>
+
+<!-- Footer (same on every page): SCM Daily Drop sign-up (js part 20), icons + links, 4 facts -->
+<footer class="ft2">
+  <svg class="loop l-right" viewBox="0 0 640 900" aria-hidden="true"><path pathLength="1" d="M560 60C360-20 140 120 220 300C300 480 560 470 500 640C440 810 160 820 120 680C80 540 300 520 420 620C520 700 560 820 600 880"/></svg>
+  <div class="ft-cta">
+    <span class="tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path pathLength="1" d="M3.3 7 12 12l8.7-5"/><path pathLength="1" d="M12 22V12"/><path pathLength="1" d="M7.5 4.27l9 5.15"/></svg> Newsletter · Sun · Tue · Thu</span>
+    <p class="ft-big">SCM Daily Drop.</p>
+    <div class="ft-row">
+      <p class="glow-word" aria-hidden="true">Join free!</p>
+      <!-- Sign-up goes to Kit (kit.com). Form 10276311 = SCM Daily Drop. -->
+      <form class="mailbox" action="https://app.kit.com/forms/10276311/subscriptions" method="post" data-subject="Subscribe me to SCM Daily Drop" novalidate>
+        <input type="email" name="email_address" placeholder="Enter your email address" aria-label="Your email address" autocomplete="email" required>
+        <button class="mb-btn" type="submit">Send</button>
+      </form>
+    </div>
+    <p class="mb-msg" role="status"></p>
+    <p class="news-sub">Supply chain, explained like a friend would. A free 4-minute read.</p>
+  </div>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-icons">
+        <a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="mailto:abirfahad2003@gmail.com" aria-label="Email">@</a>
+        <a href="cv.pdf" target="_blank" rel="noopener" aria-label="CV">CV</a>
+      </div>
+      <nav class="ft-nav" aria-label="Footer">
+        <a href="index.html">Home</a><a href="experience.html">Experience</a><a href="certificates.html">Certificates</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="gallery.html">Gallery</a><a href="contact.html">Get in Touch</a>
+      </nav>
+    </div>
+    <ul class="facts">
+      <li><b>Dhaka, Bangladesh</b><span>Where I'm based</span></li>
+      <li><b>abirfahad2003@gmail.com</b><span>Email me through</span></li>
+      <li><b id="clock">--:--</b><span>Dhaka time right now</span></li>
+      <li><b>Open to ideas &amp; collabs</b><span>My status</span></li>
+    </ul>
+  </div>
+  <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
