@@ -84,7 +84,7 @@ html.light .tag{background:#c42a19}
 .ic path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.65,0,.35,1)}
 .ic path:nth-child(2){transition-delay:.08s}.ic path:nth-child(3){transition-delay:.16s}.ic path:nth-child(n+4){transition-delay:.24s}
 .reveal:not(.in) .ic path{stroke-dashoffset:1;transition:none}
-:is(.win,.tile,.hl,.ct-card,.track-steps li,.ct-chips li,.vi-group,.pj):hover .ic path{animation:ic-draw .55s cubic-bezier(.65,0,.35,1)}
+:is(.win,.tile,.hl,.ct-card,.track-steps li,.ct-chips li,.vi-group,.pj,.mail,.cv):hover .ic path{animation:ic-draw .55s cubic-bezier(.65,0,.35,1)}
 @keyframes ic-draw{from{stroke-dashoffset:1}}
 .sub{color:var(--mu);margin:0 auto;max-width:480px}
 .ghost-word{position:absolute;top:40px;left:0;z-index:0;white-space:nowrap;font-weight:800;font-size:clamp(80px,17vw,240px);line-height:1;color:var(--tx);opacity:.045;pointer-events:none;user-select:none;will-change:transform}
@@ -237,8 +237,17 @@ html.light .map iframe{filter:grayscale(1) contrast(.95);opacity:.7}
 .mail{display:flex;flex-direction:column;justify-content:flex-end}
 .mail span{font-size:13px;color:var(--mu)}
 .mail strong{font-size:15px;word-break:break-all}
-.mail i{position:absolute;top:20px;right:22px;font-style:normal;font-size:22px;color:var(--ac);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-.mail:hover i{transform:translate(5px,-5px) scale(1.2)}
+/* round icons in the Email and Resume boxes: glow red, and move on hover (envelope flies up, download arrow bounces) */
+.bx-ic{position:absolute;display:grid;place-items:center;border-radius:50%;font-style:normal;color:var(--ac);transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,box-shadow .3s}
+.bx-ic .ic{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ac) 70%,transparent))}
+.mail{padding-right:86px}
+.mail .bx-ic{right:18px;top:50%;width:58px;height:58px;margin-top:-29px;font-size:26px;background:color-mix(in srgb,var(--ac) 12%,var(--bg3));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.mail:hover .bx-ic{transform:translate(4px,-6px) rotate(-10deg) scale(1.12);box-shadow:0 10px 30px color-mix(in srgb,var(--ac) 40%,transparent)}
+.cv{padding-right:100px}
+.cv .bx-ic{right:20px;top:50%;width:66px;height:66px;margin-top:-33px;font-size:28px;background:color-mix(in srgb,var(--bg) 8%,transparent);border:1px solid color-mix(in srgb,var(--bg) 12%,transparent)}
+.cv:hover .bx-ic{color:#fff;background:rgb(255 255 255 / .16);border-color:rgb(255 255 255 / .3);transform:scale(1.1)}
+.cv:hover .bx-ic .ic{filter:drop-shadow(0 0 8px rgb(255 255 255 / .6));animation:cv-drop .9s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes cv-drop{40%{transform:translateY(5px)}}
 /* red strip: words slide past, fading out at both ends */
 .redpill{background:var(--ac);border-color:var(--ac);color:#fff;display:flex;align-items:center;padding:0;min-height:96px;box-shadow:inset 0 0 30px rgb(0 0 0 / .25)}
 .marquee{white-space:nowrap;overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
@@ -482,7 +491,10 @@ img.missing{background:var(--ln);min-height:120px;color:transparent}
   .box{padding:20px;border-radius:18px}
   .map{min-height:190px}
   .redpill{min-height:72px}
-  .cv{gap:18px}
+  .cv{gap:18px;padding-right:86px}
+  .mail{padding-right:76px}
+  .mail .bx-ic{right:14px;width:50px;height:50px;margin-top:-25px;font-size:22px}
+  .cv .bx-ic{right:16px;width:56px;height:56px;margin-top:-28px;font-size:24px}
   .tline{padding-left:26px}
   .tline li{padding:8px 10px}
   .tline li::before{left:-24px;top:13px}
