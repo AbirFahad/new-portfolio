@@ -174,7 +174,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const pline = document.createElementNS(NS, 'svg'), ppath = document.createElementNS(NS, 'path');
 pline.setAttribute('class', 'pageline'); pline.setAttribute('aria-hidden', 'true');
 ppath.setAttribute('pathLength', '1'); pline.append(ppath);
-let lineW = 0, lineH = 0;
+let lineW = 0, lineH = 0, lineStart = 0;
 function shapeLine() {
   const W = document.documentElement.clientWidth;
   pline.style.height = '0';
@@ -183,8 +183,21 @@ function shapeLine() {
   if (W === lineW && H === lineH) return;
   lineW = W; lineH = H;
   pline.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  const n = Math.max(2, Math.round(H / Math.max(900, innerHeight * 1.2))), s = H / n, f = Math.round;
-  let x = -W * .15, y = s * .2, d = 'M' + f(x) + ' ' + f(y);
+  const f = Math.round, pic = document.querySelector('.hero-pic img');
+  let x = -W * .15, y = H * .05, d = 'M' + f(x) + ' ' + f(y), ring = 0;
+  if (pic) {
+    // start hidden behind the photo, wrap a wide loop around the head, then head off down the page
+    const r = pic.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + scrollY + r.height * .32;
+    const R = r.width * .46, k = R * .55, low = r.top + scrollY + r.height * .85;
+    x = cx - R * 1.2; y = low + R * .9;
+    d = 'M' + f(cx + R * .3) + ' ' + f(low)
+      + ' C' + f(cx - R * .3) + ' ' + f(low) + ' ' + f(cx - R) + ' ' + f(cy + k * 1.6) + ' ' + f(cx - R) + ' ' + f(cy)
+      + ' C' + f(cx - R) + ' ' + f(cy - k) + ' ' + f(cx - k) + ' ' + f(cy - R) + ' ' + f(cx) + ' ' + f(cy - R)
+      + ' C' + f(cx + k) + ' ' + f(cy - R) + ' ' + f(cx + R) + ' ' + f(cy - k) + ' ' + f(cx + R) + ' ' + f(cy)
+      + ' C' + f(cx + R) + ' ' + f(cy + k * 2.4) + ' ' + f(cx - R * .4) + ' ' + f(low) + ' ' + f(x) + ' ' + f(y);
+    ppath.setAttribute('d', d); ring = ppath.getTotalLength();
+  }
+  const n = Math.max(2, Math.round((H - y) / Math.max(900, innerHeight * 1.2))), s = (H - y) / n;
   for (let k = 0; k < n; k++) {
     // each swing crosses the page; the last one leaves off the right edge
     const last = k === n - 1, nx = last ? W * 1.2 : (k % 2 ? W * .15 : W * .85), ny = last ? H - s * .15 : y + s;
@@ -197,6 +210,7 @@ function shapeLine() {
     x = nx; y = ny;
   }
   ppath.setAttribute('d', d);
+  lineStart = ring ? ring / ppath.getTotalLength() : innerHeight * .7 / H;
 }
 if (document.querySelector('main')) {
   document.body.append(pline);
@@ -206,7 +220,7 @@ if (document.querySelector('main')) {
 }
 function draw() {
   if (lineH) {
-    const max = Math.max(1, lineH - innerHeight), start = innerHeight * .7 / lineH;
+    const max = Math.max(1, lineH - innerHeight), start = lineStart;
     ppath.style.strokeDashoffset = calm ? 0 : 1 - Math.min(1, start + (1 - start) * scrollY / max);
   }
   heads.forEach(h => {

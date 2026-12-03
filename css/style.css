@@ -72,7 +72,8 @@ html.light::after{opacity:.05}
 @keyframes grain{20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}}
 /* one long red line from the top of the page to the bottom, behind everything; it draws itself as you scroll (js part 8b) */
 .pageline{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;fill:none;stroke:var(--ac);stroke-width:46;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
-.pageline path{stroke-dasharray:1;stroke-dashoffset:1}
+.pageline path{stroke-dasharray:1;stroke-dashoffset:1;animation:line-in 2.2s cubic-bezier(.65,0,.35,1) .6s backwards}
+@keyframes line-in{from{stroke-dashoffset:1}}
 /* section headings fill from faint to white-and-red as they scroll into view (js part 8b) */
 .head h2{color:color-mix(in srgb,var(--tx) 16%,transparent);background:linear-gradient(90deg,var(--tx) 55%,var(--ac)) 0 0/var(--f,0%) 100% no-repeat;-webkit-background-clip:text;background-clip:text}
 .head{position:relative;z-index:2;text-align:center;margin-bottom:56px}
@@ -235,13 +236,14 @@ html.light .map iframe{filter:grayscale(1) contrast(.95);opacity:.7}
 .map a{font-size:13px;font-weight:700;color:var(--ac);text-decoration:none}
 .map a:hover{text-decoration:underline}
 .mail{display:flex;flex-direction:column;justify-content:flex-end}
-.mail span{font-size:13px;color:var(--mu)}
-.mail strong{font-size:15px;word-break:break-all}
+.mail{gap:6px}
+.mail span{font-size:14px;color:var(--mu)}
+.mail strong{font-size:clamp(17px,1.9vw,26px);font-weight:700;word-break:break-all}
 /* round icons in the Email and Resume boxes: glow red, and move on hover (envelope flies up, download arrow bounces) */
 .bx-ic{position:absolute;display:grid;place-items:center;border-radius:50%;font-style:normal;color:var(--ac);transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,box-shadow .3s}
 .bx-ic .ic{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ac) 70%,transparent))}
-.mail{padding-right:86px}
-.mail .bx-ic{right:18px;top:50%;width:58px;height:58px;margin-top:-29px;font-size:26px;background:color-mix(in srgb,var(--ac) 12%,var(--bg3));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.mail{padding-right:100px}
+.mail .bx-ic{right:22px;top:50%;width:68px;height:68px;margin-top:-34px;font-size:30px;background:color-mix(in srgb,var(--ac) 12%,var(--bg3));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
 .mail:hover .bx-ic{transform:translate(4px,-6px) rotate(-10deg) scale(1.12);box-shadow:0 10px 30px color-mix(in srgb,var(--ac) 40%,transparent)}
 .cv{padding-right:100px}
 .cv .bx-ic{right:20px;top:50%;width:66px;height:66px;margin-top:-33px;font-size:28px;background:color-mix(in srgb,var(--bg) 8%,transparent);border:1px solid color-mix(in srgb,var(--bg) 12%,transparent)}
@@ -492,8 +494,10 @@ img.missing{background:var(--ln);min-height:120px;color:transparent}
   .map{min-height:190px}
   .redpill{min-height:72px}
   .cv{gap:18px;padding-right:86px}
-  .mail{padding-right:76px}
-  .mail .bx-ic{right:14px;width:50px;height:50px;margin-top:-25px;font-size:22px}
+  /* phone: icon in the top corner, address gets the full width below it */
+  .mail{padding-right:20px;gap:22px}
+  .mail .bx-ic{right:16px;top:16px;width:44px;height:44px;margin-top:0;font-size:20px}
+  .mail strong{font-size:clamp(15px,4.6vw,19px)}
   .cv .bx-ic{right:16px;width:56px;height:56px;margin-top:-28px;font-size:24px}
   .tline{padding-left:26px}
   .tline li{padding:8px 10px}
