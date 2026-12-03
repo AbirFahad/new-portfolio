@@ -76,13 +76,18 @@ html.light::after{opacity:.05}
 /* section headings fill from faint to white-and-red as they scroll into view (js part 8b) */
 /* Section titles: fill in as you scroll, then a warm light sweeps across them, they glow softly, and a bar grows underneath */
 .head h2{position:relative;color:color-mix(in srgb,var(--tx) 16%,transparent);background:linear-gradient(110deg,transparent 42%,color-mix(in srgb,var(--ac2),#fff 45%) 50%,transparent 58%) 0 0/300% 100% no-repeat,linear-gradient(90deg,var(--tx) 45%,var(--ac) 80%,var(--ac2)) 0 0/var(--f,0%) 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:h2-shine 4.5s cubic-bezier(.6,0,.3,1) infinite,h2-glow 3s ease-in-out infinite alternate}
-.head h2::after{content:"";position:absolute;left:50%;bottom:-12px;height:4px;width:calc(var(--f,0%) * .3);translate:-50% 0;border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac)) 0 0/200% 100%;animation:h2-bar 2.5s linear infinite}
+.head h2::after{content:"";position:absolute;left:50%;bottom:-8px;height:4px;width:calc(var(--f,0%) * .3);translate:-50% 0;border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac)) 0 0/200% 100%;animation:h2-bar 2.5s linear infinite}
 .head h2.rest,.head h2.rest::after{animation-play-state:paused}
+/* Hover a title: it lifts a little, the light sweeps faster, the glow gets stronger and the bar stretches out */
+.head h2{transition:scale .4s cubic-bezier(.3,1.6,.5,1)}
+.head h2::after{transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.head h2:hover{scale:1.04;animation-duration:1.3s,.7s}
+.head h2:hover::after{width:calc(var(--f,0%) * .7);animation-duration:.8s}
 @keyframes h2-shine{0%,35%{background-position:100% 0,0 0}100%{background-position:0 0,0 0}}
 @keyframes h2-glow{from{filter:drop-shadow(0 0 0 transparent)}to{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--ac) 40%,transparent))}}
 @keyframes h2-bar{to{background-position:-200% 0}}
 .head{position:relative;z-index:2;text-align:center;margin-bottom:56px}
-.head h2{font-size:clamp(34px,6vw,64px);margin:18px 0 8px}
+.head h2{font-size:clamp(34px,6vw,64px);margin:18px 0 18px}
 .tag{display:inline-block;padding:7px 16px;border-radius:99px;background:#c42a19;color:#fff;font-size:13px;font-weight:700}
 html.light .tag{background:#c42a19}
 /* line icons (replace emojis): each stroke draws itself in when its card appears, and redraws on hover */
@@ -994,4 +999,5 @@ html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
   .ic path{stroke-dashoffset:0!important}
   .head h2{--f:100%!important}
   .head h2,.head h2::after{animation:none}
+  .head h2:hover{scale:none}
 }
