@@ -62,27 +62,36 @@ if (loader) {
   }
 }
 
-/* 5. Typing roles under the name (the roles live here) */
+/* 5. Roles under the name flip like an airport departures board: the letters shuffle, then settle one by one, left to right */
 const roles = ['Supply Chain Executive', 'S&OP + Demand Planner', 'AI + Vibe Coder', 'Import & LC Nerd', 'Excel + Power BI Builder'];
 const typed = $('typed');
 if (typed) {
   if (calm) typed.textContent = roles[0];
   else {
-    let r = 0, c = 0, back = false;
-    (function type() {
-      const word = roles[r];
-      c += back ? -1 : 1;
-      typed.textContent = word.slice(0, c);
-      let wait = back ? 40 : 85;
-      if (!back && c === word.length) { back = true; wait = 1600; }
-      else if (back && c === 0) { back = false; r = (r + 1) % roles.length; wait = 350; }
-      setTimeout(type, wait);
+    const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&+', esc = c => c === '&' ? '&amp;' : c;
+    let r = 0;
+    (function flip() {
+      const from = typed.textContent, to = roles[r], n = Math.max(from.length, to.length);
+      // each letter gets its own moment to settle; until then it shows random gold letters
+      const done = [...Array(n)].map((_, i) => 4 + i * 1.6 + Math.random() * 4 | 0);
+      let f = 0;
+      (function frame() {
+        let html = '';
+        for (let i = 0; i < n; i++) {
+          if (f >= done[i]) html += esc(to[i] || '');
+          else if ((from[i] || to[i]) === ' ' && f < done[i] / 2) html += ' ';
+          else html += '<b>' + ABC[Math.random() * ABC.length | 0] + '</b>';
+        }
+        typed.innerHTML = html.replace(/\s+$/, '');
+        if (++f <= Math.max(...done)) setTimeout(frame, 45);
+        else { typed.textContent = to; r = (r + 1) % roles.length; setTimeout(flip, 2600); }
+      })();
     })();
   }
 }
 
-/* 5b. After the loader my name types itself in: each letter rises out of a soft blur while a thin red caret
-   glides along behind it (the look is in the CSS, "name typing"). Then the "Right now" note types itself in. */
+/* 5b. After the loader my name types itself in: a soft red block, the size of one letter, slides along
+   and each letter appears inside it (the look is in the CSS, "name typing"). Then the "Right now" note types itself in. */
 const nameEl = document.querySelector('.hero .name'), noteT = $('note-t');
 const startAt = loader ? 1200 : 200;
 let noteAt = startAt;
@@ -109,7 +118,8 @@ if (nameEl && !calm) {
     const n = nameEl.getBoundingClientRect(), r = ch.getBoundingClientRect(), top = ch.parentNode.offsetTop + ch.offsetTop;
     caret.style.transition = lastTop === null || top !== lastTop ? 'none' : '';  // no glide when it moves to the next line
     lastTop = top;
-    caret.style.translate = (end ? r.right : r.left) - n.left + 'px ' + (top + ch.offsetHeight / 2) + 'px';
+    caret.style.translate = r.left - n.left + 'px ' + (top + ch.offsetHeight / 2) + 'px';
+    caret.style.width = r.width + 'px';
   };
   put(chars[0], false);
   let c = 0, total = 0;
