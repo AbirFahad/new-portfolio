@@ -24,6 +24,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:linear-gradient(90deg,transparent calc(20% - .5px),var(--ln) 20%,transparent calc(20% + .5px),transparent calc(40% - .5px),var(--ln) 40%,transparent calc(40% + .5px),transparent calc(60% - .5px),var(--ln) 60%,transparent calc(60% + .5px),transparent calc(80% - .5px),var(--ln) 80%,transparent calc(80% + .5px));opacity:.5}
 
 /* Loader: blinking "AF." over a red counter, slides up when done */
+.seen .loader{display:none}
 .loader{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:flex-start;padding:5vw}
 /* three panels: they slide up one after another when the count hits 100 */
 .ld-cols{position:absolute;inset:0;display:flex}
@@ -363,7 +364,12 @@ blockquote p:last-child::after{content:"\201D"}
 
 /* ---------- Newsletter and footer share: glowing red words + a round email box ---------- */
 .glow-word{margin:0;font-size:clamp(44px,8vw,110px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ac);text-decoration:none;text-shadow:0 0 34px color-mix(in srgb,var(--ac) 65%,transparent);transition:text-shadow .4s}
-a.glow-word:hover{text-shadow:0 0 60px var(--ac)}
+/* "Join free!": a gold shine sweeps through it and the glow breathes all the time; on hover both speed up and the word tilts up */
+.glow-word{text-shadow:none;background:linear-gradient(100deg,var(--ac) 0 30%,#FFB340 45%,#fff2d6 50%,#FFB340 55%,var(--ac) 70% 100%) 0 0/200% 100% repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--ac) 55%,transparent));animation:gw-shine 3.5s linear infinite,gw-glow 2.2s ease-in-out infinite alternate;transition:scale .45s cubic-bezier(.34,1.56,.64,1),rotate .45s cubic-bezier(.34,1.56,.64,1)}
+.glow-word:hover{scale:1.06;rotate:-3deg;animation-duration:1.2s,.8s}
+.glow-word.rest{animation-play-state:paused}
+@keyframes gw-shine{to{background-position:-200% 0}}
+@keyframes gw-glow{to{filter:drop-shadow(0 0 30px var(--ac))}}
 .mailbox{flex:1;min-width:280px;max-width:640px;display:flex;align-items:center;gap:8px;padding:6px;border-radius:99px;border:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 50%,transparent);transition:border-color .3s,box-shadow .3s}
 .mailbox:focus-within,.mailbox:hover{border-color:color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
 .mailbox input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:16px;padding:14px 22px}
@@ -373,7 +379,8 @@ a.glow-word:hover{text-shadow:0 0 60px var(--ac)}
 .mailbox input{border-radius:99px}
 .mb-txt{flex:1;min-width:0;padding:0 22px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mb-btn{position:relative;overflow:hidden;flex:none;padding:15px 32px;border:0;border-radius:99px;background:var(--ac);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 0 30px color-mix(in srgb,var(--ac) 65%,transparent);transition:box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
-.mb-btn:hover{box-shadow:0 0 50px var(--ac)}
+.mb-btn{transition:background .35s,color .35s,box-shadow .35s,translate .3s cubic-bezier(.2,.7,.2,1)}
+.mb-btn:hover{background:#FFB340;color:#1a1a1a;box-shadow:0 0 50px color-mix(in srgb,#FFB340 75%,transparent)}
 .mb-msg{min-height:1.3em;margin:12px 0 0;font-size:14px;font-weight:700;color:var(--ac2)}
 
 .news-sub{color:var(--mu);margin:16px 0 0;font-size:17px}
@@ -942,7 +949,12 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}
 .cring.press{scale:.75}
 .cring.off,.cdot.off{opacity:0}
 html.cur,html.cur *{cursor:none!important}
-.cdot{position:fixed;left:0;top:0;z-index:91;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ac);pointer-events:none;box-shadow:0 0 10px var(--ac);transition:opacity .3s}
+/* pop-ups (CV box, photo viewer) sit above everything, the custom cursor included, so they keep the normal cursor */
+html.cur dialog[open],html.cur dialog[open] *{cursor:auto!important}
+html.cur dialog[open] :is(a,button,label){cursor:pointer!important}
+html.cur dialog[open] input{cursor:text!important}
+html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
+.cdot{position:fixed;left:0;top:0;z-index:91;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFB340;pointer-events:none;box-shadow:0 0 10px #FFB340;transition:opacity .3s}
 .cdot.idle{animation:cdot-blink 1s ease-in-out infinite}
 @keyframes cdot-blink{50%{opacity:.15;scale:.6}}
 .cdot.off{animation:none}

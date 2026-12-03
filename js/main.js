@@ -40,7 +40,11 @@ function topbar() {
 }
 
 /* 4. Loader: red counter 0 → 100, then the cover slides away */
-const loader = $('loader');
+// once per visit: on later pages (or coming back) it is skipped (the "seen" class, set in each page's head, hides it at once)
+const seen = document.documentElement.classList.contains('seen');
+if (seen) $('loader')?.remove();
+try { sessionStorage.seen = 1; } catch (e) { /* private mode: it just shows each time */ }
+const loader = seen ? null : $('loader');
 if (loader) {
   if (calm) loader.remove();
   else {
@@ -193,30 +197,34 @@ function shapeLine() {
   lineW = W; lineH = H;
   pline.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   const f = Math.round, pic = document.querySelector('.hero-pic img');
-  let x = -W * .15, y = H * .05, d = 'M' + f(x) + ' ' + f(y), ring = 0;
+  // The line is one smooth wave: it sways side to side and ties a loop at each side.
+  // Built from its own formula, so every bend is round and there are no corners anywhere.
+  const bx = W * .12, A = W * .38 - bx, per = Math.min(1100, Math.max(700, innerHeight * 1.1));
+  let y0 = -80, d = '', ring = 0;
+  // the wave's own formula (t from pi): P = position, V = direction; loops are 2 * c tall, checked to have no tight bends
+  let c = 1, b = 2, n = 1;
+  const fit = () => { const L = H + 80 - y0; n = Math.max(1, Math.round(L / per)); c = L / (2 * Math.PI * n); b = 2 * c; };
+  const P = t => [W / 2 + A * Math.cos(t / 2) + bx * Math.cos(1.5 * t), y0 + c * (t - Math.PI) - b * Math.sin(t)];
+  const V = t => [-A / 2 * Math.sin(t / 2) - 1.5 * bx * Math.sin(1.5 * t), c - b * Math.cos(t)];
   if (pic) {
-    // start hidden behind the photo, wrap a wide loop around the head, then head off down the page
+    // start hidden behind the photo, wrap a wide loop around the head, then join the wave going straight down
     const r = pic.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + scrollY + r.height * .32;
     const R = r.width * .46, k = R * .55, low = r.top + scrollY + r.height * .85;
-    x = cx - R * 1.2; y = low + R * .9;
+    y0 = low + R * .9;
+    fit();
+    const s = P(Math.PI), v = V(Math.PI), m = R * 1.2 / Math.hypot(v[0], v[1]);  // arrive on the wave's own heading
     d = 'M' + f(cx + R * .3) + ' ' + f(low)
       + ' C' + f(cx - R * .3) + ' ' + f(low) + ' ' + f(cx - R) + ' ' + f(cy + k * 1.6) + ' ' + f(cx - R) + ' ' + f(cy)
       + ' C' + f(cx - R) + ' ' + f(cy - k) + ' ' + f(cx - k) + ' ' + f(cy - R) + ' ' + f(cx) + ' ' + f(cy - R)
       + ' C' + f(cx + k) + ' ' + f(cy - R) + ' ' + f(cx + R) + ' ' + f(cy - k) + ' ' + f(cx + R) + ' ' + f(cy)
-      + ' C' + f(cx + R) + ' ' + f(cy + k * 2.4) + ' ' + f(cx - R * .4) + ' ' + f(low) + ' ' + f(x) + ' ' + f(y);
+      + ' C' + f(cx + R) + ' ' + f(cy + k * 2.4) + ' ' + f(s[0] - v[0] * m) + ' ' + f(s[1] - v[1] * m) + ' ' + f(s[0]) + ' ' + f(s[1]);
     ppath.setAttribute('d', d); ring = ppath.getTotalLength();
   }
-  const n = Math.max(2, Math.round((H - y) / Math.max(900, innerHeight * 1.2))), s = (H - y) / n;
-  for (let k = 0; k < n; k++) {
-    // each swing crosses the page; the last one leaves off the right edge
-    const last = k === n - 1, nx = last ? W * 1.2 : (k % 2 ? W * .15 : W * .85), ny = last ? H - s * .15 : y + s;
-    const g = Math.sign(nx - x), r = W * .1, c = 2 * r, h = s * .3, mx = (x + nx) / 2, my = (y + ny) / 2;
-    const ax = mx - g * r, bx = mx + g * r;
-    // 1) smooth curve down into the middle, 2) a round loop, 3) smooth curve out to the far side
-    d += ' C' + f(x) + ' ' + f(y + h) + ' ' + f(ax - g * 2 * r) + ' ' + f(my + 1.5 * r) + ' ' + f(ax) + ' ' + f(my)
-      + ' C' + f(ax + g * 2 * c) + ' ' + f(my - 1.5 * c) + ' ' + f(ax - g * c) + ' ' + f(my - 1.5 * c) + ' ' + f(bx) + ' ' + f(my)
-      + ' C' + f(bx + g * 2 * r) + ' ' + f(my + 1.5 * r) + ' ' + f(nx) + ' ' + f(ny - h) + ' ' + f(nx) + ' ' + f(ny);
-    x = nx; y = ny;
+  if (!pic) { fit(); d = 'M' + f(P(Math.PI)[0]) + ' ' + f(y0); }
+  const steps = n * 16, dt = 2 * Math.PI * n / steps;
+  for (let i = 0; i < steps; i++) {
+    const t0 = Math.PI + i * dt, t1 = t0 + dt, p0 = P(t0), p1 = P(t1), v0 = V(t0), v1 = V(t1), q = dt / 3;
+    d += ' C' + f(p0[0] + v0[0] * q) + ' ' + f(p0[1] + v0[1] * q) + ' ' + f(p1[0] - v1[0] * q) + ' ' + f(p1[1] - v1[1] * q) + ' ' + f(p1[0]) + ' ' + f(p1[1]);
   }
   ppath.setAttribute('d', d);
   lineStart = ring ? ring / ppath.getTotalLength() : innerHeight * .7 / H;
@@ -492,10 +500,9 @@ if (form) {
 }
 /* Copy buttons (email on Contact) */
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
-  navigator.clipboard.writeText(b.dataset.copy).then(() => {
-    b.textContent = 'Copied ✓';
-    setTimeout(() => b.textContent = 'Copy', 1800);
-  });
+  const say = t => { b.textContent = t; setTimeout(() => b.textContent = 'Copy', 1800); };
+  // some browsers block copying (or have no clipboard at all): say so instead of failing silently
+  Promise.resolve().then(() => navigator.clipboard.writeText(b.dataset.copy)).then(() => say('Copied ✓'), () => say('Copy failed'));
 });
 
 /* 19. Experience: side menu lights up the part you're reading; Print button.
@@ -617,6 +624,12 @@ if (!calm) {
     document.body.append(t);
     t.addEventListener('animationend', () => t.remove());
   }, { passive: true });
+}
+
+/* 21c. The "Join free!" shine only runs while it is on screen (saves battery) */
+if ('IntersectionObserver' in window) {
+  const gio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)));
+  document.querySelectorAll('.glow-word').forEach(g => gio.observe(g));
 }
 
 /* 22. CV: clicking any CV link first asks for an email.
