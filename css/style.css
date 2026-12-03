@@ -103,8 +103,9 @@ html.light .tag{background:#c42a19}
 .name span{display:block}
 .name i{font-style:normal}
 .name i.off{visibility:hidden}
-.name .ncaret{position:relative;display:inline-block;width:0}
-.name .ncaret::after{content:"";position:absolute;left:.05em;bottom:.04em;width:.42em;height:.78em;background:var(--ac);-webkit-text-fill-color:initial;animation:blink .8s steps(1) infinite}
+.name{position:relative}
+.name .ncaret{position:absolute;left:0;top:0;width:.12em;height:.74em;margin:-.37em 0 0 .04em;border-radius:.03em;background:var(--ac);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 60%,transparent);transition:translate .07s linear}
+.name .ncaret.idle{animation:blink .8s steps(1) infinite}
 .name .red{color:var(--ac);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.7em;text-shadow:0 0 60px color-mix(in srgb,var(--ac) 45%,transparent)}
 .role{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:0 0 14px;min-height:1.6em}
 .caret{display:inline-block;width:3px;height:1em;background:var(--ac);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
@@ -465,6 +466,10 @@ img.missing{background:var(--ln);min-height:120px;color:transparent}
   .head{margin-bottom:36px}
   .ghost-word{top:30px}
   .hero{padding-top:24px}
+  /* phone: the intro sits centred */
+  .hero-text{text-align:center}
+  .name .red{padding-left:0}
+  .intro{margin-inline:auto}
   .hero-ghost{top:50%;font-size:96px}
   .note{display:none}
   .intro{display:block}
@@ -935,11 +940,16 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}
 .cring{position:fixed;left:0;top:0;z-index:90;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--ac);pointer-events:none;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 45%,transparent);transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1),margin .35s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s,opacity .3s,scale .15s}
 .cring.big{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:#ff7a2f;background:radial-gradient(color-mix(in srgb,#ff7a2f 22%,transparent),color-mix(in srgb,var(--ac) 14%,transparent))}
 .cring.press{scale:.75}
-.cring.off{opacity:0}
+.cring.off,.cdot.off{opacity:0}
+html.cur,html.cur *{cursor:none!important}
+.cdot{position:fixed;left:0;top:0;z-index:91;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ac);pointer-events:none;box-shadow:0 0 10px var(--ac);transition:opacity .3s}
+.cdot.idle{animation:cdot-blink 1s ease-in-out infinite}
+@keyframes cdot-blink{50%{opacity:.15;scale:.6}}
+.cdot.off{animation:none}
 .ctap{position:fixed;z-index:90;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;pointer-events:none;border:2px solid var(--ac);background:radial-gradient(color-mix(in srgb,#ff7a2f 55%,transparent),transparent 70%);animation:ctap .65s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes ctap{to{transform:scale(5);opacity:0;border-color:#ff7a2f}}
 @media print{
-  .cring,.ctap{display:none}
+  .cring,.cdot,.ctap{display:none}
   .loader,.topbar,.nav,.ft2,.cv-side,.ghost-word,.route{display:none!important}
   body{background:#fff;color:#000}
   body::before,body::after,html::after,.pageline{display:none}

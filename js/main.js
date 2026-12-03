@@ -91,15 +91,24 @@ if (nameEl && !calm) {
     s.innerHTML = [...s.textContent].map(c => '<i class="off">' + c + '</i>').join('');
     chars.push(...s.querySelectorAll('i'));
   });
+  // one thin caret glides along the letters (it only jumps, without gliding, when the name moves to its next line)
   const caret = document.createElement('span');
-  caret.className = 'ncaret';
-  chars[0].before(caret);
+  caret.className = 'ncaret'; caret.setAttribute('aria-hidden', 'true');
+  nameEl.append(caret);
+  let lastTop = null;
+  const put = (ch, end) => {
+    const n = nameEl.getBoundingClientRect(), r = ch.getBoundingClientRect();
+    caret.style.transition = lastTop === null || r.top !== lastTop ? 'none' : '';
+    lastTop = r.top;
+    caret.style.translate = (end ? r.right : r.left) - n.left + 'px ' + (r.top + r.height / 2 - n.top) + 'px';
+  };
+  put(chars[0], false);
   let c = 0;
   setTimeout(function step() {
     chars[c].classList.remove('off');
-    chars[c].after(caret);
+    put(chars[c], true);
     if (++c < chars.length) setTimeout(step, 70);
-    else setTimeout(() => caret.remove(), 1600);
+    else { caret.classList.add('idle'); setTimeout(() => caret.remove(), 1600); }
   }, startAt);
   noteAt = startAt + chars.length * 70 + 400;
 }
@@ -570,13 +579,17 @@ if (!calm && matchMedia('(hover: hover)').matches) {
   });
 }
 
-/* 21b. Cursor: on computers a red ring trails the mouse and grows over links and buttons.
-   On computers and phones, every click or tap sends out a red ripple. */
+/* 21b. Cursor: on computers the mouse arrow is swapped for a red dot inside a ring.
+   The dot sits right on the mouse and blinks while the mouse rests; the ring trails behind and
+   grows over links and buttons. On computers and phones, every click or tap sends out a red ripple. */
 if (!calm) {
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const ring = document.createElement('div');
-    ring.className = 'cring off'; ring.setAttribute('aria-hidden', 'true'); document.body.append(ring);
-    let x = 0, y = 0, rx = 0, ry = 0, run = false;
+    const ring = document.createElement('div'), dot = document.createElement('div');
+    ring.className = 'cring off'; dot.className = 'cdot off idle';
+    ring.setAttribute('aria-hidden', 'true'); dot.setAttribute('aria-hidden', 'true');
+    document.body.append(ring, dot);
+    document.documentElement.classList.add('cur');
+    let x = 0, y = 0, rx = 0, ry = 0, run = false, rest;
     const follow = () => {
       rx += (x - rx) * .22; ry += (y - ry) * .22;
       ring.style.translate = rx + 'px ' + ry + 'px';
@@ -585,12 +598,15 @@ if (!calm) {
     };
     addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
-      if (ring.classList.contains('off')) { rx = e.clientX; ry = e.clientY; ring.classList.remove('off'); }
+      if (ring.classList.contains('off')) { rx = e.clientX; ry = e.clientY; ring.classList.remove('off'); dot.classList.remove('off'); }
       x = e.clientX; y = e.clientY;
+      dot.style.translate = x + 'px ' + y + 'px';
+      dot.classList.remove('idle'); clearTimeout(rest);
+      rest = setTimeout(() => dot.classList.add('idle'), 500);
       ring.classList.toggle('big', !!e.target.closest('a, button, input, textarea, select, label, summary, [role="button"]'));
       if (!run) { run = true; requestAnimationFrame(follow); }
     }, { passive: true });
-    document.addEventListener('mouseleave', () => ring.classList.add('off'));
+    document.addEventListener('mouseleave', () => { ring.classList.add('off'); dot.classList.add('off'); });
     addEventListener('pointerdown', () => ring.classList.add('press'));
     addEventListener('pointerup', () => ring.classList.remove('press'));
   }
