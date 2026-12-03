@@ -81,40 +81,16 @@ if (typed) {
   }
 }
 
-/* 5b. After the loader my name types itself in with the red block caret (the "rectangle" reveal),
-   then the "Right now" note types itself in the same way */
+/* 5b. After the loader my name is revealed line by line: a red block sweeps across each line,
+   the words appear under it, then the block slides away (the look is in the CSS, "name reveal").
+   Then the "Right now" note types itself in. */
 const nameEl = document.querySelector('.hero .name'), noteT = $('note-t');
 const startAt = loader ? 1200 : 200;
 let noteAt = startAt;
 if (nameEl && !calm) {
-  nameEl.setAttribute('aria-label', nameEl.textContent.trim());
-  // every letter keeps its space (hidden until typed), so nothing jumps while it types
-  const chars = [];
-  nameEl.querySelectorAll('span').forEach(s => {
-    s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = [...s.textContent].map(c => '<i class="off">' + c + '</i>').join('');
-    chars.push(...s.querySelectorAll('i'));
-  });
-  // one thin caret glides along the letters (it only jumps, without gliding, when the name moves to its next line)
-  const caret = document.createElement('span');
-  caret.className = 'ncaret'; caret.setAttribute('aria-hidden', 'true');
-  nameEl.append(caret);
-  let lastTop = null;
-  const put = (ch, end) => {
-    const n = nameEl.getBoundingClientRect(), r = ch.getBoundingClientRect();
-    caret.style.transition = lastTop === null || r.top !== lastTop ? 'none' : '';
-    lastTop = r.top;
-    caret.style.translate = (end ? r.right : r.left) - n.left + 'px ' + (r.top + r.height / 2 - n.top) + 'px';
-  };
-  put(chars[0], false);
-  let c = 0;
-  setTimeout(function step() {
-    chars[c].classList.remove('off');
-    put(chars[c], true);
-    if (++c < chars.length) setTimeout(step, 70);
-    else { caret.classList.add('idle'); setTimeout(() => caret.remove(), 1600); }
-  }, startAt);
-  noteAt = startAt + chars.length * 70 + 400;
+  nameEl.classList.add('rv');
+  setTimeout(() => nameEl.classList.add('go'), startAt);
+  noteAt = startAt + 1700;
 }
 if (noteT && !calm) {
   const full = noteT.dataset.text;
@@ -180,8 +156,7 @@ function light() {
 }
 
 /* 8b. One long red line runs from the top of the page to the bottom, behind everything.
-   It starts off the left edge, swings side to side tying a loop in each swing, ends off the
-   right edge, and draws itself as you scroll. Section headings fill in as you scroll. */
+   It sweeps out past both page edges, ties a small loop in each sweep, and draws itself as you scroll. Section headings fill in as you scroll. */
 const heads = document.querySelectorAll('.head h2');
 const NS = 'http://www.w3.org/2000/svg';
 const pline = document.createElementNS(NS, 'svg'), ppath = document.createElementNS(NS, 'path');
@@ -196,35 +171,35 @@ function shapeLine() {
   if (W === lineW && H === lineH) return;
   lineW = W; lineH = H;
   pline.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  const f = Math.round, pic = document.querySelector('.hero-pic img');
-  // The line is one smooth wave: it sways side to side and ties a loop at each side.
-  // Built from its own formula, so every bend is round and there are no corners anywhere.
-  const bx = W * .12, A = W * .38 - bx, per = Math.min(1100, Math.max(700, innerHeight * 1.1));
-  let y0 = -80, d = '', ring = 0;
-  // the wave's own formula (t from pi): P = position, V = direction; loops are 2 * c tall, checked to have no tight bends
-  let c = 1, b = 2, n = 1;
-  const fit = () => { const L = H + 80 - y0; n = Math.max(1, Math.round(L / per)); c = L / (2 * Math.PI * n); b = 2 * c; };
-  const P = t => [W / 2 + A * Math.cos(t / 2) + bx * Math.cos(1.5 * t), y0 + c * (t - Math.PI) - b * Math.sin(t)];
-  const V = t => [-A / 2 * Math.sin(t / 2) - 1.5 * bx * Math.sin(1.5 * t), c - b * Math.cos(t)];
+  const f = n => Math.round(n), pic = document.querySelector('.hero-pic img');
+  const sw = parseFloat(getComputedStyle(pline).strokeWidth) || 40, per = Math.min(1100, Math.max(700, innerHeight * 1.1));
+  // 1) the points the line passes through: wide sweeps that run out past both page edges, a small loop in each
+  const pts = [], off = W * .15 + sw, r = Math.max(W * .045, sw * 2.1), hgt = per * .62;
+  let y = -off * .3, dir = -1, headN = 0;
   if (pic) {
-    // start hidden behind the photo, wrap a wide loop around the head, then join the wave going straight down
-    const r = pic.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + scrollY + r.height * .32;
-    const R = r.width * .46, k = R * .55, low = r.top + scrollY + r.height * .85;
-    y0 = low + R * .9;
-    fit();
-    const s = P(Math.PI), v = V(Math.PI), m = R * 1.2 / Math.hypot(v[0], v[1]);  // arrive on the wave's own heading
-    d = 'M' + f(cx + R * .3) + ' ' + f(low)
-      + ' C' + f(cx - R * .3) + ' ' + f(low) + ' ' + f(cx - R) + ' ' + f(cy + k * 1.6) + ' ' + f(cx - R) + ' ' + f(cy)
-      + ' C' + f(cx - R) + ' ' + f(cy - k) + ' ' + f(cx - k) + ' ' + f(cy - R) + ' ' + f(cx) + ' ' + f(cy - R)
-      + ' C' + f(cx + k) + ' ' + f(cy - R) + ' ' + f(cx + R) + ' ' + f(cy - k) + ' ' + f(cx + R) + ' ' + f(cy)
-      + ' C' + f(cx + R) + ' ' + f(cy + k * 2.4) + ' ' + f(s[0] - v[0] * m) + ' ' + f(s[1] - v[1] * m) + ' ' + f(s[0]) + ' ' + f(s[1]);
-    ppath.setAttribute('d', d); ring = ppath.getTotalLength();
+    // start behind the photo, go round the head, then out past the right edge
+    const b = pic.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + scrollY + b.height * .32;
+    const R = b.width * .46, low = b.top + scrollY + b.height * .85;
+    pts.push([cx + R * .3, low], [cx - R * .55, low - R * .35]);
+    for (let a = 160; a <= 360; a += 40) pts.push([cx + R * Math.cos(a * Math.PI / 180), cy + R * Math.sin(a * Math.PI / 180)]);
+    y = cy + R * 1.4; pts.push([W + off, y]); headN = pts.length;
+  } else pts.push([W * .7, -off], [W + off, y]);
+  while (y < H + off) {
+    const X = u => dir < 0 ? W * u : W * (1 - u), cx = X(.5), cy = y + hgt * .45;
+    pts.push([X(.76), y + hgt * .2]);
+    for (let a = 90; a <= 450; a += 45) pts.push([cx - dir * r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]);
+    pts.push([X(.24), y + hgt * .78], [dir < 0 ? -off : W + off, y + hgt]);
+    y += hgt; dir = -dir;
   }
-  if (!pic) { fit(); d = 'M' + f(P(Math.PI)[0]) + ' ' + f(y0); }
-  const steps = n * 16, dt = 2 * Math.PI * n / steps;
-  for (let i = 0; i < steps; i++) {
-    const t0 = Math.PI + i * dt, t1 = t0 + dt, p0 = P(t0), p1 = P(t1), v0 = V(t0), v1 = V(t1), q = dt / 3;
-    d += ' C' + f(p0[0] + v0[0] * q) + ' ' + f(p0[1] + v0[1] * q) + ' ' + f(p1[0] - v1[0] * q) + ' ' + f(p1[1] - v1[1] * q) + ' ' + f(p1[0]) + ' ' + f(p1[1]);
+  // 2) one smooth curve through all the points (centripetal Catmull-Rom: round bends, no overshoot; tested: no bend tighter than the line)
+  const p = [pts[0], ...pts, pts[pts.length - 1]], dd = (a, b) => Math.max(1e-3, Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])));
+  let d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]), ring = 0;
+  for (let i = 1; i < p.length - 2; i++) {
+    const [P0, P1, P2, P3] = [p[i - 1], p[i], p[i + 1], p[i + 2]], d1 = dd(P0, P1), d2 = dd(P1, P2), d3 = dd(P2, P3);
+    const B1 = [0, 1].map(k => (d1 * d1 * P2[k] - d2 * d2 * P0[k] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * P1[k]) / (3 * d1 * (d1 + d2)));
+    const B2 = [0, 1].map(k => (d3 * d3 * P1[k] - d2 * d2 * P3[k] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * P2[k]) / (3 * d3 * (d3 + d2)));
+    d += ' C' + f(B1[0]) + ' ' + f(B1[1]) + ' ' + f(B2[0]) + ' ' + f(B2[1]) + ' ' + f(P2[0]) + ' ' + f(P2[1]);
+    if (i === headN - 1) { ppath.setAttribute('d', d); ring = ppath.getTotalLength(); }  // the loop round the photo shows on load
   }
   ppath.setAttribute('d', d);
   lineStart = ring ? ring / ppath.getTotalLength() : innerHeight * .7 / H;
