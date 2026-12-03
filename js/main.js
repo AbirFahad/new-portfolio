@@ -155,66 +155,72 @@ function light() {
   lit.style.backgroundSize = done * 100 + '% 100%';
 }
 
-/* 8b. One long red line runs from the top of the page to the bottom, behind everything.
-   It sweeps out past both page edges, ties a small loop in each sweep, and draws itself as you scroll. Section headings fill in as you scroll. */
+/* 8b. Background: a quiet supply network behind the page. Dots (hubs) joined by thin routes; small glowing
+   parcels ride the routes as you scroll, and the whole net drifts up slower than the page. Section headings fill in as you scroll. */
 const heads = document.querySelectorAll('.head h2');
-const NS = 'http://www.w3.org/2000/svg';
-const pline = document.createElementNS(NS, 'svg'), ppath = document.createElementNS(NS, 'path');
-pline.setAttribute('class', 'pageline'); pline.setAttribute('aria-hidden', 'true');
-ppath.setAttribute('pathLength', '1'); pline.append(ppath);
-let lineW = 0, lineH = 0, lineStart = 0;
-function shapeLine() {
-  const W = document.documentElement.clientWidth;
-  pline.style.height = '0';
-  const H = document.documentElement.scrollHeight;
-  pline.style.height = H + 'px';
-  if (W === lineW && H === lineH) return;
-  lineW = W; lineH = H;
-  pline.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  const f = n => Math.round(n), pic = document.querySelector('.hero-pic img');
-  const sw = parseFloat(getComputedStyle(pline).strokeWidth) || 40, per = Math.min(1100, Math.max(700, innerHeight * 1.1));
-  // 1) the points the line passes through: wide sweeps that run out past both page edges, a small loop in each
-  const pts = [], off = W * .15 + sw, r = Math.max(W * .045, sw * 2.1), hgt = per * .62;
-  let y = -off * .3, dir = -1, headN = 0;
-  if (pic) {
-    // start behind the photo, go round the head, then out past the right edge
-    const b = pic.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + scrollY + b.height * .32;
-    const R = b.width * .46, low = b.top + scrollY + b.height * .85;
-    pts.push([cx + R * .3, low], [cx - R * .55, low - R * .35]);
-    for (let a = 160; a <= 360; a += 40) pts.push([cx + R * Math.cos(a * Math.PI / 180), cy + R * Math.sin(a * Math.PI / 180)]);
-    y = cy + R * 1.4; pts.push([W + off, y]); headN = pts.length;
-  } else pts.push([W * .7, -off], [W + off, y]);
-  while (y < H + off) {
-    const X = u => dir < 0 ? W * u : W * (1 - u), cx = X(.5), cy = y + hgt * .45;
-    pts.push([X(.76), y + hgt * .2]);
-    for (let a = 90; a <= 450; a += 45) pts.push([cx - dir * r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]);
-    pts.push([X(.24), y + hgt * .78], [dir < 0 ? -off : W + off, y + hgt]);
-    y += hgt; dir = -dir;
+const net = document.createElement('canvas'), nc = net.getContext('2d');
+net.className = 'bgnet'; net.setAttribute('aria-hidden', 'true');
+const PAR = calm ? 1 : .45;  // how fast the net moves compared with the page
+let nodes = [], links = [], netKey = '';
+function buildNet() {
+  const W = innerWidth, Hh = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  net.width = W * dpr; net.height = Hh * dpr; nc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const docH = document.documentElement.scrollHeight, key = W + 'x' + docH;
+  if (key !== netKey) {
+    netKey = key;
+    let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;  // same net every visit
+    const cell = W < 700 ? 105 : 150, cols = Math.ceil(W / cell) + 1, rows = Math.ceil(((docH - Hh) * PAR + Hh) / cell) + 2, at = (r, c) => nodes[r * cols + c];
+    nodes = []; links = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
+      nodes.push({ x: (c + (r % 2) * .5 + (rnd() - .5) * .6) * cell, y: (r - .5 + (rnd() - .5) * .6) * cell, s: rnd() });
+    const join = (a, b) => links.push({ a, b, ph: rnd(), v: .6 + rnd() * .8, rev: rnd() < .5, pk: rnd() < .4, gold: rnd() < .55 });
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      if (c + 1 < cols && rnd() < .75) join(at(r, c), at(r, c + 1));
+      if (r + 1 < rows && rnd() < .7) join(at(r, c), at(r + 1, c));
+      if (r + 1 < rows && c + 1 < cols && rnd() < .3) join(at(r, c), at(r + 1, c + 1));
+    }
   }
-  // 2) one smooth curve through all the points (centripetal Catmull-Rom: round bends, no overshoot; tested: no bend tighter than the line)
-  const p = [pts[0], ...pts, pts[pts.length - 1]], dd = (a, b) => Math.max(1e-3, Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])));
-  let d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]), ring = 0;
-  for (let i = 1; i < p.length - 2; i++) {
-    const [P0, P1, P2, P3] = [p[i - 1], p[i], p[i + 1], p[i + 2]], d1 = dd(P0, P1), d2 = dd(P1, P2), d3 = dd(P2, P3);
-    const B1 = [0, 1].map(k => (d1 * d1 * P2[k] - d2 * d2 * P0[k] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * P1[k]) / (3 * d1 * (d1 + d2)));
-    const B2 = [0, 1].map(k => (d3 * d3 * P1[k] - d2 * d2 * P3[k] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * P2[k]) / (3 * d3 * (d3 + d2)));
-    d += ' C' + f(B1[0]) + ' ' + f(B1[1]) + ' ' + f(B2[0]) + ' ' + f(B2[1]) + ' ' + f(P2[0]) + ' ' + f(P2[1]);
-    if (i === headN - 1) { ppath.setAttribute('d', d); ring = ppath.getTotalLength(); }  // the loop round the photo shows on load
+  drawNet();
+}
+function drawNet() {
+  if (!nodes.length) return;
+  const W = innerWidth, Hh = innerHeight, sy = scrollY * PAR, mid = Hh / 2, cs = getComputedStyle(document.documentElement);
+  const red = cs.getPropertyValue('--ac').trim(), gold = cs.getPropertyValue('--ac2').trim(), out = (a, b) => Math.max(a, b) < -30 || Math.min(a, b) > Hh + 30;
+  nc.clearRect(0, 0, W, Hh);
+  // routes
+  nc.globalAlpha = .16; nc.strokeStyle = red; nc.lineWidth = 1; nc.beginPath();
+  for (const l of links) { const ay = l.a.y - sy, by = l.b.y - sy; if (!out(ay, by)) { nc.moveTo(l.a.x, ay); nc.lineTo(l.b.x, by); } }
+  nc.stroke();
+  // hubs: bigger and brighter near the middle of the screen
+  nc.fillStyle = red;
+  for (const n of nodes) {
+    const y = n.y - sy; if (y < -10 || y > Hh + 10) continue;
+    const k = 1 - Math.min(1, Math.abs(y - mid) / mid);
+    nc.globalAlpha = .12 + .4 * k; nc.beginPath(); nc.arc(n.x, y, 1.2 + 2.3 * k * n.s, 0, 7); nc.fill();
   }
-  ppath.setAttribute('d', d);
-  lineStart = ring ? ring / ppath.getTotalLength() : innerHeight * .7 / H;
+  // parcels with a short tail; scrolling moves them along their route
+  const go = calm ? 0 : scrollY / 650;
+  nc.lineCap = 'round';
+  for (const l of links) {
+    if (!l.pk) continue;
+    const ay = l.a.y - sy, by = l.b.y - sy; if (out(ay, by)) continue;
+    const t = (go * l.v + l.ph) % 1, pt = u => { u = l.rev ? 1 - u : u; return [l.a.x + (l.b.x - l.a.x) * u, ay + (by - ay) * u]; };
+    const [x, y] = pt(t), [tx, ty] = pt(Math.max(0, t - .12)), col = l.gold ? gold : red;
+    nc.globalAlpha = .35; nc.strokeStyle = col; nc.lineWidth = 2; nc.beginPath(); nc.moveTo(tx, ty); nc.lineTo(x, y); nc.stroke();
+    nc.globalAlpha = .85; nc.fillStyle = col; nc.shadowColor = col; nc.shadowBlur = 10;
+    nc.beginPath(); nc.arc(x, y, 2.6, 0, 7); nc.fill(); nc.shadowBlur = 0;
+  }
+  nc.globalAlpha = 1;
 }
 if (document.querySelector('main')) {
-  document.body.append(pline);
-  shapeLine();
-  addEventListener('load', shapeLine);
-  new ResizeObserver(shapeLine).observe(document.body);
+  document.body.prepend(net);
+  buildNet();
+  addEventListener('load', buildNet);
+  addEventListener('resize', buildNet);
+  new ResizeObserver(buildNet).observe(document.body);
 }
 function draw() {
-  if (lineH) {
-    const max = Math.max(1, lineH - innerHeight), start = lineStart;
-    ppath.style.strokeDashoffset = calm ? 0 : 1 - Math.min(1, start + (1 - start) * scrollY / max);
-  }
+  drawNet();
   heads.forEach(h => {
     const r = h.getBoundingClientRect();
     h.style.setProperty('--f', (calm ? 100 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .45))) * 100) + '%');

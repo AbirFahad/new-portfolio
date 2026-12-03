@@ -72,9 +72,7 @@ html::after{content:"";position:fixed;inset:-50%;z-index:70;pointer-events:none;
 html.light::after{opacity:.05}
 @keyframes grain{20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}}
 /* one long red line from the top of the page to the bottom, behind everything; it draws itself as you scroll (js part 8b) */
-.pageline{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;fill:none;stroke:var(--ac);stroke-width:46;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
-.pageline path{stroke-dasharray:1;stroke-dashoffset:1;animation:line-in 2.2s cubic-bezier(.65,0,.35,1) .6s backwards}
-@keyframes line-in{from{stroke-dashoffset:1}}
+.bgnet{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 /* section headings fill from faint to white-and-red as they scroll into view (js part 8b) */
 .head h2{color:color-mix(in srgb,var(--tx) 16%,transparent);background:linear-gradient(90deg,var(--tx) 55%,var(--ac)) 0 0/var(--f,0%) 100% no-repeat;-webkit-background-clip:text;background-clip:text}
 .head{position:relative;z-index:2;text-align:center;margin-bottom:56px}
@@ -530,7 +528,6 @@ img.missing{background:var(--ln);min-height:120px;color:transparent}
   /* wins: compact rows, icon on the left */
   .faces-row{flex-direction:column;gap:6px;padding-top:40px}
   .faces{--s:40px;--b:56px;gap:6px}
-  .pageline{stroke-width:28}
   .win-grid{grid-template-columns:1fr;gap:12px}
   .win{display:grid;grid-template-columns:48px 1fr;column-gap:14px;align-items:center;min-height:0;padding:16px 18px;border-radius:18px}
   .win-ic{grid-row:span 3;width:48px;height:48px;font-size:22px;border-radius:14px}
@@ -974,7 +971,7 @@ html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
   .cring,.cdot,.ctap{display:none}
   .loader,.topbar,.nav,.ft2,.cv-side,.ghost-word,.route{display:none!important}
   body{background:#fff;color:#000}
-  body::before,body::after,html::after,.pageline{display:none}
+  body::before,body::after,html::after,.bgnet{display:none}
   .reveal,.ch{opacity:1!important;transform:none!important}
   .cv-page{display:block;padding:0}
   .box,.tl-card{border-color:#ccc;background:#fff}
@@ -988,6 +985,6 @@ html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
   [data-split] .ch{opacity:1}
   .route .trail{stroke-dashoffset:0}
   .ring-m{--p:var(--to)}
-  .ic path,.pageline path{stroke-dashoffset:0!important}
+  .ic path{stroke-dashoffset:0!important}
   .head h2{--f:100%!important}
 }
