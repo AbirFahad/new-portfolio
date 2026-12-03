@@ -109,7 +109,7 @@ html.light .tag{background:#c42a19}
 /* bottom padding keeps the email and its "SCM" clear of the ribbon */
 .hero-text{position:relative;z-index:3;padding-bottom:190px}
 .hi{margin:0;font-size:20px;color:var(--mu);font-weight:600}
-.name{margin:6px 0 18px;font-size:clamp(52px,9vw,130px);font-weight:800;letter-spacing:-.045em;line-height:.92}
+.name{margin:12px 0 26px;font-size:clamp(44px,7.4vw,108px);font-weight:800;letter-spacing:-.045em;line-height:.92}
 .name span{display:block}
 .name span{position:relative;width:fit-content}
 .name{position:relative;isolation:isolate}
@@ -123,7 +123,7 @@ html.light .tag{background:#c42a19}
 .name .ncaret.idle{animation:blink 1s ease-in-out infinite}
 .name .ncaret.gone{opacity:0;animation:none}
 .name .red{color:var(--ac);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-left:.7em;text-shadow:0 0 60px color-mix(in srgb,var(--ac) 45%,transparent)}
-.role{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:0 0 14px;min-height:1.6em}
+.role{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:0 0 56px;min-height:1.6em}
 /* role roll: letters rise up into view one after another, then leave upwards (js part 5) */
 #typed{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.08em 0}
 #typed i{display:inline-block;font-style:normal;transition:translate .55s cubic-bezier(.2,.9,.2,1),opacity .45s;transition-delay:calc(var(--k) * 22ms)}
@@ -135,8 +135,9 @@ html.light .tag{background:#c42a19}
 /* email, with a giant faded "SCM" sitting behind it */
 .reach{position:relative}
 .reach{display:inline-block;padding:18px 0}
-.hero-ghost{top:50%;left:-.06em;translate:0 -50%;z-index:-1;font-size:clamp(120px,14vw,210px);line-height:.8;opacity:.08}
-.reach-l{display:block;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+/* big faint word behind the email: its top half fades away into the page, like the reference */
+.hero-ghost{top:50%;left:-.06em;translate:0 -50%;z-index:-1;font-size:clamp(120px,14vw,210px);line-height:.8;opacity:.14;-webkit-mask-image:linear-gradient(transparent 5%,#000 85%);mask-image:linear-gradient(transparent 5%,#000 85%)}
+.reach-l{display:block;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
 .reach a{font-weight:700;font-size:clamp(18px,2vw,24px);text-decoration:none;border-bottom:2px solid var(--ac);padding-bottom:2px;transition:color .3s}
 .reach a:hover{color:var(--ac)}
 /* cut-out photo: sits at the bottom of the hero, soft red glow behind, fades out under the ribbon */
@@ -498,7 +499,8 @@ img.missing{background:var(--ln);min-height:120px;color:transparent}
   .name span{margin-inline:auto}
   .name .red{margin-left:auto}
   /* the email line sits a bit higher, with more room above the photo */
-  .intro{margin-bottom:18px}
+  .role{margin-bottom:22px}
+  .intro{margin-bottom:34px}
   .reach{padding:6px 0}
   .hero-pic{margin-top:34px}
   .intro{margin-inline:auto}
