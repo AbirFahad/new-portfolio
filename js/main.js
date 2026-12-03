@@ -573,10 +573,10 @@ if (!calm) {
   }, { passive: true });
 }
 
-/* 21c. The "Join free!" shine only runs while it is on screen (saves battery) */
+/* 21c. The "Join free!" shine and the section-title shine only run while it is on screen (saves battery) */
 if ('IntersectionObserver' in window) {
   const gio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)));
-  document.querySelectorAll('.glow-word').forEach(g => gio.observe(g));
+  document.querySelectorAll('.glow-word, .head h2').forEach(g => gio.observe(g));
 }
 
 /* 22. CV: clicking any CV link first asks for an email.
