@@ -570,6 +570,39 @@ if (!calm && matchMedia('(hover: hover)').matches) {
   });
 }
 
+/* 21b. Cursor: on computers a red ring trails the mouse and grows over links and buttons.
+   On computers and phones, every click or tap sends out a red ripple. */
+if (!calm) {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const ring = document.createElement('div');
+    ring.className = 'cring off'; ring.setAttribute('aria-hidden', 'true'); document.body.append(ring);
+    let x = 0, y = 0, rx = 0, ry = 0, run = false;
+    const follow = () => {
+      rx += (x - rx) * .22; ry += (y - ry) * .22;
+      ring.style.translate = rx + 'px ' + ry + 'px';
+      run = Math.abs(x - rx) + Math.abs(y - ry) > .3;
+      if (run) requestAnimationFrame(follow);
+    };
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      if (ring.classList.contains('off')) { rx = e.clientX; ry = e.clientY; ring.classList.remove('off'); }
+      x = e.clientX; y = e.clientY;
+      ring.classList.toggle('big', !!e.target.closest('a, button, input, textarea, select, label, summary, [role="button"]'));
+      if (!run) { run = true; requestAnimationFrame(follow); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => ring.classList.add('off'));
+    addEventListener('pointerdown', () => ring.classList.add('press'));
+    addEventListener('pointerup', () => ring.classList.remove('press'));
+  }
+  addEventListener('pointerdown', e => {
+    const t = document.createElement('span');
+    t.className = 'ctap'; t.setAttribute('aria-hidden', 'true');
+    t.style.left = e.clientX + 'px'; t.style.top = e.clientY + 'px';
+    document.body.append(t);
+    t.addEventListener('animationend', () => t.remove());
+  }, { passive: true });
+}
+
 /* 22. CV: clicking any CV link first asks for an email.
    CV_FORM = the Kit form that emails the CV (Kit form > Settings > Incentive email, with cv.pdf as the download).
    Until that ID is filled in, the email joins SCM Daily Drop and the CV downloads right away.
