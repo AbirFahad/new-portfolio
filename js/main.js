@@ -77,8 +77,32 @@ if (typed) {
   }
 }
 
-/* 5b. "Right now" note types itself in after the loader, with a red block caret */
-const noteT = $('note-t');
+/* 5b. After the loader my name types itself in with the red block caret (the "rectangle" reveal),
+   then the "Right now" note types itself in the same way */
+const nameEl = document.querySelector('.hero .name'), noteT = $('note-t');
+const startAt = loader ? 1200 : 200;
+let noteAt = startAt;
+if (nameEl && !calm) {
+  nameEl.setAttribute('aria-label', nameEl.textContent.trim());
+  // every letter keeps its space (hidden until typed), so nothing jumps while it types
+  const chars = [];
+  nameEl.querySelectorAll('span').forEach(s => {
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = [...s.textContent].map(c => '<i class="off">' + c + '</i>').join('');
+    chars.push(...s.querySelectorAll('i'));
+  });
+  const caret = document.createElement('span');
+  caret.className = 'ncaret';
+  chars[0].before(caret);
+  let c = 0;
+  setTimeout(function step() {
+    chars[c].classList.remove('off');
+    chars[c].after(caret);
+    if (++c < chars.length) setTimeout(step, 70);
+    else setTimeout(() => caret.remove(), 1600);
+  }, startAt);
+  noteAt = startAt + chars.length * 70 + 400;
+}
 if (noteT && !calm) {
   const full = noteT.dataset.text;
   let c = 0;
@@ -87,7 +111,7 @@ if (noteT && !calm) {
     noteT.textContent = full.slice(0, ++c);
     if (c < full.length) setTimeout(step, 32);
     else setTimeout(() => noteT.classList.remove('typing'), 1800);
-  }, loader ? 1400 : 300);
+  }, noteAt);
 }
 
 /* 5c. Blog: cards (built before part 6 so they fade in like everything else) and filter buttons come from the list in js/posts.js.
@@ -142,13 +166,49 @@ function light() {
   lit.style.backgroundSize = done * 100 + '% 100%';
 }
 
-/* 8b. Red background loops draw themselves, and section headings fill in, as you scroll */
-const loops = document.querySelectorAll('.loop path'), heads = document.querySelectorAll('.head h2');
+/* 8b. One long red line runs from the top of the page to the bottom, behind everything.
+   It starts off the left edge, swings side to side tying a loop in each swing, ends off the
+   right edge, and draws itself as you scroll. Section headings fill in as you scroll. */
+const heads = document.querySelectorAll('.head h2');
+const NS = 'http://www.w3.org/2000/svg';
+const pline = document.createElementNS(NS, 'svg'), ppath = document.createElementNS(NS, 'path');
+pline.setAttribute('class', 'pageline'); pline.setAttribute('aria-hidden', 'true');
+ppath.setAttribute('pathLength', '1'); pline.append(ppath);
+let lineW = 0, lineH = 0;
+function shapeLine() {
+  const W = document.documentElement.clientWidth;
+  pline.style.height = '0';
+  const H = document.documentElement.scrollHeight;
+  pline.style.height = H + 'px';
+  if (W === lineW && H === lineH) return;
+  lineW = W; lineH = H;
+  pline.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const n = Math.max(2, Math.round(H / Math.max(900, innerHeight * 1.2))), s = H / n, f = Math.round;
+  let x = -W * .15, y = s * .2, d = 'M' + f(x) + ' ' + f(y);
+  for (let k = 0; k < n; k++) {
+    // each swing crosses the page; the last one leaves off the right edge
+    const last = k === n - 1, nx = last ? W * 1.2 : (k % 2 ? W * .15 : W * .85), ny = last ? H - s * .15 : y + s;
+    const g = Math.sign(nx - x), r = W * .1, c = 2 * r, h = s * .3, mx = (x + nx) / 2, my = (y + ny) / 2;
+    const ax = mx - g * r, bx = mx + g * r;
+    // 1) smooth curve down into the middle, 2) a round loop, 3) smooth curve out to the far side
+    d += ' C' + f(x) + ' ' + f(y + h) + ' ' + f(ax - g * 2 * r) + ' ' + f(my + 1.5 * r) + ' ' + f(ax) + ' ' + f(my)
+      + ' C' + f(ax + g * 2 * c) + ' ' + f(my - 1.5 * c) + ' ' + f(ax - g * c) + ' ' + f(my - 1.5 * c) + ' ' + f(bx) + ' ' + f(my)
+      + ' C' + f(bx + g * 2 * r) + ' ' + f(my + 1.5 * r) + ' ' + f(nx) + ' ' + f(ny - h) + ' ' + f(nx) + ' ' + f(ny);
+    x = nx; y = ny;
+  }
+  ppath.setAttribute('d', d);
+}
+if (document.querySelector('main')) {
+  document.body.append(pline);
+  shapeLine();
+  addEventListener('load', shapeLine);
+  new ResizeObserver(shapeLine).observe(document.body);
+}
 function draw() {
-  loops.forEach(p => {
-    const r = p.parentNode.getBoundingClientRect();
-    p.style.strokeDashoffset = calm ? 0 : 1 - Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .5)));
-  });
+  if (lineH) {
+    const max = Math.max(1, lineH - innerHeight), start = innerHeight * .7 / lineH;
+    ppath.style.strokeDashoffset = calm ? 0 : 1 - Math.min(1, start + (1 - start) * scrollY / max);
+  }
   heads.forEach(h => {
     const r = h.getBoundingClientRect();
     h.style.setProperty('--f', (calm ? 100 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .45))) * 100) + '%');
@@ -493,5 +553,61 @@ if (!calm && matchMedia('(hover: hover)').matches) {
       b.style.translate = (e.clientX - r.left - r.width / 2) * .25 + 'px ' + (e.clientY - r.top - r.height / 2) * .25 + 'px';
     });
     b.addEventListener('pointerleave', () => b.style.translate = '');
+  });
+}
+
+/* 22. CV: clicking any CV link first asks for an email.
+   CV_FORM = the Kit form that emails the CV (Kit form > Settings > Incentive email, with cv.pdf as the download).
+   Until that ID is filled in, the email joins SCM Daily Drop and the CV downloads right away.
+   Someone who already gave an email gets the CV straight away next time. */
+const CV_FORM = '';
+const NEWS_FORM = '10276311';
+const cvLink = document.querySelector('a[href$="cv.pdf"]');
+if (cvLink) {
+  const cvUrl = cvLink.href;
+  const dlg = document.createElement('dialog');
+  dlg.className = 'cvd';
+  dlg.setAttribute('aria-labelledby', 'cvd-h');
+  dlg.innerHTML = '<button class="cvd-x" type="button" aria-label="Close">×</button>'
+    + '<span class="tag">Free download</span>'
+    + '<h3 id="cvd-h">' + (CV_FORM ? 'Get my CV in your inbox.' : 'Get my CV.') + '</h3>'
+    + '<p>' + (CV_FORM ? 'Type your email and I’ll send the CV there.' : 'Type your email and the CV downloads right away.')
+    + ' You’ll also get SCM Daily Drop, my short supply chain newsletter. Unsubscribe any time.</p>'
+    + '<form class="mailbox" novalidate><input type="email" name="email_address" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>'
+    + '<button class="mb-btn" type="submit">' + (CV_FORM ? 'Send it' : 'Get CV') + '</button></form>'
+    + '<p class="mb-msg" role="status"></p>';
+  document.body.append(dlg);
+  const form = dlg.querySelector('form'), input = form.querySelector('input'), msg = dlg.querySelector('.mb-msg'), btn = form.querySelector('button');
+  const download = () => { const a = document.createElement('a'); a.href = cvUrl; a.download = 'Abdullah-Al-Fahad-CV.pdf'; document.body.append(a); a.click(); a.remove(); };
+  dlg.querySelector('.cvd-x').onclick = () => dlg.close();
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href$="cv.pdf"]');
+    if (!a || localStorage.getItem('cvEmail')) return;
+    e.preventDefault();
+    msg.textContent = '';
+    dlg.showModal();
+    input.focus();
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'Please enter a valid email address.'; input.focus(); return; }
+    btn.disabled = true;
+    msg.textContent = CV_FORM ? 'Sending…' : 'One moment…';
+    fetch('https://app.kit.com/forms/' + (CV_FORM || NEWS_FORM) + '/subscriptions', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(r => r.json())
+      .then(d => {
+        if (d.status !== 'success') throw d;
+        localStorage.setItem('cvEmail', '1');
+        if (CV_FORM) msg.textContent = 'Sent! Check your inbox (and spam) for the CV.';
+        else { msg.textContent = 'Thanks! Your CV is downloading.'; download(); setTimeout(() => dlg.close(), 2200); }
+        form.reset();
+      })
+      // if the sign-up fails, never block the CV
+      .catch(() => { msg.innerHTML = 'The sign-up didn’t go through. <a href="' + cvUrl + '" download>Download the CV here</a>.'; })
+      .finally(() => { btn.disabled = false; });
   });
 }
