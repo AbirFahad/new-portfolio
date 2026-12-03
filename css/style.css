@@ -4,8 +4,8 @@
    ========================================================== */
 
 /* Colours (dark by default, light mode adds class "light" to <html>) */
-:root{--bg:#101010;--bg2:#1a1a1a;--bg3:#242424;--tx:#f5f5f5;--mu:#a3a3a3;--ac:#ee3f2c;--ac2:#ffb340;--ln:#303030;--on-ac:#fff;--grad:linear-gradient(115deg,#ee3f2c,#ff6b35,#ffb340);--glow:radial-gradient(circle,rgba(238,63,44,.22),transparent 70%)}
-html.light{--bg:#f6f4f1;--bg2:#fff;--bg3:#fff;--tx:#161616;--mu:#5c5c5c;--ac:#d6301d;--ac2:#b45309;--ln:#e2ddd6;--grad:linear-gradient(115deg,#d6301d,#e2531f,#b45309)}
+:root{--bg:#101010;--bg2:#1a1a1a;--bg3:#242424;--tx:#f5f5f5;--mu:#a3a3a3;--ac:#ee3f2c;--ac2:#ffb340;--ln:#303030;--on-ac:#fff;--gw:#d98a72;--grad:linear-gradient(115deg,#ee3f2c,#ff6b35,#ffb340);--glow:radial-gradient(circle,rgba(238,63,44,.22),transparent 70%)}
+html.light{--gw:#a4503a;--bg:#f6f4f1;--bg2:#fff;--bg3:#fff;--tx:#161616;--mu:#5c5c5c;--ac:#d6301d;--ac2:#b45309;--ln:#e2ddd6;--grad:linear-gradient(115deg,#d6301d,#e2531f,#b45309)}
 
 /* Basics */
 *{box-sizing:border-box}
@@ -368,11 +368,11 @@ blockquote p:last-child::after{content:"\201D"}
 /* ---------- Newsletter and footer share: glowing red words + a round email box ---------- */
 .glow-word{margin:0;font-size:clamp(44px,8vw,110px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ac);text-decoration:none;text-shadow:0 0 34px color-mix(in srgb,var(--ac) 65%,transparent);transition:text-shadow .4s}
 /* "Join free!": a gold shine sweeps through it and the glow breathes all the time; on hover both speed up and the word tilts up */
-.glow-word{text-shadow:none;background:linear-gradient(100deg,var(--ac) 0 30%,#FFB340 45%,#fff2d6 50%,#FFB340 55%,var(--ac) 70% 100%) 0 0/200% 100% repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--ac) 55%,transparent));animation:gw-shine 3.5s linear infinite,gw-glow 2.2s ease-in-out infinite alternate;transition:scale .45s cubic-bezier(.34,1.56,.64,1),rotate .45s cubic-bezier(.34,1.56,.64,1)}
+.glow-word{text-shadow:none;background:linear-gradient(100deg,var(--gw) 0 30%,color-mix(in srgb,var(--gw),#fff 30%) 45%,color-mix(in srgb,var(--gw),#fff 55%) 50%,color-mix(in srgb,var(--gw),#fff 30%) 55%,var(--gw) 70% 100%) 0 0/200% 100% repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--gw) 25%,transparent));animation:gw-shine 3.5s linear infinite,gw-glow 2.2s ease-in-out infinite alternate;transition:scale .45s cubic-bezier(.34,1.56,.64,1),rotate .45s cubic-bezier(.34,1.56,.64,1)}
 .glow-word:hover{scale:1.06;rotate:-3deg;animation-duration:1.2s,.8s}
 .glow-word.rest{animation-play-state:paused}
 @keyframes gw-shine{to{background-position:-200% 0}}
-@keyframes gw-glow{to{filter:drop-shadow(0 0 30px var(--ac))}}
+@keyframes gw-glow{to{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--gw) 40%,transparent))}}
 .mailbox{flex:1;min-width:280px;max-width:640px;display:flex;align-items:center;gap:8px;padding:6px;border-radius:99px;border:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 50%,transparent);transition:border-color .3s,box-shadow .3s}
 .mailbox:focus-within,.mailbox:hover{border-color:color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
 .mailbox input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:16px;padding:14px 22px}

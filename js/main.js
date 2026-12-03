@@ -155,69 +155,35 @@ function light() {
   lit.style.backgroundSize = done * 100 + '% 100%';
 }
 
-/* 8b. Background: a quiet supply network behind the page. Dots (hubs) joined by thin routes; small glowing
-   parcels ride the routes as you scroll, and the whole net drifts up slower than the page. Section headings fill in as you scroll. */
+/* 8b. Background: a faint dot grid, like a warehouse floor plan, behind the page. As you scroll, a slow soft wave
+   rolls through it and gently swells the dots it passes; the grid drifts up slower than the page. Section headings fill in as you scroll. */
 const heads = document.querySelectorAll('.head h2');
 const net = document.createElement('canvas'), nc = net.getContext('2d');
 net.className = 'bgnet'; net.setAttribute('aria-hidden', 'true');
-const PAR = calm ? 1 : .45;  // how fast the net moves compared with the page
-let nodes = [], links = [], netKey = '';
+const PAR = calm ? 1 : .4;  // how fast the grid moves compared with the page
 function buildNet() {
-  const W = innerWidth, Hh = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
-  net.width = W * dpr; net.height = Hh * dpr; nc.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const docH = document.documentElement.scrollHeight, key = W + 'x' + docH;
-  if (key !== netKey) {
-    netKey = key;
-    let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;  // same net every visit
-    const cell = W < 700 ? 105 : 150, cols = Math.ceil(W / cell) + 1, rows = Math.ceil(((docH - Hh) * PAR + Hh) / cell) + 2, at = (r, c) => nodes[r * cols + c];
-    nodes = []; links = [];
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
-      nodes.push({ x: (c + (r % 2) * .5 + (rnd() - .5) * .6) * cell, y: (r - .5 + (rnd() - .5) * .6) * cell, s: rnd() });
-    const join = (a, b) => links.push({ a, b, ph: rnd(), v: .6 + rnd() * .8, rev: rnd() < .5, pk: rnd() < .4, gold: rnd() < .55 });
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      if (c + 1 < cols && rnd() < .75) join(at(r, c), at(r, c + 1));
-      if (r + 1 < rows && rnd() < .7) join(at(r, c), at(r + 1, c));
-      if (r + 1 < rows && c + 1 < cols && rnd() < .3) join(at(r, c), at(r + 1, c + 1));
-    }
-  }
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  net.width = innerWidth * dpr; net.height = innerHeight * dpr; nc.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawNet();
 }
 function drawNet() {
-  if (!nodes.length) return;
-  const W = innerWidth, Hh = innerHeight, sy = scrollY * PAR, mid = Hh / 2, cs = getComputedStyle(document.documentElement);
-  const red = cs.getPropertyValue('--ac').trim(), gold = cs.getPropertyValue('--ac2').trim(), out = (a, b) => Math.max(a, b) < -30 || Math.min(a, b) > Hh + 30;
+  const W = innerWidth, Hh = innerHeight, gap = W < 700 ? 26 : 32, sy = scrollY * PAR, go = calm ? 0 : scrollY * .0035;
   nc.clearRect(0, 0, W, Hh);
-  // routes
-  nc.globalAlpha = .16; nc.strokeStyle = red; nc.lineWidth = 1; nc.beginPath();
-  for (const l of links) { const ay = l.a.y - sy, by = l.b.y - sy; if (!out(ay, by)) { nc.moveTo(l.a.x, ay); nc.lineTo(l.b.x, by); } }
-  nc.stroke();
-  // hubs: bigger and brighter near the middle of the screen
-  nc.fillStyle = red;
-  for (const n of nodes) {
-    const y = n.y - sy; if (y < -10 || y > Hh + 10) continue;
-    const k = 1 - Math.min(1, Math.abs(y - mid) / mid);
-    nc.globalAlpha = .12 + .4 * k; nc.beginPath(); nc.arc(n.x, y, 1.2 + 2.3 * k * n.s, 0, 7); nc.fill();
-  }
-  // parcels with a short tail; scrolling moves them along their route
-  const go = calm ? 0 : scrollY / 650;
-  nc.lineCap = 'round';
-  for (const l of links) {
-    if (!l.pk) continue;
-    const ay = l.a.y - sy, by = l.b.y - sy; if (out(ay, by)) continue;
-    const t = (go * l.v + l.ph) % 1, pt = u => { u = l.rev ? 1 - u : u; return [l.a.x + (l.b.x - l.a.x) * u, ay + (by - ay) * u]; };
-    const [x, y] = pt(t), [tx, ty] = pt(Math.max(0, t - .12)), col = l.gold ? gold : red;
-    nc.globalAlpha = .35; nc.strokeStyle = col; nc.lineWidth = 2; nc.beginPath(); nc.moveTo(tx, ty); nc.lineTo(x, y); nc.stroke();
-    nc.globalAlpha = .85; nc.fillStyle = col; nc.shadowColor = col; nc.shadowBlur = 10;
-    nc.beginPath(); nc.arc(x, y, 2.6, 0, 7); nc.fill(); nc.shadowBlur = 0;
+  nc.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
+  for (let r = Math.floor(sy / gap), y0 = r * gap - sy; y0 < Hh + gap; r++, y0 += gap) {
+    for (let x = gap / 2; x < W; x += gap) {
+      // two slow waves crossing; only their crests lift the dots
+      const k = Math.max(0, Math.sin(x * .006 + r * gap * .004 - go) * .6 + Math.sin(x * .011 - r * gap * .007 + go * .7) * .4);
+      nc.globalAlpha = .07 + .2 * k * k;
+      nc.beginPath(); nc.arc(x, y0, .9 + 1.4 * k * k, 0, 7); nc.fill();
+    }
   }
   nc.globalAlpha = 1;
 }
 if (document.querySelector('main')) {
   document.body.prepend(net);
   buildNet();
-  addEventListener('load', buildNet);
   addEventListener('resize', buildNet);
-  new ResizeObserver(buildNet).observe(document.body);
 }
 function draw() {
   drawNet();
