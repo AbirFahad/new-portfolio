@@ -62,31 +62,28 @@ if (loader) {
   }
 }
 
-/* 5. Roles under the name flip like an airport departures board: the letters shuffle, then settle one by one, left to right */
+/* 5. Roles under the name: each one rolls up into view letter by letter, waits, then rolls up and out
+   as the next one rolls in (the look is in the CSS, "role roll") */
 const roles = ['Supply Chain Executive', 'S&OP + Demand Planner', 'AI + Vibe Coder', 'Import & LC Nerd', 'Excel + Power BI Builder'];
 const typed = $('typed');
 if (typed) {
   if (calm) typed.textContent = roles[0];
   else {
-    const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&+', esc = c => c === '&' ? '&amp;' : c;
     let r = 0;
-    (function flip() {
-      const from = typed.textContent, to = roles[r], n = Math.max(from.length, to.length);
-      // each letter gets its own moment to settle; until then it shows random gold letters
-      const done = [...Array(n)].map((_, i) => 4 + i * 1.6 + Math.random() * 4 | 0);
-      let f = 0;
-      (function frame() {
-        let html = '';
-        for (let i = 0; i < n; i++) {
-          if (f >= done[i]) html += esc(to[i] || '');
-          else if ((from[i] || to[i]) === ' ' && f < done[i] / 2) html += ' ';
-          else html += '<b>' + ABC[Math.random() * ABC.length | 0] + '</b>';
-        }
-        typed.innerHTML = html.replace(/\s+$/, '');
-        if (++f <= Math.max(...done)) setTimeout(frame, 45);
-        else { typed.textContent = to; r = (r + 1) % roles.length; setTimeout(flip, 2600); }
-      })();
-    })();
+    const show = () => {
+      const word = roles[r];
+      typed.setAttribute('aria-label', word);
+      typed.innerHTML = [...word].map((ch, k) => ch === ' ' ? ' ' : '<i aria-hidden="true" style="--k:' + k + '">' + (ch === '&' ? '&amp;' : ch) + '</i>').join('');
+      typed.className = 'pre';
+      typed.offsetWidth;  // let the browser see the start position before rolling in
+      typed.className = '';
+      setTimeout(() => {
+        typed.className = 'out';
+        r = (r + 1) % roles.length;
+        setTimeout(show, 450 + word.length * 22);
+      }, 2800);
+    };
+    show();
   }
 }
 
@@ -125,15 +122,21 @@ if (nameEl && !calm) {
   let c = 0, total = 0;
   const gaps = chars.map((ch, k) => k && chars[k - 1].parentNode !== ch.parentNode ? 260 : 62 + (k * 37 % 5) * 7);  // a short pause between the lines
   setTimeout(function step() {
-    chars[c].classList.remove('off');
+    chars[c].classList.remove('off'); chars[c].classList.add('hot');
+    if (c) chars[c - 1].classList.remove('hot');  // the letter inside the block shows white so it reads on the red
     put(chars[c], true);
     if (++c < chars.length) setTimeout(step, gaps[c]);
-    else {
+    else setTimeout(() => {
+      // the block steps past the full stop into the empty space after the name, blinks, then fades
+      const last = chars[c - 1], n = nameEl.getBoundingClientRect(), r = last.getBoundingClientRect();
+      last.classList.remove('hot');
+      caret.style.translate = r.right - n.left + r.height * .06 + 'px ' + caret.style.translate.split(' ')[1];
+      caret.style.width = r.height * .42 + 'px';
       caret.classList.add('idle');
       // after a moment the caret fades and the name goes back to plain text
       setTimeout(() => { caret.classList.add('gone'); spans.forEach((s, k) => s.textContent = words[k]); nameEl.classList.remove('typing'); }, 1500);
       setTimeout(() => caret.remove(), 1950);
-    }
+    }, 120);
   }, startAt);
   gaps.forEach(g => total += g);
   noteAt = startAt + total + 300;
