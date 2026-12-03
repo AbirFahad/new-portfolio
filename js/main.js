@@ -81,16 +81,52 @@ if (typed) {
   }
 }
 
-/* 5b. After the loader my name is revealed line by line: a red block sweeps across each line,
-   the words appear under it, then the block slides away (the look is in the CSS, "name reveal").
-   Then the "Right now" note types itself in. */
+/* 5b. After the loader my name types itself in: each letter rises out of a soft blur while a thin red caret
+   glides along behind it (the look is in the CSS, "name typing"). Then the "Right now" note types itself in. */
 const nameEl = document.querySelector('.hero .name'), noteT = $('note-t');
 const startAt = loader ? 1200 : 200;
 let noteAt = startAt;
 if (nameEl && !calm) {
-  nameEl.classList.add('rv');
-  setTimeout(() => nameEl.classList.add('go'), startAt);
-  noteAt = startAt + 1700;
+  const spans = [...nameEl.querySelectorAll('span')], words = spans.map(s => s.textContent), chars = [];
+  nameEl.setAttribute('aria-label', words.join(' '));
+  nameEl.classList.add('typing');
+  spans.forEach(s => {
+    s.setAttribute('aria-hidden', 'true');
+    // letters in their own boxes so they can rise in; spaces stay plain so lines still wrap normally
+    s.innerHTML = [...s.textContent].map(c => c === ' ' ? ' ' : '<i class="off">' + c + '</i>').join('');
+    chars.push(...s.querySelectorAll('i'));
+    // the orange name keeps one smooth gradient: each letter shows its own slice of it
+    if (s.classList.contains('red')) s.querySelectorAll('i').forEach(i => {
+      i.style.backgroundSize = s.offsetWidth + 'px 100%';
+      i.style.backgroundPosition = -i.offsetLeft + 'px 0';  // offsets are measured inside the line
+    });
+  });
+  const caret = document.createElement('span');
+  caret.className = 'ncaret'; caret.setAttribute('aria-hidden', 'true');
+  nameEl.append(caret);
+  let lastTop = null;
+  const put = (ch, end) => {
+    const n = nameEl.getBoundingClientRect(), r = ch.getBoundingClientRect(), top = ch.parentNode.offsetTop + ch.offsetTop;
+    caret.style.transition = lastTop === null || top !== lastTop ? 'none' : '';  // no glide when it moves to the next line
+    lastTop = top;
+    caret.style.translate = (end ? r.right : r.left) - n.left + 'px ' + (top + ch.offsetHeight / 2) + 'px';
+  };
+  put(chars[0], false);
+  let c = 0, total = 0;
+  const gaps = chars.map((ch, k) => k && chars[k - 1].parentNode !== ch.parentNode ? 260 : 62 + (k * 37 % 5) * 7);  // a short pause between the lines
+  setTimeout(function step() {
+    chars[c].classList.remove('off');
+    put(chars[c], true);
+    if (++c < chars.length) setTimeout(step, gaps[c]);
+    else {
+      caret.classList.add('idle');
+      // after a moment the caret fades and the name goes back to plain text
+      setTimeout(() => { caret.classList.add('gone'); spans.forEach((s, k) => s.textContent = words[k]); nameEl.classList.remove('typing'); }, 1500);
+      setTimeout(() => caret.remove(), 1950);
+    }
+  }, startAt);
+  gaps.forEach(g => total += g);
+  noteAt = startAt + total + 300;
 }
 if (noteT && !calm) {
   const full = noteT.dataset.text;
