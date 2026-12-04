@@ -961,6 +961,11 @@ html.light .vi-item.on b{color:color-mix(in srgb,var(--ac),#000 15%)}
 .pj-link{margin-top:auto;padding-top:6px;font-weight:700;color:var(--ac);text-decoration:none;transition:translate .25s cubic-bezier(.34,1.56,.64,1)}
 .pj:hover .pj-link{translate:5px 0}
 .pj-next{border-style:dashed}
+/* next-build card: a loading ring spins round the sparkle, which gently twinkles */
+.pj-next .pj-art::before{content:"";position:absolute;inset:0;margin:auto;width:120px;height:120px;border-radius:50%;border:3px solid color-mix(in srgb,var(--ac) 18%,transparent);border-top-color:var(--ac);animation:pj-load 1.3s linear infinite}
+.pj-next .pj-art .ic{animation:pj-twinkle 2.2s ease-in-out infinite}
+@keyframes pj-load{to{rotate:360deg}}
+@keyframes pj-twinkle{50%{scale:.8;rotate:18deg;opacity:.7}}
 /* "More on the way": little bricks drop in one by one, like a build in progress */
 .pj .pj-wip{display:flex;align-items:center;gap:12px;margin-top:4px;font-size:13px;color:var(--tx)}
 .pj-bricks{display:flex;gap:4px}
