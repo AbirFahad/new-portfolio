@@ -372,6 +372,14 @@ document.querySelectorAll('.post-grid').forEach(g => {
   }, 3500);
 });
 
+/* 10b. The Dhaka map pulls in a lot of Google code, so it only loads when you scroll near it (keeps phones fast) */
+const mapFrame = document.querySelector('iframe[data-src]');
+if (mapFrame) {
+  const load = () => { mapFrame.src = mapFrame.dataset.src; mapFrame.removeAttribute('data-src'); };
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '300px' }).observe(mapFrame);
+  else load();
+}
+
 /* 11. Live Dhaka time in the résumé map card and the footer */
 function clock() {
   const t = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date());
