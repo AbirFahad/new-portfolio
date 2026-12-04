@@ -675,7 +675,7 @@ if ('IntersectionObserver' in window) {
    Until that ID is filled in, the email joins SCM Daily Drop and the CV downloads right away
    (and someone who already gave an email gets it straight away next time).
    Once it is filled in, the CV only ever goes by email, so every request shows up in Kit. */
-const CV_FORM = '';
+const CV_FORM = '10282872';
 const NEWS_FORM = '10276311';
 const cvLink = document.querySelector('a[href$="cv.pdf"]');
 if (cvLink) {
