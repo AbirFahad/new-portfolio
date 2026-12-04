@@ -98,6 +98,8 @@ html.light .tag{background:#c42a19}
 :is(.win,.tile,.hl,.ct-card,.track-steps li,.ct-chips li,.vi-group,.pj,.mail,.cv,.pj-stack li,.vibe li):hover .ic path{animation:ic-draw .55s cubic-bezier(.65,0,.35,1)}
 @keyframes ic-draw{from{stroke-dashoffset:1}}
 .sub{color:var(--mu);margin:0 auto;max-width:480px}
+/* the word comes from data-w, drawn by CSS: it is decoration, so contrast checkers should not read it as text */
+.ghost-word::before{content:attr(data-w)}
 .ghost-word{position:absolute;top:40px;left:0;z-index:0;white-space:nowrap;font-weight:800;font-size:clamp(80px,17vw,240px);line-height:1;color:var(--tx);opacity:.045;pointer-events:none;user-select:none;will-change:transform}
 
 /* Fade-up when a block scrolls into view */
