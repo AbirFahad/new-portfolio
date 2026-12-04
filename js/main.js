@@ -160,11 +160,12 @@ if (typeof POSTS !== 'undefined') {
   const slug = c => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const list = $('blog-list');
   if (list) {
-    list.innerHTML = POSTS.map(p => '<a class="bpost reveal" data-cat="' + slug(p.cat) + '" href="' + esc(p.link) + '"' + out(p.link) + '>'
+    const own = POSTS.filter(p => !/^https?:/.test(p.link));  // Blog page lists only posts on this site, not LinkedIn links
+    list.innerHTML = own.map(p => '<a class="bpost reveal" data-cat="' + slug(p.cat) + '" href="' + esc(p.link) + '"' + out(p.link) + '>'
       + '<span class="bp-img"><img src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async"></span>'
       + '<span class="bp-meta"><span>' + "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\"/><path pathLength=\"1\" d=\"M16 2v4\"/><path pathLength=\"1\" d=\"M8 2v4\"/><path pathLength=\"1\" d=\"M3 10h18\"/></svg>" + esc(p.date) + '</span><span>' + "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z\"/><path pathLength=\"1\" d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path pathLength=\"1\" d=\"M12 11h4M12 16h4M8 11h.01M8 16h.01\"/></svg>" + esc(p.cat) + '</span></span>'
       + '<h2>' + esc(p.title) + '</h2><p>' + esc(p.text) + '</p><span class="bp-more">Keep reading <i>→</i></span></a>').join('');
-    const cats = [...new Set(POSTS.map(p => p.cat))];
+    const cats = [...new Set(own.map(p => p.cat))];
     $('blog-filters').innerHTML = '<button class="on" data-f="all" aria-pressed="true">All</button>'
       + cats.map(c => '<button data-f="' + slug(c) + '" aria-pressed="false">' + esc(c) + '</button>').join('');
   }
