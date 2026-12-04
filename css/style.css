@@ -1001,6 +1001,37 @@ html.light .vi-item.on b{color:color-mix(in srgb,var(--ac),#000 15%)}
 .art-body{padding:40px 0 20px;font-size:18px;line-height:1.75}
 .art-body h2{font-size:clamp(24px,3vw,32px);margin:40px 0 10px}
 .art-body blockquote{margin:30px 0;padding:6px 0 6px 22px;border-left:3px solid var(--ac);font-size:22px;font-weight:700}
+/* long-read post parts: TL;DR, lists, step cards, prompts, DNS table, cost tiles, talk box, author */
+.art-title{font-size:clamp(34px,5.4vw,64px);line-height:1.05;max-width:900px;margin-inline:auto}
+.art-body a:not(.btn,.pj-link){color:var(--ac);text-underline-offset:3px}
+.tldr{margin:0 0 30px;padding:20px 24px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--ln));background:color-mix(in srgb,var(--ac) 8%,var(--bg2))}
+.tldr b{display:inline-block;padding:3px 12px;border-radius:99px;background:#c42a19;color:#fff;font-size:13px;letter-spacing:.06em}
+.tldr p{margin:10px 0 0;font-size:17px}
+.art-list{padding-left:20px}.art-list li{margin:8px 0}.art-list li::marker{color:var(--ac)}
+.art-fig{margin:30px 0}.art-fig img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--ln)}
+.art-fig figcaption{margin-top:10px;color:var(--mu);font-size:14px;text-align:center}
+.art-steps{list-style:none;counter-reset:st;display:grid;gap:12px;padding:0}
+.art-steps li{counter-increment:st;position:relative;padding:16px 20px 16px 70px;border-radius:16px;background:var(--bg2);border:1px solid var(--ln);font-size:16px;line-height:1.6;transition:border-color .3s,translate .3s}
+.art-steps li:hover{border-color:var(--ac);translate:4px 0}
+.art-steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:18px;top:14px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--ac) 18%,var(--bg3));color:var(--ac);font-weight:800;font-size:15px}
+.prompt{margin:12px 0;padding:14px 18px;border-radius:14px;background:var(--bg3);border:1px solid var(--ln);font-family:ui-monospace,Consolas,monospace;font-size:15px;line-height:1.6}
+.prompt span{display:block;margin-bottom:4px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ac2)}
+.dns{margin:16px 0;border:1px solid var(--ln);border-radius:14px;overflow:hidden;font-size:15px}
+.dns div{display:grid;grid-template-columns:80px 1fr 1.3fr;gap:10px;padding:10px 16px;border-top:1px solid var(--ln)}
+.dns div:first-child{border-top:0;background:var(--bg3)}.dns span:last-child{font-family:ui-monospace,Consolas,monospace}
+.art-cost{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.art-cost div{padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--ln);text-align:center}
+.art-cost b{display:block;font-size:30px;color:var(--ac)}.art-cost span{color:var(--mu);font-size:14px}
+.art-cta{margin:44px 0 30px;padding:30px;border-radius:22px;text-align:center;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--ln));background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--ac) 18%,transparent),transparent 70%),var(--bg2)}
+.art-body .art-cta h2{margin:0 0 6px}.art-cta p{margin:0 0 18px;color:var(--mu);font-size:16px}
+.art-author{display:flex;gap:16px;align-items:flex-start;margin:0 0 30px;padding:20px;border-radius:18px;background:var(--bg2);border:1px solid var(--ln)}
+.art-author img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.art-author small{display:block;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.art-author b{font-size:18px}.art-author p{margin:4px 0 10px;color:var(--mu);font-size:15px;line-height:1.6}
+.art-links{display:flex;flex-wrap:wrap;gap:8px}.art-links a{padding:4px 12px;border-radius:99px;border:1px solid var(--ln);font-size:13px;font-weight:700;color:var(--tx)!important;text-decoration:none}
+.art-links a:hover{border-color:var(--ac)}
+.art-more{padding-top:20px}.art-more .head{text-align:center}.art-more > .more{display:table;margin:26px auto 0}
+@media (max-width:600px){.art-cost{grid-template-columns:1fr}.dns{font-size:13px}.dns div{grid-template-columns:52px 1fr 1.4fr;padding:9px 12px}.art-steps li{padding-left:62px}}
 @media (max-width:1050px){
   .hl-grid{grid-template-columns:1fr 1fr}
   .vault{grid-template-columns:1fr}

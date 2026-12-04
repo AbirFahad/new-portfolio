@@ -169,7 +169,8 @@ if (typeof POSTS !== 'undefined') {
       + cats.map(c => '<button data-f="' + slug(c) + '" aria-pressed="false">' + esc(c) + '</button>').join('');
   }
   const home = document.querySelector('.posts .post-grid');
-  if (home) home.innerHTML = POSTS.slice(0, 3).map(p => '<a class="post reveal" href="' + esc(p.link) + '"' + out(p.link) + '>'
+  if (home) home.innerHTML = POSTS.filter(p => !location.pathname.endsWith(p.link)).slice(0, 3).map(  // on a post page, skip the post you are reading
+   p => '<a class="post reveal" href="' + esc(p.link) + '"' + out(p.link) + '>'
     + '<img src="' + esc(p.img) + '" alt="" width="600" height="400" loading="lazy" decoding="async">'
     + '<div class="post-b"><small>' + esc(p.cat) + ' · ' + esc(p.date) + '</small><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p><span>Read the blog →</span></div></a>').join('');
 }

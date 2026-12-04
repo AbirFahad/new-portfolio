@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do You Still Need a Portfolio in the AI Era? How I Built Mine with Claude Code</title>
+<meta name="description" content="AI can write anyone's CV, so proof stands out. How I built my portfolio by talking to Claude Code: no WordPress, free GitHub Pages hosting, $15 and one week.">
+<meta name="theme-color" content="#141414">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Do You Still Need a Portfolio in the AI Era? How I Built Mine with Claude Code">
+<meta property="og:description" content="AI can write anyone's CV, so proof stands out. How I built my portfolio by talking to Claude Code: no WordPress, free GitHub Pages hosting, $15 and one week.">
+<meta property="og:image" content="https://abdullahalfahad.me/img/posts/portfolio-ai-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Do you still need a portfolio in the AI era? Cover with Abdullah Al Fahad">
+<meta property="og:url" content="https://abdullahalfahad.me/posts/portfolio-with-claude-code">
+<meta property="og:site_name" content="Abdullah Al Fahad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Abdullah Al Fahad">
+<link rel="canonical" href="https://abdullahalfahad.me/posts/portfolio-with-claude-code">
+<!-- the opening counter shows once per visit -->
+<script>try{sessionStorage.seen&&document.documentElement.classList.add("seen")}catch(e){}</script>
+<link rel="icon" href="../favicon.ico?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- font loads in the background so the page shows straight away (it swaps in when ready) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="../css/style.css?v=42">
+<!-- Facts about this post for search engines and AI answers -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://abdullahalfahad.me/posts/portfolio-with-claude-code#post",
+   "headline": "Do You Still Need a Portfolio in the AI Era? How I Built Mine with Claude Code",
+   "description": "AI can write anyone's CV, so proof stands out. How I built my portfolio by talking to Claude Code: no WordPress, free GitHub Pages hosting, $15 and one week.",
+   "image": "https://abdullahalfahad.me/img/posts/portfolio-ai-cover.jpg",
+   "url": "https://abdullahalfahad.me/posts/portfolio-with-claude-code",
+   "mainEntityOfPage": "https://abdullahalfahad.me/posts/portfolio-with-claude-code",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://abdullahalfahad.me/#person"
+   },
+   "publisher": {
+    "@id": "https://abdullahalfahad.me/#person"
+   },
+   "isPartOf": {
+    "@id": "https://abdullahalfahad.me/#website"
+   },
+   "keywords": "portfolio, Claude Code, AI, vibe coding, GitHub Pages"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://abdullahalfahad.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://abdullahalfahad.me/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Do you still need a portfolio in the AI era?",
+     "item": "https://abdullahalfahad.me/posts/portfolio-with-claude-code"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Loader: blinking "AF." over a red counter 0 to 100, then three panels slide up one after another to open the page -->
+<div class="loader" id="loader" aria-hidden="true"><span class="ld-cols"><i></i><i></i><i></i></span><div class="ld"><b class="ld-logo">AF<span>.</span></b><span id="loader-n">0</span></div><i></i></div>
+
+<!-- Red reading bar along the top -->
+<div class="topbar" id="topbar"></div>
+
+<!-- Menu: full bar on computers, small drop-down card on phones -->
+<header class="nav">
+  <a class="logo" href="../" aria-label="Abdullah Al Fahad, home">AF</a>
+  <nav class="links" id="menu" aria-label="Main">
+    <a class="link" href="../">Home +</a>
+    <a class="link" href="../experience">Experience +</a>
+    <a class="link" href="../certificates">Certificates +</a>
+    <a class="link" href="../projects">Projects +</a>
+    <a class="link" href="../blog">Blog +</a>
+    <a class="link" href="../gallery">Gallery +</a>
+    <a class="link" href="../contact">Get in Touch +</a>
+  </nav>
+  <div class="nav-social">
+    <a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:abirfahad2003@gmail.com">Email</a>
+  </div>
+  <button class="theme" id="theme" aria-label="Switch to light mode"><span aria-hidden="true">☀</span></button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- Blog post: Do you still need a portfolio in the AI era? (Dec 2026) -->
+<article class="article">
+  <header class="phead">
+    <span class="tag reveal">AI &amp; tools</span>
+    <h1 class="ptitle art-title" data-split>Do you still need a portfolio in the AI era?</h1>
+    <p class="art-meta reveal"><span>By Abdullah Al Fahad</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> Dec 2026</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path pathLength="1" d="M14 2v4a2 2 0 0 0 2 2h4"/><path pathLength="1" d="M8 13h8M8 17h8"/></svg> 5 min read</span></p>
+  </header>
+  <img class="art-img reveal" src="img/posts/portfolio-ai-cover.webp" alt="Cover: Do you still need a portfolio in the AI era? How I built mine with Claude Code, $15 and one week." width="1200" height="630" fetchpriority="high">
+  <div class="art-body">
+    <div class="tldr"><b>TL;DR</b>
+      <p>AI can write anyone&rsquo;s CV, so proof is what makes you stand out, and a portfolio is proof. I built mine by describing it to Claude Code in plain words. No WordPress, free hosting on GitHub, my own domain. It cost $15 and took one week.</p>
+    </div>
+
+    <p>Today anyone can ask an AI to write a polished CV in thirty seconds. That sounds like good news for job seekers. It is also the problem: when every CV reads well, a CV alone stops telling an employer much.</p>
+    <p>So does a portfolio still matter? I think it matters more than before. Here is why, and exactly how I built mine without being a coder.</p>
+
+    <h2>Why a portfolio matters more now</h2>
+    <p>Employers already look you up. In a <a href="https://www.cnbc.com/2017/08/18/more-than-half-of-employers-wont-hire-someone-they-cant-find-online.html" target="_blank" rel="noopener">2017 CareerBuilder survey</a> of over 2,300 hiring managers, 70% said they use social media to screen candidates, and 57% said they are less likely to interview someone they can&rsquo;t find online.</p>
+    <p>When they search your name, a portfolio decides what they find first. It shows your real work, your photos, your certificates and how you think, in one place you control.</p>
+    <blockquote>A CV says what you can do. A portfolio shows it.</blockquote>
+
+    <h2>Why I skipped WordPress</h2>
+    <p>Most portfolio guides start with WordPress, a theme and a stack of plugins. I went simpler: plain web pages (HTML, CSS and a little JavaScript) that Claude Code wrote for me. That gave me three things:</p>
+    <ul class="art-list">
+      <li><b>Free hosting.</b> GitHub Pages serves the site straight from my GitHub account.</li>
+      <li><b>Speed.</b> No plugins or database, so pages load fast, which matters because most people will open it on a phone.</li>
+      <li><b>Full control.</b> Every word, colour and animation is exactly what I asked for.</li>
+    </ul>
+    <figure class="art-fig reveal">
+      <img src="img/posts/portfolio-ai-before-after.webp" alt="My first portfolio with a green theme next to the current red and black version" width="1200" height="410" loading="lazy" decoding="async">
+      <figcaption>Version 1 (left) and the red and black version that is live now (right). Both built by talking to AI.</figcaption>
+    </figure>
+
+    <h2>The whole process in 6 steps</h2>
+    <ol class="art-steps">
+      <li><b>Describe it.</b> Tell Claude Code what the page should say and how it should feel, in plain words. No code needed.</li>
+      <li><b>Let AI build it.</b> Claude Code writes the pages. You look, then ask for changes until it feels right.</li>
+      <li><b>Test on phone and computer.</b> Check every page on a small screen. Most visitors will be on mobile.</li>
+      <li><b>Publish free on GitHub Pages.</b> Put the files in a GitHub repository and switch on Pages in its settings.</li>
+      <li><b>Connect your own domain.</b> In your domain&rsquo;s DNS settings, point it at GitHub (the records are below).</li>
+      <li><b>Help Google find you.</b> Good page titles, a sitemap, Google Search Console, and a PageSpeed check.</li>
+    </ol>
+
+    <h2>Prompts I actually sent</h2>
+    <p>You don&rsquo;t need special wording. These are real messages from my chat, typos and all:</p>
+    <div class="prompt"><span>Prompt</span>remove the CV from header.</div>
+    <div class="prompt"><span>Prompt</span>whenever someone clicks my mail it must be copied to clipboad, and icon on the left shows it that it coppied with color change the go backs to normal</div>
+    <div class="prompt"><span>Prompt</span>can you make fix these issues? i need top rating with performance</div>
+    <p>Each one became a working change on the site. The trick is to say what you want to see, not how to code it.</p>
+
+    <h2>Connecting the domain</h2>
+    <p>This was the only part that felt technical. In my domain&rsquo;s DNS settings I added four A records for the main address and one CNAME for www, exactly as <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener">GitHub&rsquo;s guide</a> lists them:</p>
+    <div class="dns" role="table" aria-label="DNS records for GitHub Pages">
+      <div role="row"><b role="columnheader">Type</b><b role="columnheader">Name</b><b role="columnheader">Points to</b></div>
+      <div role="row"><span role="cell">A</span><span role="cell">@ (main domain)</span><span role="cell">185.199.108.153</span></div>
+      <div role="row"><span role="cell">A</span><span role="cell">@</span><span role="cell">185.199.109.153</span></div>
+      <div role="row"><span role="cell">A</span><span role="cell">@</span><span role="cell">185.199.110.153</span></div>
+      <div role="row"><span role="cell">A</span><span role="cell">@</span><span role="cell">185.199.111.153</span></div>
+      <div role="row"><span role="cell">CNAME</span><span role="cell">www</span><span role="cell">yourname.github.io</span></div>
+    </div>
+    <p>Leave your email records (MX and friends) alone, or your email stops working.</p>
+
+    <h2>Mistakes I made, so you don&rsquo;t</h2>
+    <ul class="art-list">
+      <li><b>The www record.</b> I deleted it, re-added it with the old value, then typed the address into the wrong box. Go slowly and check each field before saving.</li>
+      <li><b>A slow phone score.</b> PageSpeed gave my site 81 on mobile. The cause was a Google map loading the moment the page opened, plus a photo too big for phones. Loading the map only when you scroll to it, and serving a smaller photo, brought the main content up in about 2.3 seconds on a simulated slow phone.</li>
+      <li><b>Extra scripts.</b> I added Google Tag Manager, then took it out again. Every extra script costs speed on phones, so add one only when you will actually use it.</li>
+    </ul>
+
+    <h2>What it cost</h2>
+    <div class="art-cost">
+      <div><b>$15</b><span>in total</span></div>
+      <div><b>1 week</b><span>to build</span></div>
+      <div><b>$0</b><span>hosting, on GitHub Pages</span></div>
+    </div>
+
+    <h2>The bottom line</h2>
+    <p>AI didn&rsquo;t make portfolios less useful. It made them easier to build and more important to have. If you can describe what you want, you can have a fast, personal site live in a week.</p>
+    <blockquote>The best time to build your proof is before someone asks for it.</blockquote>
+
+    <div class="art-cta reveal">
+      <h2>Want a site like this?</h2>
+      <p>Building a portfolio, or stuck on a step above? Tell me what you have in mind.</p>
+      <a class="btn" href="contact">Let&rsquo;s talk <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="art-author">
+      <img src="images/headshot.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+      <div><small>Written by</small><b>Abdullah Al Fahad</b>
+        <p>Supply Chain Executive at Rani Food Industries, Dhaka. I plan materials and packaging so production never waits, and I build websites and AI workflows by vibe coding.</p>
+        <span class="art-links"><a href="experience">Résumé</a><a href="projects">Projects</a><a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener">LinkedIn</a></span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="posts art-more" aria-labelledby="more-h">
+  <div class="head reveal"><h2 id="more-h">Keep reading.</h2></div>
+  <div class="post-grid"></div>
+  <a class="pj-link more" href="blog">All posts &rarr;</a>
+</section>
+</main>
+
+<!-- Footer (same on every page): SCM Daily Drop sign-up (js part 20), icons + links, 4 facts -->
+<footer class="ft2">
+  <div class="ft-cta">
+    <span class="tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path pathLength="1" d="M3.3 7 12 12l8.7-5"/><path pathLength="1" d="M12 22V12"/><path pathLength="1" d="M7.5 4.27l9 5.15"/></svg> Newsletter · Sun · Tue · Thu</span>
+    <p class="ft-big">SCM Daily Drop.</p>
+    <div class="ft-row">
+      <p class="glow-word" aria-hidden="true">Join free!</p>
+      <!-- Sign-up goes to Kit (kit.com). Form 10276311 = SCM Daily Drop. -->
+      <form class="mailbox" action="https://app.kit.com/forms/10276311/subscriptions" method="post" data-subject="Subscribe me to SCM Daily Drop" novalidate>
+        <input type="email" name="email_address" placeholder="Enter your email address" aria-label="Your email address" autocomplete="email" required>
+        <button class="mb-btn" type="submit">Send</button>
+      </form>
+    </div>
+    <p class="mb-msg" role="status"></p>
+    <p class="news-sub">Supply chain, explained like a friend would. A free 4-minute read.</p>
+  </div>
+  <div class="ft-grid">
+    <div>
+      <p class="ft-name">Abdullah Al <span>Fahad.</span></p>
+      <p class="ft-sum">I plan materials and packaging at Rani Food Industries, so production never waits.</p>
+      <div class="ft-pills">
+        <span class="ft-pill"><i class="ft-live" aria-hidden="true"></i>Open to ideas &amp; collabs</span>
+        <span class="ft-pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b class="ft-time">--:--</b> in Dhaka</span>
+      </div>
+      <a class="ft-talk" href="../contact">
+        <span><b>Got a supply chain puzzle?</b><small>Let&rsquo;s work it out together.</small></span>
+        <span class="ft-talk-btn">Let&rsquo;s talk <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+    <div class="ft-right">
+      <ul class="facts">
+        <li><b>Dhaka, Bangladesh</b><span>Where I'm based</span></li>
+        <li><b><a class="mail-copy" href="mailto:abirfahad2003@gmail.com" data-mail="abirfahad2003@gmail.com" title="Click to copy"><i class="mc-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="ic ok" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><span>abirfahad2003@gmail.com</span></a></b><b><a class="mail-copy" href="mailto:info@abdullahalfahad.me" data-mail="info@abdullahalfahad.me" title="Click to copy"><i class="mc-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="ic ok" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><span>info@abdullahalfahad.me</span></a></b><span>Email me through (click to copy)</span></li>
+      </ul>
+      <div class="ft-icons">
+        <a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path pathLength="1" d="M8 11v5"/><path pathLength="1" d="M8 8v.01"/><path pathLength="1" d="M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg></a>
+        <a href="https://www.instagram.com/abirfahad_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path pathLength="1" d="M17.5 6.5v.01"/></svg></a>
+        <a href="https://www.facebook.com/AbdullahAlFahad03" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+        <a href="https://github.com/AbirFahad" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path pathLength="1" d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a href="mailto:abirfahad2003@gmail.com" aria-label="Email (Gmail)" title="Email me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M22 6 12 13 2 6"/></svg></a>
+      </div>
+      <nav class="ft-nav" aria-label="Footer">
+        <a href="../">Home</a><a href="../experience">Experience</a><a href="../certificates">Certificates</a><a href="../projects">Projects</a><a href="../blog">Blog</a><a href="../gallery">Gallery</a><a href="../contact">Get in Touch</a>
+      </nav>
+    </div>
+  </div>
+  <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
+</footer>
+<script src="../js/posts.js?v=42"></script>
+<script src="../js/main.js?v=42"></script>
+</body>
+</html>
