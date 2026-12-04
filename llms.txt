@@ -12,12 +12,12 @@
 
 ## Pages
 - [Home](https://abdullahalfahad.me/): who he is and what he works on
-- [Experience](https://abdullahalfahad.me/experience.html): résumé, work history and education
-- [Certificates](https://abdullahalfahad.me/certificates.html): certificates, leadership, competitions and academic record
-- [Projects](https://abdullahalfahad.me/projects.html): websites built with AI by vibe coding
-- [Blog](https://abdullahalfahad.me/blog.html): weekly posts on supply chain, factory visits and building with AI
-- [Gallery](https://abdullahalfahad.me/gallery.html): photos from factory visits, events and work
-- [Contact](https://abdullahalfahad.me/contact.html): email, LinkedIn or a message
+- [Experience](https://abdullahalfahad.me/experience): résumé, work history and education
+- [Certificates](https://abdullahalfahad.me/certificates): certificates, leadership, competitions and academic record
+- [Projects](https://abdullahalfahad.me/projects): websites built with AI by vibe coding
+- [Blog](https://abdullahalfahad.me/blog): weekly posts on supply chain, factory visits and building with AI
+- [Gallery](https://abdullahalfahad.me/gallery): photos from factory visits, events and work
+- [Contact](https://abdullahalfahad.me/contact): email, LinkedIn or a message
 
 ## Contact
 - Email: abirfahad2003@gmail.com or info@abdullahalfahad.me

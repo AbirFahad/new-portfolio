@@ -5,7 +5,7 @@
    - cat:   the group shown on the card and in the filter buttons
    - img:   a picture in the images or img folder
    - text:  one short line about the post
-   - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from blog/post-template.html */
+   - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from posts/post-template.html */
 const POSTS = [
   { title: 'Claude Design is coming', date: 'Nov 2026', cat: 'AI & tools',
     img: 'img/posts/post-claude-600.jpg', text: 'From a text tool to a full creative workspace.',
