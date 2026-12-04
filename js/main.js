@@ -376,6 +376,7 @@ document.querySelectorAll('.post-grid').forEach(g => {
 function clock() {
   const t = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date());
   if ($('clock')) $('clock').textContent = t;
+  document.querySelectorAll('.ft-time').forEach(e => e.textContent = t);
   if ($('clock-box')) $('clock-box').textContent = t + ' in Dhaka';
 }
 clock(); setInterval(clock, 30000);
@@ -541,6 +542,20 @@ document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
   const say = t => { b.textContent = t; setTimeout(() => b.textContent = 'Copy', 1800); };
   // some browsers block copying (or have no clipboard at all): say so instead of failing silently
   Promise.resolve().then(() => navigator.clipboard.writeText(b.dataset.copy)).then(() => say('Copied ✓'), () => say('Copy failed'));
+});
+
+/* Email addresses (hero + footer): a click copies the address instead of opening the mail app;
+   a gold tick pops in on its right for a moment, and a hidden status tells screen readers */
+const mcSay = document.createElement('span');
+mcSay.className = 'vh'; mcSay.setAttribute('role', 'status'); document.body.append(mcSay);
+document.addEventListener('click', e => {
+  const a = e.target.closest('.mail-copy');
+  if (!a) return;
+  e.preventDefault();
+  Promise.resolve().then(() => navigator.clipboard.writeText(a.dataset.mail)).then(() => {
+    a.classList.add('done'); mcSay.textContent = 'Copied ' + a.dataset.mail;
+    clearTimeout(a.t); a.t = setTimeout(() => { a.classList.remove('done'); mcSay.textContent = ''; }, 1600);
+  }, () => { location.href = a.href; }); // no clipboard: fall back to opening the mail app
 });
 
 /* 19. Experience: side menu lights up the part you're reading; Print button.

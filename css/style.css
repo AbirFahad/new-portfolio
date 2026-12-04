@@ -438,12 +438,40 @@ blockquote p:last-child::after{content:"\201D"}
 .ft-row{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
 .ft-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;padding:60px 0}
 .ft-icons{display:flex;gap:12px}
+/* footer status pills + "let's talk" card (sits above the round icons) */
+.ft-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.ft-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--bg3);font-size:14px;font-weight:600}
+.ft-pill b{font-weight:800}
+.ft-pill .ic{width:16px;height:16px;fill:none;stroke:var(--ac2);stroke-width:2;stroke-linecap:round}
+.ft-live{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgb(34 197 94 / .6);animation:ft-live 2s ease-out infinite}
+@keyframes ft-live{to{box-shadow:0 0 0 9px rgb(34 197 94 / 0)}}
+.ft-talk{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:520px;margin-bottom:26px;padding:20px 22px;border-radius:20px;text-decoration:none;color:inherit;border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(115deg,var(--ac),transparent 45%,transparent 60%,var(--ac2)) border-box;transition:translate .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.ft-talk b{display:block;font-size:19px;font-weight:800}
+.ft-talk small{display:block;margin-top:4px;font-size:14px;color:var(--mu)}
+.ft-talk-btn{flex:none;padding:12px 22px;border-radius:99px;background:var(--ac);color:#fff;font-weight:700;box-shadow:0 0 26px color-mix(in srgb,var(--ac) 55%,transparent);transition:box-shadow .3s}
+.ft-talk-btn span{display:inline-block;transition:translate .3s cubic-bezier(.34,1.56,.64,1)}
+.ft-talk:hover{translate:0 -3px;box-shadow:0 18px 40px color-mix(in srgb,var(--ac) 18%,transparent)}
+.ft-talk:hover .ft-talk-btn{box-shadow:0 0 38px color-mix(in srgb,var(--ac) 80%,transparent)}
+.ft-talk:hover .ft-talk-btn span{translate:4px 0}
 .ft-icons a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:17px;color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);transition:background .3s,color .3s,box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
 .ft-icons a:hover{background:var(--ac);color:#fff;box-shadow:0 0 30px color-mix(in srgb,var(--ac) 60%,transparent)}
 .ft-nav{display:flex;flex-wrap:wrap;row-gap:14px;margin-top:30px;max-width:520px}
 .ft-nav a{text-decoration:none;font-weight:600;font-size:17px;transition:color .3s}
 .ft-nav a:not(:last-child)::after{content:"/";margin:0 16px;color:var(--mu)}
 .ft-nav a:hover{color:var(--ac)}
+/* click-to-copy email: nothing extra shows until it is clicked, then a gold tick pops in on the right for a moment */
+.mail-copy{display:inline-flex;align-items:center;gap:.45em;color:inherit;text-decoration:none}
+.reach a.mail-copy{border-bottom:0;padding:0}
+.reach a.mail-copy span{border-bottom:2px solid var(--ac);padding-bottom:2px;transition:border-color .3s}
+.mc-ic{order:1;position:relative;flex:none;display:grid;place-items:center;width:0;margin-left:-.45em;opacity:0;scale:.3;height:1.5em;border-radius:50%;border:1px solid var(--ln);background:var(--bg2);color:var(--mu);transition:background .3s,border-color .3s,color .3s,opacity .25s,width .3s,margin .3s,scale .35s cubic-bezier(.34,1.56,.64,1)}
+.mc-ic svg{grid-area:1/1;width:.85em;height:.85em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,scale .35s cubic-bezier(.34,1.56,.64,1)}
+.mc-ic .ok{opacity:0;scale:.3}
+.mail-copy.done .mc-ic{width:1.5em;margin-left:0;opacity:1;background:var(--ac2);border-color:var(--ac2);color:#161616;scale:1.15;box-shadow:0 0 16px color-mix(in srgb,var(--ac2) 60%,transparent)}
+.mail-copy.done .mc-ic svg:first-child{opacity:0;scale:.3}
+.mail-copy.done .mc-ic .ok{opacity:1;scale:1}
+.mail-copy.done span{color:var(--ac2);border-color:var(--ac2)}
+.facts b + b{margin-top:8px;font-size:clamp(14px,1.3vw,17px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}
 .facts b{display:block;font-size:clamp(16px,1.6vw,21px);font-weight:800;overflow-wrap:anywhere}
 .facts span{display:block;margin-top:6px;font-size:14px;color:var(--mu)}
@@ -1026,6 +1054,7 @@ html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
 
 /* Reduce motion on the device: stop all animation and show everything */
 @media (prefers-reduced-motion:reduce){
+  .ft-live{animation:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
   .lit span{background-size:100% 100%}
