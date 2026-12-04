@@ -438,6 +438,10 @@ blockquote p:last-child::after{content:"\201D"}
 .ft-row{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
 .ft-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;padding:60px 0}
 .ft-icons{display:flex;gap:12px}
+/* footer name (two lines like the hero: white, then the red-gold gradient) + one-line summary */
+.ft-name{margin:0;font-size:clamp(36px,4.6vw,58px);font-weight:800;letter-spacing:-.04em;line-height:.98}
+.ft-name span{display:block;width:fit-content;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ft-sum{margin:14px 0 22px;max-width:460px;font-size:17px;line-height:1.55;color:var(--mu)}
 /* footer status pills + "let's talk" card (sits above the round icons) */
 .ft-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .ft-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--bg3);font-size:14px;font-weight:600}
