@@ -11,9 +11,9 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Do You Still Need a Portfolio in the AI Era? How I Built Mine with Claude Code">
 <meta property="og:description" content="AI can write anyone's CV, so proof stands out. How I built my portfolio by talking to Claude Code: no WordPress, free GitHub Pages hosting, $15 and one week.">
-<meta property="og:image" content="https://abdullahalfahad.me/img/posts/portfolio-ai-cover.jpg">
+<meta property="og:image" content="https://abdullahalfahad.me/img/posts/portfolio-ai-cover2.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="Do you still need a portfolio in the AI era? Cover with Abdullah Al Fahad">
 <meta property="og:url" content="https://abdullahalfahad.me/posts/portfolio-with-claude-code">
 <meta property="og:site_name" content="Abdullah Al Fahad">
@@ -28,7 +28,7 @@
 <!-- font loads in the background so the page shows straight away (it swaps in when ready) -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="../css/style.css?v=42">
+<link rel="stylesheet" href="../css/style.css?v=44">
 <!-- Facts about this post for search engines and AI answers -->
 <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
    "@id": "https://abdullahalfahad.me/posts/portfolio-with-claude-code#post",
    "headline": "Do You Still Need a Portfolio in the AI Era? How I Built Mine with Claude Code",
    "description": "AI can write anyone's CV, so proof stands out. How I built my portfolio by talking to Claude Code: no WordPress, free GitHub Pages hosting, $15 and one week.",
-   "image": "https://abdullahalfahad.me/img/posts/portfolio-ai-cover.jpg",
+   "image": "https://abdullahalfahad.me/img/posts/portfolio-ai-cover2.jpg",
    "url": "https://abdullahalfahad.me/posts/portfolio-with-claude-code",
    "mainEntityOfPage": "https://abdullahalfahad.me/posts/portfolio-with-claude-code",
    "datePublished": "2026-12-04",
@@ -118,7 +118,7 @@
     <h1 class="ptitle art-title" data-split>Do you still need a portfolio in the AI era?</h1>
     <p class="art-meta reveal"><span>By Abdullah Al Fahad</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> Dec 2026</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path pathLength="1" d="M14 2v4a2 2 0 0 0 2 2h4"/><path pathLength="1" d="M8 13h8M8 17h8"/></svg> 5 min read</span></p>
   </header>
-  <img class="art-img reveal" src="img/posts/portfolio-ai-cover.webp" alt="Cover: Do you still need a portfolio in the AI era? How I built mine with Claude Code, $15 and one week." width="1200" height="630" fetchpriority="high">
+  <img class="art-img reveal" src="img/posts/portfolio-ai-cover2.webp" alt="Cover: Do you still need a portfolio in the AI era? How I built mine with Claude Code. Abdullah Al Fahad points at his portfolio on a laptop." width="1200" height="675" fetchpriority="high">
   <div class="art-body">
     <div class="tldr"><b>TL;DR</b>
       <p>AI can write anyone&rsquo;s CV, so proof is what makes you stand out, and a portfolio is proof. I built mine by describing it to Claude Code in plain words. No WordPress, free hosting on GitHub, my own domain. It cost $15 and took one week.</p>
@@ -150,7 +150,7 @@
       <li><b>Let AI build it.</b> Claude Code writes the pages. You look, then ask for changes until it feels right.</li>
       <li><b>Test on phone and computer.</b> Check every page on a small screen. Most visitors will be on mobile.</li>
       <li><b>Publish free on GitHub Pages.</b> Put the files in a GitHub repository and switch on Pages in its settings.</li>
-      <li><b>Connect your own domain.</b> In your domain&rsquo;s DNS settings, point it at GitHub (the records are below).</li>
+      <li><b>Connect your own domain.</b> Point your domain at GitHub so the site lives at your own name.</li>
       <li><b>Help Google find you.</b> Good page titles, a sitemap, Google Search Console, and a PageSpeed check.</li>
     </ol>
 
@@ -161,17 +161,16 @@
     <div class="prompt"><span>Prompt</span>can you make fix these issues? i need top rating with performance</div>
     <p>Each one became a working change on the site. The trick is to say what you want to see, not how to code it.</p>
 
-    <h2>Connecting the domain</h2>
-    <p>This was the only part that felt technical. In my domain&rsquo;s DNS settings I added four A records for the main address and one CNAME for www, exactly as <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener">GitHub&rsquo;s guide</a> lists them:</p>
-    <div class="dns" role="table" aria-label="DNS records for GitHub Pages">
-      <div role="row"><b role="columnheader">Type</b><b role="columnheader">Name</b><b role="columnheader">Points to</b></div>
-      <div role="row"><span role="cell">A</span><span role="cell">@ (main domain)</span><span role="cell">185.199.108.153</span></div>
-      <div role="row"><span role="cell">A</span><span role="cell">@</span><span role="cell">185.199.109.153</span></div>
-      <div role="row"><span role="cell">A</span><span role="cell">@</span><span role="cell">185.199.110.153</span></div>
-      <div role="row"><span role="cell">A</span><span role="cell">@</span><span role="cell">185.199.111.153</span></div>
-      <div role="row"><span role="cell">CNAME</span><span role="cell">www</span><span role="cell">yourname.github.io</span></div>
-    </div>
-    <p>Leave your email records (MX and friends) alone, or your email stops working.</p>
+    <h2>What I put on mine (and why)</h2>
+    <p>A portfolio is not a longer CV. Each page on my site answers one question an employer would otherwise have to ask:</p>
+    <ul class="art-list">
+      <li><b>Experience.</b> My work history as a timeline, so the path is clear in seconds.</li>
+      <li><b>Certificates.</b> All of them in one place, so nobody has to ask me for scans.</li>
+      <li><b>Gallery.</b> Photos from factory visits and events: proof that I work on the floor, not only at a desk.</li>
+      <li><b>Projects.</b> The websites I have built, including this one.</li>
+      <li><b>Blog.</b> Short reads on supply chain and AI, so people can see how I think.</li>
+    </ul>
+    <p>None of this needs to be fancy. It needs to be real, easy to find, and yours.</p>
 
     <h2>Mistakes I made, so you don&rsquo;t</h2>
     <ul class="art-list">
@@ -262,7 +261,7 @@
   </div>
   <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
 </footer>
-<script src="../js/posts.js?v=42"></script>
-<script src="../js/main.js?v=42"></script>
+<script src="../js/posts.js?v=44"></script>
+<script src="../js/main.js?v=44"></script>
 </body>
 </html>

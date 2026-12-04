@@ -404,8 +404,9 @@ if (back) back.onclick = e => {
 document.querySelectorAll('[data-split]').forEach(el => {
   el.setAttribute('aria-label', el.textContent);
   let n = 0;
-  el.innerHTML = [...el.textContent].map(c => c === ' ' ? ' ' :
-    '<span class="ch" aria-hidden="true" style="--i:' + n + ';--r:' + (n++ % 2 ? -12 : 10) + 'deg">' + c + '</span>').join('');
+  // each word stays in one piece (class "w"), so a long title wraps between words, never mid-word
+  el.innerHTML = el.textContent.split(' ').map(w => '<span class="w">' + [...w].map(c =>
+    '<span class="ch" aria-hidden="true" style="--i:' + n + ';--r:' + (n++ % 2 ? -12 : 10) + 'deg">' + c + '</span>').join('') + '</span>').join(' ');
 });
 setTimeout(() => document.querySelectorAll('[data-split], .route').forEach(el => el.classList.add('go')), calm || !loader ? 0 : 1100);
 

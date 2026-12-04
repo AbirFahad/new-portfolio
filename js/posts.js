@@ -8,7 +8,7 @@
    - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from posts/post-template.html */
 const POSTS = [
   { title: 'Do you still need a portfolio in the AI era?', date: 'Dec 2026', cat: 'AI & tools',
-    img: 'img/posts/portfolio-ai-cover-600.webp', text: 'How I built mine with Claude Code: $15 and one week.',
+    img: 'img/posts/portfolio-ai-cover2-600.webp', text: 'How I built mine with Claude Code: $15 and one week.',
     link: 'posts/portfolio-with-claude-code' },
   { title: 'Claude Design is coming', date: 'Nov 2026', cat: 'AI & tools',
     img: 'img/posts/post-claude-600.jpg', text: 'From a text tool to a full creative workspace.',
