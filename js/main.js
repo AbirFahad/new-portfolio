@@ -72,8 +72,8 @@ if (typed) {
     let r = 0;
     const show = () => {
       const word = roles[r];
-      typed.setAttribute('aria-label', word);
-      typed.innerHTML = [...word].map((ch, k) => ch === ' ' ? ' ' : '<i aria-hidden="true" style="--k:' + k + '">' + (ch === '&' ? '&amp;' : ch) + '</i>').join('');
+      // a plain span may not carry aria-label, so the full role sits in hidden text for screen readers and AI agents
+      typed.innerHTML = '<span class="vh">' + word.replace(/&/g, '&amp;') + '</span>' + [...word].map((ch, k) => ch === ' ' ? ' ' : '<i aria-hidden="true" style="--k:' + k + '">' + (ch === '&' ? '&amp;' : ch) + '</i>').join('');
       typed.className = 'pre';
       typed.offsetWidth;  // let the browser see the start position before rolling in
       typed.className = '';
