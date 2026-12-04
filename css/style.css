@@ -436,7 +436,11 @@ blockquote p:last-child::after{content:"\201D"}
 .ft-cta{padding-bottom:60px;border-bottom:1px solid var(--ln)}
 .ft-big{margin:22px 0 18px;font-size:clamp(42px,8vw,110px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .ft-row{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
-.ft-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;padding:60px 0}
+.ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 70px;padding:60px 0}
+/* right half: facts on top, round icons + page links at the bottom, so both halves end on the same line */
+.ft-right{display:flex;flex-direction:column;gap:34px}
+.ft-right .ft-icons{margin-top:auto}
+.ft-right .ft-nav{margin-top:22px}
 .ft-icons{display:flex;gap:12px}
 /* footer name (two lines like the hero: white, then the red-gold gradient) + one-line summary */
 .ft-name{margin:0;font-size:clamp(36px,4.6vw,58px);font-weight:800;letter-spacing:-.04em;line-height:.98}
