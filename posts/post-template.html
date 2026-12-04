@@ -2,15 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- SEO & AEO checklist for every new post:
+  1. Delete the noindex line below so Google can list the post.
+  2. title: under about 60 characters. description: 140-160 characters that answer the question straight away.
+  3. Fill canonical, og:url, og:image (a 1200x675 jpg in img/posts), og:image:alt and the article: tags.
+  4. Fill the facts box (ld+json): BlogPosting (dates, wordCount), FAQPage (same questions as the visible Quick answers), BreadcrumbList.
+  5. In the post: TL;DR box first, question-style headings, 3-4 Quick answers, sources linked, 2+ links to your own pages, alt text on every picture.
+  6. Add the post to js/posts.js, sitemap.xml (with lastmod) and llms.txt. -->
 <meta name="robots" content="noindex">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post title · Abdullah Al Fahad</title>
-<meta name="description" content="Short description of the post.">
+<title>Post title (under 60 characters) · Abdullah Al Fahad</title>
+<meta name="description" content="Answer-first summary of the post, 140-160 characters.">
 <meta name="theme-color" content="#141414">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Post title · Abdullah Al Fahad">
-<meta property="og:description" content="Short description of the post.">
-<meta property="og:image" content="https://abdullahalfahad.me/images/headshot.jpg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Full post title">
+<meta property="og:description" content="Answer-first summary of the post, 140-160 characters.">
+<meta property="og:image" content="https://abdullahalfahad.me/img/posts/POST-NAME-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Describe the cover picture">
+<meta property="og:url" content="https://abdullahalfahad.me/posts/POST-NAME">
+<meta property="og:site_name" content="Abdullah Al Fahad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Abdullah Al Fahad">
+<meta property="article:published_time" content="YYYY-MM-DD">
+<meta property="article:modified_time" content="YYYY-MM-DD">
+<meta property="article:author" content="https://abdullahalfahad.me/">
+<meta property="article:section" content="AI &amp; tools">
+<meta property="article:tag" content="Topic one">
+<meta property="article:tag" content="Topic two">
+<link rel="canonical" href="https://abdullahalfahad.me/posts/POST-NAME">
 <!-- the opening counter shows once per visit -->
 <script>try{sessionStorage.seen&&document.documentElement.classList.add("seen")}catch(e){}</script>
 <link rel="icon" href="../favicon.ico?v=2">
@@ -20,6 +42,28 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="../css/style.css?v=44">
+<!-- Facts about this post for search engines and AI answers -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "BlogPosting", "@id": "https://abdullahalfahad.me/posts/POST-NAME#post",
+   "headline": "Full post title", "description": "Same as the description above",
+   "image": {"@type": "ImageObject", "url": "https://abdullahalfahad.me/img/posts/POST-NAME-cover.jpg", "width": 1200, "height": 675},
+   "url": "https://abdullahalfahad.me/posts/POST-NAME", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://abdullahalfahad.me/posts/POST-NAME"},
+   "datePublished": "YYYY-MM-DD", "dateModified": "YYYY-MM-DD", "inLanguage": "en", "articleSection": "AI & tools", "wordCount": 0,
+   "keywords": ["topic one", "topic two"],
+   "author": {"@type": "Person", "@id": "https://abdullahalfahad.me/#person", "name": "Abdullah Al Fahad", "url": "https://abdullahalfahad.me/", "jobTitle": "Supply Chain Executive"},
+   "publisher": {"@id": "https://abdullahalfahad.me/#person"}, "isPartOf": {"@id": "https://abdullahalfahad.me/#website"}},
+  {"@type": "FAQPage", "@id": "https://abdullahalfahad.me/posts/POST-NAME#faq", "mainEntity": [
+   {"@type": "Question", "name": "Question one?", "acceptedAnswer": {"@type": "Answer", "text": "Answer one, same words as on the page."}}]},
+  {"@type": "BreadcrumbList", "itemListElement": [
+   {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abdullahalfahad.me/"},
+   {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://abdullahalfahad.me/blog"},
+   {"@type": "ListItem", "position": 3, "name": "Short post title", "item": "https://abdullahalfahad.me/posts/POST-NAME"}]}
+ ]
+}
+</script>
 </head>
 <body>
 <!-- Loader: blinking "AF." over a red counter 0 to 100, then three panels slide up one after another to open the page -->
@@ -49,24 +93,44 @@
 </header>
 
 <main>
-<!-- One blog post. To publish: copy this file, rename it (like posts/my-post.html), change the words below,
-     then add the post to js/posts.js with link: 'posts/my-post' -->
+<!-- One blog post. To publish: copy this file to posts/your-post-name.html, change the words below,
+     follow the checklist at the top, then add the post to js/posts.js with link: 'posts/your-post-name' -->
 <article class="article">
   <header class="phead">
     <span class="tag reveal">AI &amp; tools</span>
-    <h1 class="ptitle" data-split>Post title goes here.</h1>
-    <p class="art-meta reveal"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> Dec 2026</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path pathLength="1" d="M14 2v4a2 2 0 0 0 2 2h4"/><path pathLength="1" d="M8 13h8M8 17h8"/></svg> 4 min read</span></p>
+    <h1 class="ptitle art-title" data-split>Post title goes here?</h1>
+    <p class="art-meta reveal"><span>By Abdullah Al Fahad</span><span><time datetime="YYYY-MM-DD">Mon YYYY</time></span><span>5 min read</span></p>
   </header>
-  <img class="art-img reveal" src="../img/posts/post-claude.jpg" alt="Describe the picture here" loading="lazy">
+  <img class="art-img reveal" src="img/posts/POST-NAME-cover.webp" alt="Describe the cover picture" width="1200" height="675" fetchpriority="high">
   <div class="art-body">
-    <p>Write the first paragraph here. Keep it short and friendly.</p>
-    <h2>A small heading</h2>
-    <p>More text. Each paragraph goes inside its own p tags.</p>
+    <div class="tldr"><b>TL;DR</b><p>The answer in two or three sentences.</p></div>
+    <p>Opening paragraph: the problem, in plain words.</p>
+    <h2>A question-style heading?</h2>
+    <p>Answer it. Link a source like <a href="https://example.com" target="_blank" rel="noopener">this</a> and one of your own pages like <a href="projects">Projects</a>.</p>
     <blockquote>A line you want to stand out.</blockquote>
+    <ol class="art-steps"><li><b>Step.</b> What happens.</li><li><b>Step.</b> What happens.</li></ol>
+    <h2>Quick answers</h2>
+    <div class="faq">
+      <details><summary>Question one?</summary><p>Answer one (same words as in the facts box).</p></details>
+    </div>
+    <h2>The bottom line</h2>
     <p>Last paragraph.</p>
-    <a class="pj-link" href="../blog">← Back to all posts</a>
+    <div class="art-cta reveal"><h2>Want to talk about this?</h2><p>One line inviting a message.</p><a class="btn" href="contact">Let&rsquo;s talk <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="art-author">
+      <img src="images/headshot.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+      <div><small>Written by</small><b>Abdullah Al Fahad</b>
+        <p>Supply Chain Executive at Rani Food Industries, Dhaka. I plan materials and packaging so production never waits, and I build websites and AI workflows by vibe coding.</p>
+        <span class="art-links"><a href="experience">Résumé</a><a href="projects">Projects</a><a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener">LinkedIn</a></span>
+      </div>
+    </div>
   </div>
 </article>
+
+<section class="posts art-more" aria-labelledby="more-h">
+  <div class="head reveal"><h2 id="more-h">Keep reading.</h2></div>
+  <div class="post-grid"></div>
+  <a class="pj-link more" href="blog">All posts &rarr;</a>
+</section>
 </main>
 
 <!-- Footer (same on every page): SCM Daily Drop sign-up (js part 20), icons + links, 4 facts -->
@@ -117,6 +181,7 @@
   </div>
   <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
 </footer>
+<script src="../js/posts.js?v=44"></script>
 <script src="../js/main.js?v=44"></script>
 </body>
 </html>
