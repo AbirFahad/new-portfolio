@@ -234,6 +234,23 @@ if (document.querySelector('main')) {
   buildNet();
   addEventListener('resize', buildNet);
 }
+/* 8c. Phones: a title that would wrap onto two lines shrinks until it fits on one (never below 18px) */
+const titles = document.querySelectorAll('.head h2, .ptitle');
+function fitTitles() {
+  titles.forEach(t => {
+    t.style.fontSize = ''; t.style.whiteSpace = '';
+    if (innerWidth > 600) return;
+    t.style.whiteSpace = 'nowrap';
+    const size = parseFloat(getComputedStyle(t).fontSize), fit = size * t.clientWidth / t.scrollWidth * .98;
+    if (fit >= size) return;
+    if (fit < 18) t.style.whiteSpace = '';  // too long for one line: let it wrap instead of shrinking to unreadable
+    else t.style.fontSize = fit + 'px';
+  });
+}
+fitTitles();
+addEventListener('resize', fitTitles);
+if (document.fonts) document.fonts.ready.then(fitTitles);
+
 function draw() {
   drawNet();
   heads.forEach(h => {
@@ -330,6 +347,30 @@ if (card) {
   card.onpointerleave = e => { if (e.pointerType === 'mouse') auto(); };
   fill(0); auto();
 }
+
+/* 10b. Posts on phones and tablets: the swipe row moves on by itself, one post at a time, while it is on screen;
+   arrow buttons step back and forth; a touch pauses it for a few seconds */
+document.querySelectorAll('.post-grid').forEach(g => {
+  const nav = document.createElement('div');
+  nav.className = 'pg-nav';
+  nav.innerHTML = '<button type="button" aria-label="Previous post">←</button><button type="button" aria-label="Next post">→</button>';
+  g.after(nav);
+  let seen = false, touched = 0;
+  const go = d => {
+    const w = g.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(g).columnGap || 0), b = calm ? 'auto' : 'smooth';
+    // wrapping round from the last post to the first (or back) jumps straight there: a long smooth glide gets cut short by the snapping
+    if (d > 0 && g.scrollLeft + g.clientWidth >= g.scrollWidth - 4) g.scrollTo({ left: 0 });
+    else if (d < 0 && g.scrollLeft <= 4) g.scrollTo({ left: g.scrollWidth });
+    else g.scrollBy({ left: d * w, behavior: b });
+  };
+  nav.children[0].onclick = () => { touched = Date.now(); go(-1); };
+  nav.children[1].onclick = () => { touched = Date.now(); go(1); };
+  g.addEventListener('pointerdown', () => touched = Date.now(), { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => seen = es[0].isIntersecting, { threshold: .5 }).observe(g);
+  if (!calm) setInterval(() => {
+    if (seen && Date.now() - touched > 6000 && getComputedStyle(nav).display !== 'none') go(1);
+  }, 3500);
+});
 
 /* 11. Live Dhaka time in the résumé map card and the footer */
 function clock() {
