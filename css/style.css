@@ -441,7 +441,7 @@ blockquote p:last-child::after{content:"\201D"}
 .ft-right{display:flex;flex-direction:column;gap:34px}
 .ft-right .ft-icons{margin-top:auto}
 .ft-right .ft-nav{margin-top:22px}
-.ft-icons{display:flex;gap:12px}
+.ft-icons{display:flex;flex-wrap:wrap;gap:12px}
 /* footer name (two lines like the hero: white, then the red-gold gradient) + one-line summary */
 .ft-name{margin:0;font-size:clamp(36px,4.6vw,58px);font-weight:800;letter-spacing:-.04em;line-height:.98}
 .ft-name span{display:block;width:fit-content;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -462,6 +462,9 @@ blockquote p:last-child::after{content:"\201D"}
 .ft-talk:hover .ft-talk-btn span{translate:4px 0}
 .ft-icons a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:17px;color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);transition:background .3s,color .3s,box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
 .ft-icons a:hover{background:var(--ac);color:#fff;box-shadow:0 0 30px color-mix(in srgb,var(--ac) 60%,transparent)}
+.ft-icons .ic{font-size:22px;transition:scale .35s cubic-bezier(.34,1.56,.64,1),rotate .35s cubic-bezier(.34,1.56,.64,1)}
+.ft-icons a:hover .ic{scale:1.15;rotate:-8deg}
+@media (max-width:600px){.ft-icons{gap:8px}.ft-icons a{width:46px;height:46px}.ft-icons .ic{font-size:20px}}
 .ft-nav{display:flex;flex-wrap:wrap;row-gap:14px;margin-top:30px;max-width:520px}
 .ft-nav a{text-decoration:none;font-weight:600;font-size:17px;transition:color .3s}
 .ft-nav a:not(:last-child)::after{content:"/";margin:0 16px;color:var(--mu)}
