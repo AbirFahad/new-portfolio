@@ -443,8 +443,7 @@ blockquote p:last-child::after{content:"\201D"}
 .ft-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--bg3);font-size:14px;font-weight:600}
 .ft-pill b{font-weight:800}
 .ft-pill .ic{width:16px;height:16px;fill:none;stroke:var(--ac2);stroke-width:2;stroke-linecap:round}
-.ft-live{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgb(34 197 94 / .6);animation:ft-live 2s ease-out infinite}
-@keyframes ft-live{to{box-shadow:0 0 0 9px rgb(34 197 94 / 0)}}
+.ft-live{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgb(34 197 94 / .25)}
 .ft-talk{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:520px;margin-bottom:26px;padding:20px 22px;border-radius:20px;text-decoration:none;color:inherit;border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(115deg,var(--ac),transparent 45%,transparent 60%,var(--ac2)) border-box;transition:translate .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
 .ft-talk b{display:block;font-size:19px;font-weight:800}
 .ft-talk small{display:block;margin-top:4px;font-size:14px;color:var(--mu)}
@@ -1054,7 +1053,6 @@ html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
 
 /* Reduce motion on the device: stop all animation and show everything */
 @media (prefers-reduced-motion:reduce){
-  .ft-live{animation:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
   .lit span{background-size:100% 100%}
