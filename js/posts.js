@@ -7,6 +7,9 @@
    - text:  one short line about the post
    - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from posts/post-template.html */
 const POSTS = [
+  { title: 'Import 101: from first email to factory floor', date: 'Dec 2026', cat: 'Supply chain',
+    img: 'img/posts/import-101-cover-600.webp', text: 'How an import starts and ends: two journeys, 9 steps, explained simply.',
+    link: 'posts/import-101' },
   { title: 'Will vibe coding make you money?', date: 'Dec 2026', cat: 'AI & tools',
     img: 'img/posts/vibe-coding-money-cover-600.webp', text: 'Not the way you think. What you know × AI building = value.',
     link: 'posts/vibe-coding-money' },
