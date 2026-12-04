@@ -158,9 +158,9 @@ if (typeof POSTS !== 'undefined') {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const out = l => /^https?:/.test(l) ? ' target="_blank" rel="noopener"' : '';
   const slug = c => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const own = POSTS.filter(p => !/^https?:/.test(p.link));  // only posts on this site, LinkedIn links stay hidden
   const list = $('blog-list');
   if (list) {
-    const own = POSTS.filter(p => !/^https?:/.test(p.link));  // Blog page lists only posts on this site, not LinkedIn links
     list.innerHTML = own.map(p => '<a class="bpost reveal" data-cat="' + slug(p.cat) + '" href="' + esc(p.link) + '"' + out(p.link) + '>'
       + '<span class="bp-img"><img src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async"></span>'
       + '<span class="bp-meta"><span>' + "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\"/><path pathLength=\"1\" d=\"M16 2v4\"/><path pathLength=\"1\" d=\"M8 2v4\"/><path pathLength=\"1\" d=\"M3 10h18\"/></svg>" + esc(p.date) + '</span><span>' + "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z\"/><path pathLength=\"1\" d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path pathLength=\"1\" d=\"M12 11h4M12 16h4M8 11h.01M8 16h.01\"/></svg>" + esc(p.cat) + '</span></span>'
@@ -170,7 +170,7 @@ if (typeof POSTS !== 'undefined') {
       + cats.map(c => '<button data-f="' + slug(c) + '" aria-pressed="false">' + esc(c) + '</button>').join('');
   }
   const home = document.querySelector('.posts .post-grid');
-  if (home) home.innerHTML = POSTS.filter(p => !location.pathname.endsWith(p.link)).slice(0, 3).map(  // on a post page, skip the post you are reading
+  if (home) home.innerHTML = own.filter(p => !location.pathname.endsWith(p.link)).slice(0, 3).map(  // on a post page, skip the post you are reading
    p => '<a class="post reveal" href="' + esc(p.link) + '"' + out(p.link) + '>'
     + '<img src="' + esc(p.img) + '" alt="" width="600" height="400" loading="lazy" decoding="async">'
     + '<div class="post-b"><small>' + esc(p.cat) + ' · ' + esc(p.date) + '</small><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p><span>Read the blog →</span></div></a>').join('');
