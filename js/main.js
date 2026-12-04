@@ -325,8 +325,9 @@ if (card) {
     b.onclick = () => { show(k); auto(); };
     dots.append(b);
   });
-  card.onmouseenter = () => clearInterval(timer);
-  card.onmouseleave = auto;
+  // a mouse resting on the card pauses it; a tap on a phone does not (phones never send the "left" event, so it stuck)
+  card.onpointerenter = e => { if (e.pointerType === 'mouse') clearInterval(timer); };
+  card.onpointerleave = e => { if (e.pointerType === 'mouse') auto(); };
   fill(0); auto();
 }
 
