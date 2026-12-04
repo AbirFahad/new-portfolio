@@ -4,8 +4,8 @@
    ========================================================== */
 
 /* Colours (dark by default, light mode adds class "light" to <html>) */
-:root{--bg:#101010;--bg2:#1a1a1a;--bg3:#242424;--tx:#f5f5f5;--mu:#a3a3a3;--ac:#ee3f2c;--ac2:#ffb340;--ln:#303030;--on-ac:#fff;--gw:#d98a72;--grad:linear-gradient(115deg,#ee3f2c,#ff6b35,#ffb340);--glow:radial-gradient(circle,rgba(238,63,44,.22),transparent 70%)}
-html.light{--gw:#a4503a;--bg:#f6f4f1;--bg2:#fff;--bg3:#fff;--tx:#161616;--mu:#5c5c5c;--ac:#d6301d;--ac2:#b45309;--ln:#e2ddd6;--grad:linear-gradient(115deg,#d6301d,#e2531f,#b45309)}
+:root{--bg:#101010;--bg2:#1a1a1a;--bg3:#242424;--tx:#f5f5f5;--mu:#a3a3a3;--ac:#ee3f2c;--ac2:#ffb340;--ln:#303030;--on-ac:#fff;--gw:#ff6b35;--grad:linear-gradient(115deg,#ee3f2c,#ff6b35,#ffb340);--glow:radial-gradient(circle,rgba(238,63,44,.22),transparent 70%)}
+html.light{--gw:#e2531f;--bg:#f6f4f1;--bg2:#fff;--bg3:#fff;--tx:#161616;--mu:#5c5c5c;--ac:#d6301d;--ac2:#b45309;--ln:#e2ddd6;--grad:linear-gradient(115deg,#d6301d,#e2531f,#b45309)}
 
 /* Basics */
 *{box-sizing:border-box}
@@ -391,11 +391,11 @@ blockquote p:last-child::after{content:"\201D"}
 /* ---------- Newsletter and footer share: glowing red words + a round email box ---------- */
 .glow-word{margin:0;font-size:clamp(44px,8vw,110px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ac);text-decoration:none;text-shadow:0 0 34px color-mix(in srgb,var(--ac) 65%,transparent);transition:text-shadow .4s}
 /* "Join free!": a gold shine sweeps through it and the glow breathes all the time; on hover both speed up and the word tilts up */
-.glow-word{text-shadow:none;background:linear-gradient(100deg,var(--gw) 0 30%,color-mix(in srgb,var(--gw),#fff 30%) 45%,color-mix(in srgb,var(--gw),#fff 55%) 50%,color-mix(in srgb,var(--gw),#fff 30%) 55%,var(--gw) 70% 100%) 0 0/200% 100% repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--gw) 25%,transparent));animation:gw-shine 3.5s linear infinite,gw-glow 2.2s ease-in-out infinite alternate;transition:scale .45s cubic-bezier(.34,1.56,.64,1),rotate .45s cubic-bezier(.34,1.56,.64,1)}
+.glow-word{text-shadow:none;background:linear-gradient(100deg,var(--ac),var(--gw) 22%,var(--ac2) 42%,color-mix(in srgb,var(--ac2),#fff 60%) 50%,var(--ac2) 58%,var(--gw) 78%,var(--ac)) 0 0/200% 100% repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--gw) 35%,transparent));animation:gw-shine 3.5s linear infinite,gw-glow 2.2s ease-in-out infinite alternate;transition:scale .45s cubic-bezier(.34,1.56,.64,1),rotate .45s cubic-bezier(.34,1.56,.64,1)}
 .glow-word:hover{scale:1.06;rotate:-3deg;animation-duration:1.2s,.8s}
 .glow-word.rest{animation-play-state:paused}
 @keyframes gw-shine{to{background-position:-200% 0}}
-@keyframes gw-glow{to{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--gw) 40%,transparent))}}
+@keyframes gw-glow{to{filter:drop-shadow(0 0 24px color-mix(in srgb,var(--gw) 55%,transparent))}}
 .mailbox{flex:1;min-width:280px;max-width:640px;display:flex;align-items:center;gap:8px;padding:6px;border-radius:99px;border:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 50%,transparent);transition:border-color .3s,box-shadow .3s}
 .mailbox:focus-within,.mailbox:hover{border-color:color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
 .mailbox input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:16px;padding:14px 22px}
@@ -993,11 +993,12 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}
 /* Print (Experience "Print this page"): plain résumé, no menu or footer */
 /* cursor: a red ring trails the mouse and swells over anything clickable; every click or tap sends out a ripple */
 .cring{position:fixed;left:0;top:0;z-index:90;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--ac);pointer-events:none;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 45%,transparent);transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1),margin .35s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s,opacity .3s,scale .15s}
-.cring.big{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:#ff7a2f;background:radial-gradient(color-mix(in srgb,#ff7a2f 22%,transparent),color-mix(in srgb,var(--ac) 14%,transparent))}
-.cring.crd{width:54px;height:54px;margin:-27px 0 0 -27px;border:2px dashed #FFB340;background:radial-gradient(color-mix(in srgb,#FFB340 16%,transparent),transparent 70%);box-shadow:0 0 22px color-mix(in srgb,#FFB340 55%,transparent);animation:cring-lock 3s linear infinite}
+.cring.big{width:50px;height:50px;margin:-25px 0 0 -25px;border-color:#ff7a2f;background:radial-gradient(color-mix(in srgb,#ff7a2f 22%,transparent),color-mix(in srgb,var(--ac) 14%,transparent))}
+.cring.crd{width:46px;height:46px;margin:-23px 0 0 -23px;border:2px dashed #FFB340;background:radial-gradient(color-mix(in srgb,#FFB340 16%,transparent),transparent 70%);box-shadow:0 0 22px color-mix(in srgb,#FFB340 55%,transparent);animation:cring-lock 3s linear infinite}
 @keyframes cring-lock{to{rotate:1turn}}
-/* over writing the ring fills in and flips the colours of the letters under it */
-.cring.txt{width:74px;height:74px;margin:-37px 0 0 -37px;border:0;background:#fff;box-shadow:none;mix-blend-mode:difference}
+/* over writing the ring becomes a red lens: dark page turns red, letters stay bright (screen blend) */
+.cring.txt{width:50px;height:50px;margin:-25px 0 0 -25px;border:0;background:var(--ac);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 60%,transparent);mix-blend-mode:screen}
+html.light .cring.txt{mix-blend-mode:multiply;background:color-mix(in srgb,var(--ac) 55%,#fff)}
 html:has(.cring.txt) .cdot{opacity:0}
 .cring.press{scale:.75}
 .cring.off,.cdot.off{opacity:0}

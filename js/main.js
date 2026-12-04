@@ -626,7 +626,7 @@ if (!calm && matchMedia('(hover: hover)').matches) {
 
 /* 21b. Cursor: on computers the mouse arrow is swapped for a red dot inside a ring.
    The dot sits right on the mouse and blinks while the mouse rests; the ring trails behind and
-   grows over links and buttons, spins a dashed gold ring over cards and becomes a colour-flipping lens over writing. On computers and phones, every click or tap sends out a red ripple. */
+   grows over links and buttons, spins a dashed gold ring over cards and becomes a red lens over writing. On computers and phones, every click or tap sends out a red ripple. */
 if (!calm) {
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const ring = document.createElement('div'), dot = document.createElement('div');
