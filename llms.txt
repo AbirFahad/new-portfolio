@@ -14,7 +14,8 @@
 - [Home](https://abdullahalfahad.me/): who he is and what he works on
 - [Experience](https://abdullahalfahad.me/experience): résumé, work history and education
 - [Certificates](https://abdullahalfahad.me/certificates): certificates, leadership, competitions and academic record
-- [Projects](https://abdullahalfahad.me/projects): websites built with AI by vibe coding
+- [Projects](https://abdullahalfahad.me/projects): websites and a game built with AI by vibe coding
+- [Afterglow, a memory game](https://abdullahalfahad.me/games/afterglow/): flip cards and match nine gradient shapes; three power pairs light up hidden cards, freeze the clock or take back a round
 - [Blog](https://abdullahalfahad.me/blog): weekly posts on supply chain, factory visits and building with AI
 - [Import 101: from first email to factory floor](https://abdullahalfahad.me/posts/import-101): a beginner's guide to how an import works in Bangladesh, from RFQ and proforma invoice to LC, shipping documents, customs (Bill of Entry, C&F agent) and delivery; FOB, CFR and EXW explained
 - [Will vibe coding make you money?](https://abdullahalfahad.me/posts/vibe-coding-money): why vibe coding alone rarely pays, the "what you know x AI building" formula, a 4-step money ladder, and my honest numbers
