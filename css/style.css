@@ -961,6 +961,12 @@ html.light .vi-item.on b{color:color-mix(in srgb,var(--ac),#000 15%)}
 .pj-link{margin-top:auto;padding-top:6px;font-weight:700;color:var(--ac);text-decoration:none;transition:translate .25s cubic-bezier(.34,1.56,.64,1)}
 .pj:hover .pj-link{translate:5px 0}
 .pj-next{border-style:dashed}
+/* "More on the way": little bricks drop in one by one, like a build in progress */
+.pj .pj-wip{display:flex;align-items:center;gap:12px;margin-top:4px;font-size:13px;color:var(--tx)}
+.pj-bricks{display:flex;gap:4px}
+.pj-bricks i{width:14px;height:8px;border-radius:3px;background:var(--ln);animation:brick 2.6s infinite}
+.pj-bricks i:nth-child(2){animation-delay:.25s}.pj-bricks i:nth-child(3){animation-delay:.5s}.pj-bricks i:nth-child(4){animation-delay:.75s}.pj-bricks i:nth-child(5){animation-delay:1s}
+@keyframes brick{0%{opacity:.3;transform:translateY(-6px)}12%,70%{opacity:1;transform:none;background:var(--ac)}100%{opacity:.3;background:var(--ln)}}
 /* ---------- Blog page (cards like the reference: framed picture, date + group, title, keep reading) ---------- */
 .blog-sec{max-width:1200px;margin:0 auto;padding-top:40px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
