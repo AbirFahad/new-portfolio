@@ -672,8 +672,9 @@ if ('IntersectionObserver' in window) {
 
 /* 22. CV: clicking any CV link first asks for an email.
    CV_FORM = the Kit form that emails the CV (Kit form > Settings > Incentive email, with cv.pdf as the download).
-   Until that ID is filled in, the email joins SCM Daily Drop and the CV downloads right away.
-   Someone who already gave an email gets the CV straight away next time. */
+   Until that ID is filled in, the email joins SCM Daily Drop and the CV downloads right away
+   (and someone who already gave an email gets it straight away next time).
+   Once it is filled in, the CV only ever goes by email, so every request shows up in Kit. */
 const CV_FORM = '';
 const NEWS_FORM = '10276311';
 const cvLink = document.querySelector('a[href$="cv.pdf"]');
@@ -698,7 +699,7 @@ if (cvLink) {
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href$="cv.pdf"]');
-    if (!a || localStorage.getItem('cvEmail')) return;
+    if (!a || (!CV_FORM && localStorage.getItem('cvEmail'))) return;
     e.preventDefault();
     msg.textContent = '';
     dlg.showModal();
@@ -721,7 +722,10 @@ if (cvLink) {
         form.reset();
       })
       // if the sign-up fails, never block the CV
-      .catch(() => { msg.innerHTML = 'The sign-up didn’t go through. <a href="' + cvUrl + '" download>Download the CV here</a>.'; })
+      .catch(() => {
+        if (CV_FORM) msg.textContent = 'That didn’t go through. Please try again in a moment.';
+        else msg.innerHTML = 'The sign-up didn’t go through. <a href="' + cvUrl + '" download>Download the CV here</a>.';
+      })
       .finally(() => { btn.disabled = false; });
   });
 }
