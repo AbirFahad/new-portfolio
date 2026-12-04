@@ -4,8 +4,8 @@
    ========================================================== */
 
 /* Colours (dark by default, light mode adds class "light" to <html>) */
-:root{--bg:#101010;--bg2:#1a1a1a;--bg3:#242424;--tx:#f5f5f5;--mu:#a3a3a3;--ac:#ee3f2c;--ac2:#ffb340;--ln:#303030;--on-ac:#fff;--gw:#ff6b35;--grad:linear-gradient(115deg,#ee3f2c,#ff6b35,#ffb340);--glow:radial-gradient(circle,rgba(238,63,44,.22),transparent 70%)}
-html.light{--gw:#e2531f;--bg:#f6f4f1;--bg2:#fff;--bg3:#fff;--tx:#161616;--mu:#5c5c5c;--ac:#d6301d;--ac2:#b45309;--ln:#e2ddd6;--grad:linear-gradient(115deg,#d6301d,#e2531f,#b45309)}
+:root{--bg:#101010;--bg2:#1a1a1a;--bg3:#242424;--tx:#f5f5f5;--mu:#a3a3a3;--ac:#f0442f;--ac-btn:#db3420;--ac2:#ffb340;--ln:#303030;--on-ac:#fff;--gw:#ff6b35;--grad:linear-gradient(115deg,#ee3f2c,#ff6b35,#ffb340);--glow:radial-gradient(circle,rgba(238,63,44,.22),transparent 70%)}
+html.light{--ac-btn:#d6301d;--gw:#e2531f;--bg:#f6f4f1;--bg2:#fff;--bg3:#fff;--tx:#161616;--mu:#5c5c5c;--ac:#d6301d;--ac2:#b45309;--ln:#e2ddd6;--grad:linear-gradient(115deg,#d6301d,#e2531f,#b45309)}
 
 /* Basics */
 *{box-sizing:border-box}
@@ -383,7 +383,7 @@ blockquote p:last-child::after{content:"\201D"}
 .posts > .more{display:table;margin:32px auto 0}
 
 /* ---------- Buttons: shine sweeps across on hover ---------- */
-.btn{position:relative;overflow:hidden;display:inline-block;padding:14px 28px;border-radius:99px;background:var(--ac);color:var(--on-ac);font-weight:700;text-decoration:none;transition:transform .3s,box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
+.btn{position:relative;overflow:hidden;display:inline-block;padding:14px 28px;border-radius:99px;background:var(--ac-btn);color:var(--on-ac);font-weight:700;text-decoration:none;transition:transform .3s,box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
 .btn::after,.mb-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255 / .35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
 .btn:hover::after,.mb-btn:hover::after{transform:translateX(120%)}
 .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px color-mix(in srgb,var(--ac) 40%,transparent)}
@@ -404,7 +404,7 @@ blockquote p:last-child::after{content:"\201D"}
 .mailbox input:-webkit-autofill{-webkit-text-fill-color:var(--tx);caret-color:var(--tx);transition:background-color 9999s}
 .mailbox input{border-radius:99px}
 .mb-txt{flex:1;min-width:0;padding:0 22px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mb-btn{position:relative;overflow:hidden;flex:none;padding:15px 32px;border:0;border-radius:99px;background:var(--ac);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 0 30px color-mix(in srgb,var(--ac) 65%,transparent);transition:box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
+.mb-btn{position:relative;overflow:hidden;flex:none;padding:15px 32px;border:0;border-radius:99px;background:var(--ac-btn);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 0 30px color-mix(in srgb,var(--ac) 65%,transparent);transition:box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
 .mb-btn{transition:background .35s,color .35s,box-shadow .35s,translate .3s cubic-bezier(.2,.7,.2,1)}
 .mb-btn:hover{background:#FFB340;color:#1a1a1a;box-shadow:0 0 50px color-mix(in srgb,#FFB340 75%,transparent)}
 .mb-msg{min-height:1.3em;margin:12px 0 0;font-size:14px;font-weight:700;color:var(--ac2)}
@@ -455,7 +455,7 @@ blockquote p:last-child::after{content:"\201D"}
 .ft-talk{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:520px;margin-bottom:26px;padding:20px 22px;border-radius:20px;text-decoration:none;color:inherit;border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(115deg,var(--ac),transparent 45%,transparent 60%,var(--ac2)) border-box;transition:translate .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
 .ft-talk b{display:block;font-size:19px;font-weight:800}
 .ft-talk small{display:block;margin-top:4px;font-size:14px;color:var(--mu)}
-.ft-talk-btn{flex:none;padding:12px 22px;border-radius:99px;background:var(--ac);color:#fff;font-weight:700;box-shadow:0 0 26px color-mix(in srgb,var(--ac) 55%,transparent);transition:box-shadow .3s}
+.ft-talk-btn{flex:none;padding:12px 22px;border-radius:99px;background:var(--ac-btn);color:#fff;font-weight:700;box-shadow:0 0 26px color-mix(in srgb,var(--ac) 55%,transparent);transition:box-shadow .3s}
 .ft-talk-btn span{display:inline-block;transition:translate .3s cubic-bezier(.34,1.56,.64,1)}
 .ft-talk:hover{translate:0 -3px;box-shadow:0 18px 40px color-mix(in srgb,var(--ac) 18%,transparent)}
 .ft-talk:hover .ft-talk-btn{box-shadow:0 0 38px color-mix(in srgb,var(--ac) 80%,transparent)}
@@ -769,7 +769,8 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}
 .vi-date{font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}
 .vi-text b{display:block;font-size:15px;line-height:1.35;transition:color .2s}
 .vi-text small{color:var(--mu)}
-.vi-item.on b{color:var(--ac)}
+.vi-item.on b{color:color-mix(in srgb,var(--ac),#fff 28%)}
+html.light .vi-item.on b{color:color-mix(in srgb,var(--ac),#000 15%)}
 .vault-view{position:sticky;top:96px;padding:20px;border-radius:26px;background:var(--bg2);border:1px solid var(--ln)}
 .vv-frame{aspect-ratio:1.414;border-radius:14px;overflow:hidden;background:var(--bg);display:grid;place-items:center;margin-bottom:18px}
 .vv-frame{transition:box-shadow .3s}

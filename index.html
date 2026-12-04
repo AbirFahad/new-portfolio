@@ -24,10 +24,13 @@
 <!-- the opening counter shows once per visit -->
 <script>try{sessionStorage.seen&&document.documentElement.classList.add("seen")}catch(e){}</script>
 <link rel="icon" href="favicon.ico?v=2">
+<link rel="preload" as="image" href="images/headshot-cutout.webp" imagesrcset="images/headshot-cutout-440.webp 440w, images/headshot-cutout-600.webp 600w, images/headshot-cutout.webp 752w" imagesizes="(max-width:600px) 86vw, (max-width:1000px) 440px, 620px" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=36">
+<!-- font loads in the background so the page shows straight away (it swaps in when ready) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="css/style.css?v=37">
 <!-- Facts about me for search engines and AI answers (facts only, all from this site) -->
 <script type="application/ld+json">
 {
@@ -187,7 +190,7 @@
     </div>
   </div>
   <div class="hero-pic">
-    <img src="images/headshot-cutout.webp" alt="Abdullah Al Fahad in a dark suit and blue tie." width="752" height="874" fetchpriority="high" decoding="async">
+    <img src="images/headshot-cutout.webp" srcset="images/headshot-cutout-440.webp 440w, images/headshot-cutout-600.webp 600w, images/headshot-cutout.webp 752w" sizes="(max-width:600px) 86vw, (max-width:1000px) 440px, 620px" alt="Abdullah Al Fahad in a dark suit and blue tie." width="752" height="874" fetchpriority="high" decoding="async">
     <span class="pill"><i aria-hidden="true"></i>Keeping the lines fed.</span>
     <!-- "Right now" note: the line types itself in with a block caret (js part 5) -->
     <div class="note">
@@ -427,7 +430,7 @@
   </div>
   <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
 </footer>
-<script src="js/posts.js?v=36"></script>
-<script src="js/main.js?v=36"></script>
+<script src="js/posts.js?v=37"></script>
+<script src="js/main.js?v=37"></script>
 </body>
 </html>
