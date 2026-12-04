@@ -994,6 +994,9 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}
 /* cursor: a red ring trails the mouse and swells over anything clickable; every click or tap sends out a ripple */
 .cring{position:fixed;left:0;top:0;z-index:90;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--ac);pointer-events:none;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 45%,transparent);transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1),margin .35s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s,opacity .3s,scale .15s}
 .cring.big{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:#ff7a2f;background:radial-gradient(color-mix(in srgb,#ff7a2f 22%,transparent),color-mix(in srgb,var(--ac) 14%,transparent))}
+.cring.crd{border-color:#FFB340;box-shadow:0 0 18px color-mix(in srgb,#FFB340 50%,transparent);background:color-mix(in srgb,#FFB340 8%,transparent)}
+.cring.txt{width:26px;height:26px;margin:-13px 0 0 -13px;border-color:var(--tx);box-shadow:0 0 12px color-mix(in srgb,var(--tx) 30%,transparent)}
+html:has(.cring.txt) .cdot{background:var(--ac);box-shadow:0 0 10px var(--ac)}
 .cring.press{scale:.75}
 .cring.off,.cdot.off{opacity:0}
 html.cur,html.cur *{cursor:none!important}
@@ -1002,7 +1005,7 @@ html.cur dialog[open],html.cur dialog[open] *{cursor:auto!important}
 html.cur dialog[open] :is(a,button,label){cursor:pointer!important}
 html.cur dialog[open] input{cursor:text!important}
 html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
-.cdot{position:fixed;left:0;top:0;z-index:91;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFB340;pointer-events:none;box-shadow:0 0 10px #FFB340;transition:opacity .3s}
+.cdot{position:fixed;left:0;top:0;z-index:91;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFB340;pointer-events:none;box-shadow:0 0 10px #FFB340;transition:opacity .3s,background .3s,box-shadow .3s}
 .cdot.idle{animation:cdot-blink 1s ease-in-out infinite}
 @keyframes cdot-blink{50%{opacity:.15;scale:.6}}
 .cdot.off{animation:none}

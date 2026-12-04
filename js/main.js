@@ -626,7 +626,7 @@ if (!calm && matchMedia('(hover: hover)').matches) {
 
 /* 21b. Cursor: on computers the mouse arrow is swapped for a red dot inside a ring.
    The dot sits right on the mouse and blinks while the mouse rests; the ring trails behind and
-   grows over links and buttons. On computers and phones, every click or tap sends out a red ripple. */
+   grows over links and buttons, turns gold over cards and goes text-coloured over writing. On computers and phones, every click or tap sends out a red ripple. */
 if (!calm) {
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const ring = document.createElement('div'), dot = document.createElement('div');
@@ -648,7 +648,13 @@ if (!calm) {
       dot.style.translate = x + 'px ' + y + 'px';
       dot.classList.remove('idle'); clearTimeout(rest);
       rest = setTimeout(() => dot.classList.add('idle'), 500);
-      ring.classList.toggle('big', !!e.target.closest('a, button, input, textarea, select, label, summary, [role="button"]'));
+      // one look at a time: clickable > text > card
+      const t = e.target.closest ? e.target : document.body;
+      const big = !!t.closest('a, button, input, textarea, select, label, summary, [role="button"]');
+      const txt = !big && !!t.closest('p, h1, h2, h3, h4, li, blockquote, figcaption');
+      ring.classList.toggle('big', big);
+      ring.classList.toggle('txt', txt);
+      ring.classList.toggle('crd', !big && !txt && !!t.closest('.box, .win, .post, .card, .slide-card'));
       if (!run) { run = true; requestAnimationFrame(follow); }
     }, { passive: true });
     document.addEventListener('mouseleave', () => { ring.classList.add('off'); dot.classList.add('off'); });
@@ -687,7 +693,7 @@ if (cvLink) {
     + '<span class="tag">Free download</span>'
     + '<h3 id="cvd-h">' + (CV_FORM ? 'Get my CV in your inbox.' : 'Get my CV.') + '</h3>'
     + '<p>' + (CV_FORM ? 'Type your email and I’ll send the CV there.' : 'Type your email and the CV downloads right away.')
-    + ' You’ll also get SCM Daily Drop, my short supply chain newsletter. Unsubscribe any time.</p>'
+    + '</p>'
     + '<form class="mailbox" novalidate><input type="email" name="email_address" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>'
     + '<button class="mb-btn" type="submit">' + (CV_FORM ? 'Send it' : 'Get CV') + '</button></form>'
     + '<p class="mb-msg" role="status"></p>';
