@@ -7,6 +7,9 @@
    - text:  one short line about the post
    - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from posts/post-template.html */
 const POSTS = [
+  { title: 'n8n vs Hermes vs OpenClaw: which is best for beginners?', date: 'Dec 2026', cat: 'AI & tools',
+    img: 'img/posts/n8n-hermes-openclaw-cover-600.webp', text: 'A conveyor belt, a trainee and a dispatcher: pick the one your job needs.',
+    link: 'posts/n8n-hermes-openclaw' },
   { title: 'Import 101: from first email to factory floor', date: 'Dec 2026', cat: 'Supply chain',
     img: 'img/posts/import-101-cover-600.webp', text: 'How an import starts and ends: two journeys, 9 steps, explained simply.',
     link: 'posts/import-101' },
