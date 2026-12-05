@@ -420,7 +420,7 @@ function fillLines() {
 
 /* 14. Filter buttons (Skills tiles, Gallery photos): show only the chosen group */
 document.querySelectorAll('.filters').forEach(group => {
-  const items = document.querySelectorAll('.tile, .g-item, .bpost');
+  const items = document.querySelectorAll('.tile, .g-item, .bpost, .vd');
   group.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -540,11 +540,13 @@ if (form) {
     const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
     const err = !name ? 'Please add your name.' : !okMail(email) ? 'Please add a valid email address.' : !msg ? 'Please write a message.' : '';
     $('ct-error').textContent = err;
+    $('ct-ok').textContent = '';
     if (err) return;
     const topic = form.querySelector('[name=topic]:checked');
     const subject = (topic ? '[' + topic.value + '] ' : '') + (f.subject.value.trim() || 'Hello from your portfolio');
     location.href = 'mailto:abirfahad2003@gmail.com?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(msg + '\n\n' + name + '\n' + email);
+    $('ct-ok').textContent = 'Your email app should open with the message ready. Press send there. Nothing opened? Email me at abirfahad2003@gmail.com.';
   });
   ready();
 }
@@ -761,3 +763,28 @@ if (cvLink) {
       .finally(() => { btn.disabled = false; });
   });
 }
+
+/* 23. Videos page: filters show once there are cards; a card opens its YouTube video in a pop-up
+   (the player only loads on click, so the page stays fast) */
+const vdF = document.getElementById('vd-filters');
+if (vdF) vdF.hidden = !document.querySelector('.vd');
+document.addEventListener('click', e => {
+  const b = e.target.closest('.vd-play');
+  if (!b) return;
+  let d = document.querySelector('.vd-dlg');
+  if (!d) {
+    d = document.createElement('dialog');
+    d.className = 'lb vd-dlg';
+    d.innerHTML = '<button class="lb-x" type="button" aria-label="Close video">✕</button><div class="vd-frame"></div>';
+    document.body.append(d);
+    d.querySelector('.lb-x').onclick = () => d.close();
+    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+    d.addEventListener('close', () => { d.querySelector('.vd-frame').innerHTML = ''; }); // stops the sound
+  }
+  d.querySelector('.vd-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.yt)
+    + '?autoplay=1&rel=0" title="' + b.getAttribute('aria-label').replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  d.showModal();
+});
+
+/* 24. Footer copyright year stays current */
+document.querySelectorAll('.copy').forEach(p => { p.textContent = p.textContent.replace(/\d{4}/, new Date().getFullYear()); });

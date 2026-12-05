@@ -15,6 +15,7 @@
 - [Experience](https://abdullahalfahad.me/experience): résumé, work history and education
 - [Certificates](https://abdullahalfahad.me/certificates): certificates, leadership, competitions and academic record
 - [Projects](https://abdullahalfahad.me/projects): websites and games built with AI by vibe coding
+- [Motion Work](https://abdullahalfahad.me/motion-work): AI SaaS, product and service motion videos (edited with CapCut and AI tools)
 - [Dune Rex, a 3D desert runner](https://abdullahalfahad.me/games/dune-rex/): a 3D endless runner inspired by the offline dino game; switch lanes, jump cacti, duck flyers and stalactites in crystal caves, chain embers and roar to smash obstacles
 - [Afterglow, a memory game](https://abdullahalfahad.me/games/afterglow/): flip cards and match nine gradient shapes; three power pairs light up hidden cards, freeze the clock or take back a round
 - [Blog](https://abdullahalfahad.me/blog): weekly posts on supply chain, factory visits and building with AI

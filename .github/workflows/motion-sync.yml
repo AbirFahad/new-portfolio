@@ -1,0 +1,35 @@
+# Checks the "Motion Work" YouTube playlist every 6 hours and updates motion-work.html.
+# Run it by hand: GitHub > Actions > Motion Work sync > Run workflow.
+name: Motion Work sync
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: motion-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      # The playlist's ID: the part after list= in its link
+      PLAYLIST_ID: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python .github/scripts/motion_sync.py --selftest
+      - run: python .github/scripts/motion_sync.py
+      - name: Publish if anything changed
+        run: |
+          git add motion-work.html .github/motion-videos.json
+          if git diff --cached --quiet; then echo "No new videos."; exit 0; fi
+          git config user.name "motion-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Motion Work: update videos from the YouTube playlist"
+          git push

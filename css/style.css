@@ -49,7 +49,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 .logo{font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.04em}
 .logo::after{content:".";color:var(--ac)}
 .links{display:flex;gap:24px;margin-right:auto}
-.link{text-decoration:none;font-size:14px;font-weight:600;padding:6px 0;position:relative;color:var(--mu);transition:color .25s}
+.link{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;padding:6px 0;position:relative;color:var(--mu);transition:color .25s}
 .link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ac);transition:width .3s}
 .link:hover,.link.active{color:var(--tx)}
 .link.active{color:var(--ac)}
@@ -508,6 +508,8 @@ blockquote p:last-child::after{content:"\201D"}
 /* Missing picture: grey box instead of a broken icon */
 img.missing{background:var(--ln);min-height:120px;color:transparent}
 
+/* 8 menu links: drop LinkedIn/Email and tighten spacing before they run out of room */
+@media (max-width:1200px){.nav-social{display:none}.links{gap:16px}}
 /* ---------- Tablets and phones ---------- */
 @media (max-width:1050px){
   .nav-social{display:none}
@@ -1125,3 +1127,17 @@ html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
   .head h2,.head h2::after{animation:none}
   .head h2:hover{scale:none}
 }
+
+/* Videos page: play button on each card, 16:9 player in the pop-up */
+.filters[hidden]{display:none}
+.vd-play{width:100%;padding:0;border:0;cursor:pointer;font:inherit}
+.vd-play img{object-position:center}
+.vd-btn{position:absolute;inset:0;margin:auto;width:68px;height:68px;display:grid;place-items:center;padding-left:4px;border-radius:50%;background:var(--ac);color:#fff;font-size:22px;box-shadow:0 10px 30px color-mix(in srgb,var(--ac) 50%,transparent);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.vd:hover .vd-btn,.vd-play:focus-visible .vd-btn{transform:scale(1.12)}
+.vd-frame{aspect-ratio:16/9;background:#000}
+.vd-frame iframe{width:100%;height:100%;border:0;display:block}
+
+/* no sideways page scroll on phones (clip keeps the sticky menu working, unlike hidden) */
+html{overflow-x:clip}
+.ct-ok{color:var(--tx)}
+.ct-ok:empty{display:none}
