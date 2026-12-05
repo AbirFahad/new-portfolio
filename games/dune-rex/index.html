@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dune Rex: a 3D desert runner</title>
+<meta name="description" content="Dune Rex: a 3D endless desert runner. Switch lanes, jump cacti, duck flyers and stalactites, collect embers.">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="https://abdullahalfahad.me/games/dune-rex/">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+
+<header class="hud" id="hud" hidden>
+  <div class="hud-left">
+    <div class="hud-score">
+      <span class="stat"><span class="lbl">Score</span><b id="score">00000</b></span><b id="mult" class="mult" hidden>×2</b>
+      <span class="stat best-stat"><span class="lbl">Best</span><b id="hi">00000</b></span>
+    </div>
+    <div class="meter-wrap" id="meterWrap"><span class="meter-lbl">Roar</span><span class="meter"><i id="meter"></i></span><kbd class="meter-key">E</kbd></div>
+    <b id="combo" class="combo" hidden></b>
+  </div>
+  <div class="hud-right">
+    <button id="roarBtn" class="roar-btn" hidden>Roar!</button>
+    <span class="embers" title="Embers"><i class="ember-ic"></i><b id="embers">0</b></span>
+    <button id="pauseBtn" class="icon-btn" aria-label="Pause">II</button>
+    <button id="muteBtn" class="icon-btn" aria-label="Mute sound" aria-pressed="false">♪</button>
+  </div>
+</header>
+<div class="powers" id="powers"></div>
+<div class="hit-flash" id="hitFlash"></div>
+<div class="tip-toast" id="tip" role="status"></div>
+<div id="pops" aria-hidden="true"></div>
+<div class="banner" id="banner" aria-live="polite"></div>
+
+<section class="screen" id="menu">
+  <div>
+    <h1 class="title">Dune <em>Rex</em></h1>
+  </div>
+  <div class="menu-bottom">
+    <button class="btn" id="startBtn">Start run</button>
+    <p class="best">Best <b id="menuHi">0</b></p>
+    <ul class="keys">
+      <li><kbd>←</kbd><kbd>→</kbd> switch lane</li>
+      <li><kbd>Space</kbd> jump, again in the air to double jump</li>
+      <li><kbd>↓</kbd> duck under flyers and through caves, or slam down mid-air</li>
+      <li><kbd>E</kbd> roar when the meter is full</li>
+      <li><kbd>P</kbd> pause <kbd>M</kbd> mute</li>
+    </ul>
+    <p class="touch">Swipe left or right to switch lane, up to jump, down to duck. Tap to jump. Tap Roar when it lights up.</p>
+    <ul class="legend">
+      <li><i class="lg ember"></i>Embers: chain them for up to ×5 combo</li>
+      <li><i class="lg gem"></i>Gems: +100</li>
+      <li><i class="lg roar"></i>Roar: invincible, smash everything</li>
+      <li><i class="lg shield"></i>Shield: survive one hit</li>
+      <li><i class="lg magnet"></i>Magnet: pulls in embers</li>
+      <li><i class="lg x2"></i>×2: double score</li>
+    </ul>
+    <p class="tip">Clean jumps score <b>Jump</b>, sliding under things scores <b>Duck</b>, last-moment lane dodges score <b>Close call</b>. Both fill the roar meter.</p>
+    <a class="back-link" href="../../projects">&larr; Back to projects</a>
+  </div>
+</section>
+
+<section class="screen" id="paused" hidden>
+  <div class="card">
+    <p class="kicker">Paused</p>
+    <button class="btn" id="resumeBtn">Resume</button>
+    <p class="hint">Press <kbd>P</kbd> or <kbd>Esc</kbd></p>
+  </div>
+</section>
+
+<section class="screen" id="over" hidden>
+  <div class="card">
+    <p class="kicker">Run over</p>
+    <h2 class="over-title">Extinct<span>.</span></h2>
+    <p class="new-best" id="newBest" hidden>New best!</p>
+    <dl class="stats">
+      <div><dt>Score</dt><dd id="oScore">0</dd></div>
+      <div><dt>Best</dt><dd id="oBest">0</dd></div>
+      <div><dt>Embers</dt><dd id="oEmbers">0</dd></div>
+      <div><dt>Smashed</dt><dd id="oSmash">0</dd></div>
+    </dl>
+    <button class="btn" id="againBtn">Run again</button>
+    <p class="hint">or press <kbd>Space</kbd></p>
+  </div>
+</section>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
