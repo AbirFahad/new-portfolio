@@ -74,7 +74,9 @@ sunL.castShadow = true;
 sunL.shadow.mapSize.set(2048, 2048);
 Object.assign(sunL.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 });
 sunL.shadow.bias = -0.0005;
-scene.add(hemi, sunL, sunL.target);
+// warm lantern glow ahead of the dino: switches on at night and in caves so obstacles stay readable
+const lantern = new THREE.PointLight('#ffd2a8', 0, 60, 0);
+scene.add(hemi, sunL, sunL.target, lantern);
 
 /* ---------- materials & merged props ---------- */
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: .9, ...o });
@@ -111,7 +113,7 @@ const COL = { cactus: '#56703a', cactusDk: '#43592c', rock: '#9a3a22', rockDk: '
 
 /* ---------- day cycle: golden dusk -> night -> dusk, driven by score ---------- */
 const DUSK = { top: '#3a1208', bot: '#ff7a3d', fog: '#e0652f', hs: '#ffd2a8', hg: '#6b2a14', sl: '#ffb36b', hi: 1.1, si: 2.6, cloud: '#ffb08a' };
-const NIGHT = { top: '#030303', bot: '#3d140b', fog: '#2a0f09', hs: '#7a5560', hg: '#140806', sl: '#ffd9b0', hi: .5, si: .9, cloud: '#3a2328' };
+const NIGHT = { top: '#07070c', bot: '#4a1a10', fog: '#3a1a12', hs: '#b08a96', hg: '#3a1c12', sl: '#ffe2c4', hi: 1, si: 1.5, cloud: '#4a2d32' }; // bright enough to read obstacles
 const cloudMat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, transparent: true, opacity: .92 });
 const tc = new THREE.Color();
 const mix = (out, a, b, k) => out.set(a).lerp(tc.set(b), k);
@@ -369,7 +371,7 @@ const dino = makeDino(); scene.add(dino);
 const D = dino.userData;
 
 /* ---------- obstacles, embers, gems, power-ups ---------- */
-const char = M('#242424'), flowerM = M(RED, { emissive: RED, emissiveIntensity: .6 });
+const char = M('#5a3530', { emissive: '#3a140c', emissiveIntensity: .8 }), flowerM = M(RED, { emissive: RED, emissiveIntensity: 1.3 });
 const OB = {
   cactus() {
     return { mesh: merge([PB(.7, 1.8, .7, COL.cactus, 0, .9, 0), PB(.55, .3, .3, COL.cactus, -.5, .85, 0), PB(.3, .7, .3, COL.cactusDk, -.75, 1.2, 0),
@@ -933,7 +935,8 @@ function update(rawDt) {
   // sky: one full dusk -> night -> dusk loop every 1600 points
   setCycle(.5 - .5 * Math.cos((score / 1600) * Math.PI * 2));
   reflectMat.emissiveIntensity = .6 + night * 1.6;
-  hemi.intensity *= 1 - caveK * .55; sunL.intensity *= 1 - caveK * .7; // caves are dim, the crystals carry the light
+  hemi.intensity *= 1 - caveK * .3; sunL.intensity *= 1 - caveK * .5; // caves are dimmer, but never pitch black
+  lantern.intensity = Math.max(night, caveK) * 2.2; lantern.position.set(dino.position.x, 4, -10);
 
   // camera: orbit the dino on the menu, chase cam in play
   camT = damp(camT, state === 'menu' ? 0 : 1, 2.5, rawDt);
