@@ -711,7 +711,8 @@ if ('IntersectionObserver' in window) {
    Once it is filled in, the CV only ever goes by email, so every request shows up in Kit. */
 const CV_FORM = '10282872';
 const NEWS_FORM = '10276311';
-const cvLink = document.querySelector('a[href$="cv.pdf"]');
+// CV is email-only: links carry data-cv and point to Contact if this script doesn't run
+const cvLink = document.querySelector('a[data-cv]');
 if (cvLink) {
   const cvUrl = cvLink.href;
   const dlg = document.createElement('dialog');
@@ -732,7 +733,7 @@ if (cvLink) {
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href$="cv.pdf"]');
+    const a = e.target.closest('a[data-cv]');
     if (!a || (!CV_FORM && localStorage.getItem('cvEmail'))) return;
     e.preventDefault();
     msg.textContent = '';
