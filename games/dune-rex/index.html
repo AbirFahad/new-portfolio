@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
@@ -56,6 +56,7 @@
   </div>
   <div class="menu-bottom">
     <button class="btn" id="startBtn">Start run</button>
+    <button class="btn-line" id="boardBtn" hidden>Leaderboard</button>
     <p class="best">Best <b id="menuHi">0</b></p>
     <ul class="keys">
       <li><kbd>←</kbd><kbd>→</kbd> switch lane</li>
@@ -96,11 +97,28 @@
       <div><dt>Embers</dt><dd id="oEmbers">0</dd></div>
       <div><dt>Smashed</dt><dd id="oSmash">0</dd></div>
     </dl>
+    <!-- Leaderboard: type a name, save the score, see the top 10 -->
+    <div class="lb" id="lb" hidden>
+      <form class="lb-form" id="lbForm">
+        <input id="lbName" type="text" maxlength="14" placeholder="Your name" aria-label="Your name for the leaderboard" autocomplete="nickname" autocapitalize="words" enterkeyhint="done" required>
+        <button class="lb-save" id="lbSave">Save score</button>
+      </form>
+      <p class="lb-msg" id="lbMsg" role="status"></p>
+      <ol class="lb-list"></ol>
+    </div>
     <button class="btn" id="againBtn">Run again</button>
     <p class="hint">or press <kbd>Space</kbd></p>
   </div>
 </section>
 
-<script type="module" src="game.js"></script>
+<section class="screen" id="board" hidden>
+  <div class="card">
+    <h2 class="kicker">Leaderboard</h2>
+    <ol class="lb-list"></ol>
+    <button class="btn" id="boardClose">Close</button>
+  </div>
+</section>
+
+<script type="module" src="game.js?v=3"></script>
 </body>
 </html>

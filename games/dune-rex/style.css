@@ -121,3 +121,28 @@ kbd{font:600 11px var(--mono);padding:3px 7px;border:1px solid var(--ln);border-
 .hud:not([hidden])~.game-back{padding:0}
 .hud:not([hidden])~.game-back span{display:none}
 .hud-left{padding-left:58px}
+
+
+/* leaderboard */
+.btn-line{display:block;margin:14px auto 0;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--ln);background:rgba(16,16,16,.75);color:var(--tx);font:700 14px var(--ui);cursor:pointer}
+.btn-line:hover{border-color:var(--ac)}
+#over,#board{overflow-y:auto;touch-action:pan-y;justify-content:flex-start}
+#over .card,#board .card{margin:auto;touch-action:pan-y}
+#over .card{padding-block:26px}
+.lb,#board .lb-list{width:min(340px,76vw)}
+.lb{margin-top:16px}
+.lb-form{display:flex;gap:8px}
+.lb-form input{flex:1;min-width:0;height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:var(--bg2);color:var(--tx);font:600 16px var(--ui);user-select:text;-webkit-user-select:text}
+.lb-save{height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--tx);color:var(--bg);font:800 14px var(--ui);white-space:nowrap;cursor:pointer}
+.lb-save:disabled{opacity:.5}
+.lb-msg{margin:8px 0 0;color:var(--ac2);font-size:13px}
+.lb-msg:empty{display:none}
+.lb-list{list-style:none;counter-reset:r;margin:12px 0 0;padding:0;text-align:left;font-size:14px}
+.lb-list li{counter-increment:r;display:flex;gap:10px;padding:5px 8px;border-bottom:1px solid var(--ln)}
+.lb-list li::before{content:counter(r);width:22px;color:var(--mu);font:700 13px var(--mono);line-height:1.5}
+.lb-list li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-list li b{font:700 14px var(--mono)}
+.lb-list li.me{color:var(--ac2)}
+.lb-list .none{border:0;color:var(--mu);justify-content:center}
+.lb-list .none::before{content:none}
+@media (max-width:600px),(max-height:820px){.lb .lb-list li:nth-child(n+6){display:none}}

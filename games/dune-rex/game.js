@@ -643,7 +643,7 @@ function showTip() {
   setTimeout(() => { el.classList.remove('show'); tipQ.shift(); if (tipQ.length) setTimeout(showTip, 400); }, 3600);
 }
 
-function show(id) { for (const s of ['menu', 'paused', 'over']) $('#' + s).hidden = s !== id; $('#hud').hidden = id === 'menu'; }
+function show(id) { for (const s of ['menu', 'paused', 'over', 'board']) $('#' + s).hidden = s !== id; $('#hud').hidden = id === 'menu'; }
 
 function start() {
   for (const t of things) scene.remove(t.mesh);
@@ -653,7 +653,7 @@ function start() {
   score = 0; embers = 0; speed = SPEED0; sinceSpawn = 0; nextGap = 90; invuln = 0; nextMilestone = 500;
   meter = 0; streak = 0; smashes = 0; timeScale = 1; caveK = 0; $('#pops').replaceChildren();
   dino.position.set(0, 0, 0); dino.rotation.set(0, 0, 0); D.body.rotation.set(0, 0, 0); setDead(false);
-  state = 'run'; show(null);
+  state = 'run'; document.activeElement?.blur(); show(null);
   if (!muted) actx ??= new AudioContext(); // start() runs from a click or key, so audio may begin here
 }
 function pause(on) {
@@ -677,7 +677,60 @@ function gameOver() {
   if (best) { hi = score; localStorage.setItem('duneRexHi', Math.floor(hi)); }
   $('#oScore').textContent = Math.floor(score); $('#oBest').textContent = Math.floor(hi); $('#oEmbers').textContent = embers; $('#oSmash').textContent = smashes;
   $('#newBest').hidden = !best; $('#hi').textContent = pad(hi); $('#menuHi').textContent = Math.floor(hi);
-  setTimeout(() => { if (state === 'over') show('over'); }, 1600);
+  setTimeout(() => { if (state === 'over') { show('over'); lbOpen(); } }, 1600);
+}
+
+/* ---------- leaderboard (saved online, the same for everyone) ---------- */
+const LB_URL = 'https://script.google.com/macros/s/AKfycbxVseAwNIT83ueStX3aTf6Utbpq3d2GEZL7WG4jgVlNRsKO8nEX9zpqAJfR2K-FBETQ/exec'; // the Google Apps Script link; empty = leaderboard hidden
+const lbSay = (t) => { $('#lbMsg').textContent = t; };
+function lbDraw(top, me) {
+  for (const ol of document.querySelectorAll('.lb-list')) {
+    ol.replaceChildren(...top.map(([n, s]) => {
+      const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b');
+      a.textContent = n; b.textContent = s; li.append(a, b);
+      if (n === me) li.className = 'me';
+      return li;
+    }));
+    if (!top.length) ol.innerHTML = '<li class="none">No scores yet. Be the first!</li>';
+  }
+}
+async function lbCall(opt) {
+  const r = await fetch(LB_URL, { ...opt, signal: AbortSignal.timeout?.(15000) });
+  return r.json();
+}
+async function lbLoad() {
+  for (const ol of document.querySelectorAll('.lb-list')) if (!ol.children.length) ol.innerHTML = '<li class="none">Loading…</li>';
+  try { const d = await lbCall(); if (!$('#lbForm').hidden) lbDraw(d.top); }
+  catch { for (const ol of document.querySelectorAll('.lb-list')) if (ol.querySelector('.none')) ol.innerHTML = '<li class="none">Could not load the leaderboard.</li>'; }
+}
+function lbOpen() {
+  if (!LB_URL) return;
+  $('#lb').hidden = $('#lbForm').hidden = false; $('#lbSave').disabled = false; lbSay('');
+  $('#lbForm').hidden = score < 1;
+  $('#lbName').value = localStorage.getItem('duneRexName') || '';
+  lbLoad();
+}
+if (LB_URL) {
+  $('#boardBtn').hidden = false;
+  $('#boardBtn').onclick = () => { $('#lbForm').hidden = false; show('board'); $('#hud').hidden = true; lbLoad(); };
+  $('#boardClose').onclick = () => show('menu');
+  $('#lbForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const name = $('#lbName').value.trim(), run = score;
+    if (!name) return;
+    $('#lbSave').disabled = true; $('#lbName').blur(); lbSay('Saving…');
+    try {
+      const d = await lbCall({ method: 'POST', body: JSON.stringify({ name, score: Math.floor(run) }) });
+      if (d.error) throw d.error;
+      localStorage.setItem('duneRexName', d.name);
+      if (state !== 'over' || score !== run) return; // already on the next run
+      $('#lbForm').hidden = true; lbDraw(d.top, d.name);
+      lbSay(d.rank ? `Saved! ${d.name} is number ${d.rank}.` : 'Saved! Not in the top 50 yet.');
+    } catch (err) {
+      if (state !== 'over' || score !== run) return;
+      $('#lbSave').disabled = false; lbSay(typeof err === 'string' ? err : 'Could not save. Try again.');
+    }
+  };
 }
 
 /* ---------- input ---------- */
@@ -698,6 +751,7 @@ function duck(on, timed = 0) {
 }
 const toggleMute = () => { muted = !muted; localStorage.setItem('duneRexMuted', muted ? '1' : '0'); syncMute(); if (!muted) { actx ??= new AudioContext(); actx.resume(); } };
 addEventListener('keydown', (e) => {
+  if (e.target.closest?.('#lbForm')) return; // typing a name
   const k = e.code;
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k)) e.preventDefault();
   if (k === 'KeyM') return toggleMute();
