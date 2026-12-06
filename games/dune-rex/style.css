@@ -114,5 +114,10 @@ kbd{font:600 11px var(--mono);padding:3px 7px;border:1px solid var(--ln);border-
 
 @media (max-aspect-ratio:4/5){.legend,.tip{display:none}.keys{margin-top:14px}}
 @media (max-width:420px){.hud-right{flex-direction:column;align-items:flex-end;gap:8px}}
-.back-link{display:inline-block;margin-top:14px;color:var(--mu);font-size:13px;text-decoration:none;pointer-events:auto}
-.back-link:hover{color:var(--ac2)}
+
+/* back button: top left on every screen, the score sits beside it */
+.game-back{position:fixed;z-index:12;top:max(16px,env(safe-area-inset-top));left:max(clamp(14px,3vw,32px),env(safe-area-inset-left));display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--ln);background:rgba(16,16,16,.75);color:var(--tx);font:600 14px var(--ui);text-decoration:none;transition:border-color .2s,color .2s}
+.game-back:hover{border-color:var(--ac);color:var(--ac2)}
+.hud:not([hidden])~.game-back{padding:0}
+.hud:not([hidden])~.game-back span{display:none}
+.hud-left{padding-left:58px}
