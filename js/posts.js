@@ -7,6 +7,9 @@
    - text:  one short line about the post
    - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from posts/post-template.html */
 const POSTS = [
+  { title: 'How to change your Claude Code theme', date: 'Dec 2026', cat: 'AI & tools',
+    img: 'img/posts/claude-code-theme-cover-600.webp', text: 'Three easy ways, with prompts to copy. No coding.',
+    link: 'posts/claude-code-theme' },
   { title: 'n8n vs Hermes vs OpenClaw: which is best for beginners?', date: 'Dec 2026', cat: 'AI & tools',
     img: 'img/posts/n8n-hermes-openclaw-cover-600.webp', text: 'A conveyor belt, a trainee and a dispatcher: pick the one your job needs.',
     link: 'posts/n8n-hermes-openclaw' },
