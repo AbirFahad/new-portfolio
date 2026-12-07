@@ -206,35 +206,55 @@ function light() {
   lit.style.backgroundSize = done * 100 + '% 100%';
 }
 
-/* 8b. Background: a faint dot grid, like a warehouse floor plan, behind the page. As you scroll, a slow soft wave
-   rolls through it and gently swells the dots it passes; the grid drifts up slower than the page. Section headings fill in as you scroll. */
+/* 8b. Background: a flat grid of barely visible dots behind the page. The dots stay put; a circle of them around the cursor (or finger)
+   is revealed, see-through in the middle, then fades out slowly. The grid drifts up slower than the page. Section headings fill in as you scroll. */
 const heads = document.querySelectorAll('.head h2');
 const net = document.createElement('canvas'), nc = net.getContext('2d');
 net.className = 'bgnet'; net.setAttribute('aria-hidden', 'true');
 const PAR = calm ? 1 : .4;  // how fast the grid moves compared with the page
+const REACH = 190;          // how far from the cursor dots light up
+let aim = null, litDots = new Map(), running = false;  // litDots: how lit each dot is, 0 to 1
 function buildNet() {
-  const dpr = Math.min(2, devicePixelRatio || 1);
+  const dpr = Math.min(1.5, devicePixelRatio || 1);
   net.width = innerWidth * dpr; net.height = innerHeight * dpr; nc.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawNet();
 }
 function drawNet() {
-  const W = innerWidth, Hh = innerHeight, gap = W < 700 ? 26 : 32, sy = scrollY * PAR, go = calm ? 0 : scrollY * .0035;
+  const W = innerWidth, Hh = innerHeight, gap = W < 700 ? 26 : 30, sy = scrollY * PAR, next = new Map();
   nc.clearRect(0, 0, W, Hh);
-  nc.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
-  for (let r = Math.floor(sy / gap), y0 = r * gap - sy; y0 < Hh + gap; r++, y0 += gap) {
-    for (let x = gap / 2; x < W; x += gap) {
-      // two slow waves crossing; only their crests lift the dots
-      const k = Math.max(0, Math.sin(x * .006 + r * gap * .004 - go) * .6 + Math.sin(x * .011 - r * gap * .007 + go * .7) * .4);
-      nc.globalAlpha = .07 + .2 * k * k;
-      nc.beginPath(); nc.arc(x, y0, .9 + 1.4 * k * k, 0, 7); nc.fill();
+  nc.fillStyle = getComputedStyle(root).getPropertyValue('--ac').trim();
+  for (let r = Math.floor(sy / gap), y = r * gap - sy; y < Hh + gap; r++, y += gap) {
+    for (let c = 0, x = gap / 2; x < W; c++, x += gap) {
+      const id = r * 1000 + c, q = aim ? Math.hypot(x - aim.x, y - aim.y) / REACH : 1;
+      const near = q < 1 ? Math.sin(Math.PI * q ** 1.4) : 0;  // nothing in the middle, strongest on the circle, nothing at the edge
+      const old = litDots.get(id) || 0, k = Math.max(old * .95, old + (near - old) * .2);
+      if (k > .01) next.set(id, k);
+      nc.globalAlpha = .05 + .6 * k;
+      nc.beginPath(); nc.arc(x, y, 1.2 + 1.3 * k, 0, 7); nc.fill();
     }
   }
   nc.globalAlpha = 1;
+  litDots = next;
+}
+// keeps redrawing only while some dots are lit
+function glowLoop() {
+  drawNet();
+  if (aim || litDots.size) requestAnimationFrame(glowLoop); else running = false;
 }
 if (document.querySelector('main')) {
   document.body.prepend(net);
   buildNet();
   addEventListener('resize', buildNet);
+  if (!calm) {
+    const glow = (x, y) => { aim = { x, y }; if (!running) { running = true; requestAnimationFrame(glowLoop); } };
+    const finger = e => glow(e.touches[0].clientX, e.touches[0].clientY), off = () => { aim = null; };
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') glow(e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener('mouseleave', off);
+    addEventListener('touchstart', finger, { passive: true });
+    addEventListener('touchmove', finger, { passive: true });
+    addEventListener('touchend', off, { passive: true });
+    addEventListener('touchcancel', off, { passive: true });
+  }
 }
 /* 8c. Phones: a title that would wrap onto two lines shrinks until it fits on one (never below 18px) */
 const titles = document.querySelectorAll('.head h2, .ptitle');
@@ -254,7 +274,7 @@ addEventListener('resize', fitTitles);
 if (document.fonts) document.fonts.ready.then(fitTitles);
 
 function draw() {
-  drawNet();
+  if (!running) drawNet();
   heads.forEach(h => {
     const r = h.getBoundingClientRect();
     h.style.setProperty('--f', (calm ? 100 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .45))) * 100) + '%');
