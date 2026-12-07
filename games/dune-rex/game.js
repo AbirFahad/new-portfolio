@@ -22,7 +22,13 @@ console.assert(!overlap({ x: 0, y: 0, z: 0, w: .9, h: 1, d: 1.3 }, { x: 0, y: 1.
 
 /* ---------- renderer, camera, sky ---------- */
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// phone or computer? Starts with a guess, then follows whatever the player really uses
+let touchMode = false;
+function setTouch(on) { touchMode = on; document.documentElement.classList.toggle('touch', on); }
+setTouch(matchMedia('(pointer:coarse)').matches);
+const buzz = (ms) => { if (touchMode) navigator.vibrate?.(ms); };
+let pxRatio = Math.min(devicePixelRatio, touchMode ? 1.75 : 2);
+renderer.setPixelRatio(pxRatio);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -71,7 +77,7 @@ scene.add(stars);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1);
 const sunL = new THREE.DirectionalLight(0xffffff, 2);
 sunL.castShadow = true;
-sunL.shadow.mapSize.set(2048, 2048);
+sunL.shadow.mapSize.setScalar(touchMode ? 1024 : 2048);
 Object.assign(sunL.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 });
 sunL.shadow.bias = -0.0005;
 // warm lantern glow ahead of the dino: switches on at night and in caves so obstacles stay readable
@@ -589,7 +595,8 @@ function updateMusic() {
 }
 
 /* ---------- game state ---------- */
-const P = { lane: 0, y: 0, vy: 0, jumps: 0, duck: false, duckT: 0, flip: 0, laneT: -9 };
+const P = { lane: 0, y: 0, vy: 0, jumps: 0, duck: false, duckT: 0, flip: 0, laneT: -9, hold: false };
+const bank = { magnet: 0, x2: 0 }; // phones keep these until you tap their button
 let state = 'menu', score = 0, embers = 0, speed = 0, sinceSpawn = 0, nextGap = 60, shake = 0, deadT = 0, invuln = 0, nextMilestone = 500;
 let meter = 0, streak = 0, streakT = 0, smashes = 0, timeScale = 1;
 let hi = +localStorage.getItem('duneRexHi') || 0;
@@ -631,12 +638,18 @@ const TIPS = {
   meter: '<b>Roar meter full!</b> Press <kbd>E</kbd> or tap Roar to go invincible',
   smash: '<b>Smash +50</b>: in roar mode, crash through anything',
 };
+// the same tips in phone words
+const TIPS_TOUCH = {
+  cave: '<b>Cave ahead!</b> Swipe down once: you stay low until you are out',
+  meter: '<b>Roar is ready!</b> Tap the glowing Roar button to go invincible',
+  bank: '<b>Power saved.</b> Tap its button when you need it',
+};
 const seenTips = new Set(JSON.parse(localStorage.getItem('duneRexTips') || '[]'));
 const tipQ = [];
 function tip(k) {
   if (seenTips.has(k)) return;
   seenTips.add(k); localStorage.setItem('duneRexTips', JSON.stringify([...seenTips]));
-  tipQ.push(TIPS[k]); if (tipQ.length === 1) showTip();
+  tipQ.push(touchMode && TIPS_TOUCH[k] || TIPS[k]); if (tipQ.length === 1) showTip();
 }
 function showTip() {
   const el = $('#tip'); el.innerHTML = tipQ[0]; el.classList.add('show');
@@ -648,11 +661,13 @@ function show(id) { for (const s of ['menu', 'paused', 'over', 'board']) $('#' +
 function start() {
   for (const t of things) scene.remove(t.mesh);
   things = [];
-  Object.assign(P, { lane: 0, y: 0, vy: 0, jumps: 0, duck: false, duckT: 0, flip: 0, laneT: -9 });
+  Object.assign(P, { lane: 0, y: 0, vy: 0, jumps: 0, duck: false, duckT: 0, flip: 0, laneT: -9, hold: false });
+  bank.magnet = bank.x2 = 0; touch = null;
   Object.assign(power, { shield: 0, magnet: 0, x2: 0, roar: 0 });
   score = 0; embers = 0; speed = SPEED0; sinceSpawn = 0; nextGap = 90; invuln = 0; nextMilestone = 500;
   meter = 0; streak = 0; smashes = 0; timeScale = 1; caveK = 0; $('#pops').replaceChildren();
   dino.position.set(0, 0, 0); dino.rotation.set(0, 0, 0); D.body.rotation.set(0, 0, 0); setDead(false);
+  coachStart();
   state = 'run'; document.activeElement?.blur(); show(null);
   if (!muted) actx ??= new AudioContext(); // start() runs from a click or key, so audio may begin here
 }
@@ -664,12 +679,12 @@ function roar() {
   if (state !== 'run' || meter < 1 || power.roar > 0) return;
   meter = 0; startRoar();
 }
-function startRoar() { power.roar = ROAR_TIME; sfx.roar(); shake = .35; banner('ROAR!'); burst(20, dino.position.x, 1.5, 0, burstMat, 5); }
+function startRoar() { power.roar = ROAR_TIME; sfx.roar(); buzz(120); shake = .35; banner('ROAR!'); burst(20, dino.position.x, 1.5, 0, burstMat, 5); }
 function setDead(on) {
   D.dizzy.visible = on; for (const e of D.eyes) e.visible = !on; for (const x of D.xEyes) x.visible = on;
 }
 function gameOver() {
-  state = 'over'; deadT = 0; shake = .6; timeScale = .2; sfx.crash(); flashHit(); pop('OUCH!', 'ouch');
+  state = 'over'; deadT = 0; buzz([60, 40, 120]); $('#coach').hidden = true; touch = null; shake = .6; timeScale = .2; sfx.crash(); flashHit(); pop('OUCH!', 'ouch');
   Object.assign(P, { vy: 11, vz: 7, spin: 9, bounces: 0 });
   dino.scale.set(1, 1, 1); setDead(true);
   burst(30, dino.position.x, 1.2, 0, burstMat, 6); burst(14, dino.position.x, 1.5, 0, sparkMat, 4);
@@ -737,15 +752,18 @@ if (LB_URL) {
 function move(dir) {
   if (state !== 'run') return;
   const l = Math.max(-1, Math.min(1, P.lane + dir));
-  if (l !== P.lane) { P.lane = l; P.laneT = clockT; }
+  if (l !== P.lane) { P.lane = l; P.laneT = clockT; coachDone('side'); }
 }
 function jump() {
   if (state !== 'run') return;
+  if (touchMode) { P.duck = P.hold = false; P.duckT = 0; }
+  coachDone('up');
   if (P.y <= 0) { P.vy = JUMP; P.jumps = 1; sfx.jump(); burst(5, dino.position.x, .1, .3, dustMat, 2); }
   else if (P.jumps < 2) { P.vy = JUMP * .85; P.jumps = 2; P.flip = 1; sfx.jump2(); }
 }
 function duck(on, timed = 0) {
   if (state !== 'run') return;
+  if (on) coachDone('down');
   P.duck = on; P.duckT = timed;
   if (on && P.y > 0) P.vy = Math.min(P.vy, -30); // slam down
 }
@@ -753,6 +771,7 @@ const toggleMute = () => { muted = !muted; localStorage.setItem('duneRexMuted', 
 addEventListener('keydown', (e) => {
   if (e.target.closest?.('#lbForm')) return; // typing a name
   const k = e.code;
+  if (touchMode && /^(Space|Enter|Arrow|Key)/.test(k)) setTouch(false);
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k)) e.preventDefault();
   if (k === 'KeyM') return toggleMute();
   if (k === 'KeyP' || k === 'Escape') return pause(state === 'run');
@@ -767,17 +786,65 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => { if ((e.code === 'ArrowDown' || e.code === 'KeyS') && !P.duckT) P.duck = false; });
 
-let touch = null, lastTap = 0;
-const stage = renderer.domElement;
-stage.addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; touch = { x: t.clientX, y: t.clientY }; }, { passive: true });
-stage.addEventListener('touchend', (e) => {
-  if (!touch) return;
-  const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y; touch = null;
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 25) return jump();
-  if (Math.abs(dx) > Math.abs(dy)) move(Math.sign(dx));
-  else if (dy < 0) jump();
-  else duck(true, .6);
-});
+/* touch: a swipe acts the moment it is clear, not when the finger lifts.
+   Keep the finger down after a swipe down to stay low; keep sliding to make the next move. */
+let touch = null;
+const stage = renderer.domElement, SWIPE = 26;
+const myTouch = (e) => touch && [...e.changedTouches].find((f) => f.identifier === touch.id);
+addEventListener('touchstart', () => { if (!touchMode) setTouch(true); }, { passive: true });
+stage.addEventListener('touchstart', (e) => {
+  const f = e.changedTouches[0];
+  if (touch?.held) P.hold = false;
+  touch = { id: f.identifier, x: f.clientX, y: f.clientY, at: performance.now(), moved: false, held: false };
+}, { passive: true });
+stage.addEventListener('touchmove', (e) => {
+  const f = myTouch(e); if (!f) return;
+  const dx = f.clientX - touch.x, dy = f.clientY - touch.y, ax = Math.abs(dx), ay = Math.abs(dy);
+  if (Math.max(ax, ay) < SWIPE) return;
+  const dir = ax > ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+  touch.x = f.clientX; touch.y = f.clientY; touch.moved = true;
+  // one long swipe is one lane; a second lane needs a longer slide or a change of direction
+  const now = performance.now();
+  if (dir === touch.dir && (now - touch.dirAt < 180 || dir === 'down' || dir === 'up')) return;
+  touch.dir = dir; touch.dirAt = now;
+  if (dir === 'left') move(-1);
+  else if (dir === 'right') move(1);
+  else if (dir === 'up') jump();
+  else { duck(true, .7); P.hold = touch.held = true; }
+}, { passive: true });
+function touchEnd(e) {
+  if (!myTouch(e)) return;
+  if (touch.held) P.hold = false;
+  // a tap jumps, except while crawling through a cave (there is no room, so it would only hurt)
+  if (e.type === 'touchend' && !touch.moved && performance.now() - touch.at < 350 && !(P.duck && caveDuck())) jump();
+  touch = null;
+}
+stage.addEventListener('touchend', (e) => { e.preventDefault(); touchEnd(e); }); // no fake mouse click after a touch
+stage.addEventListener('touchcancel', touchEnd);
+
+// phone power buttons
+const useAbility = (k) => {
+  if (state !== 'run') return;
+  if (k === 'roar') return roar();
+  if (!bank[k]) return;
+  bank[k] = 0; power[k] = POW_TIME[k]; sfx.power(); buzz(30); banner(POW_LABEL[k]);
+};
+for (const b of $('#abilities').children) {
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); useAbility(b.dataset.k); });
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+// first phone run: show each move until the player does it (remembered per browser)
+const COACH = [['side', 'Swipe left or right to switch lane'], ['up', 'Tap or swipe up to jump'], ['down', 'Swipe down to duck. Hold to stay low']];
+let coachI = 99;
+function coachShow() {
+  const c = $('#coach'), s = COACH[coachI];
+  c.hidden = !s; if (!s) { localStorage.setItem('duneRexCoach', '1'); return; }
+  c.className = 'coach ' + s[0]; c.querySelector('b').textContent = s[1];
+}
+function coachStart() { if (touchMode && !localStorage.getItem('duneRexCoach')) { coachI = 0; coachShow(); } else { coachI = 99; $('#coach').hidden = true; } }
+function coachDone(k) { if (COACH[coachI]?.[0] === k) { coachI++; buzz(15); coachShow(); } }
+
 stage.addEventListener('mousedown', () => { if (state === 'run') jump(); });
 
 $('#startBtn').onclick = start;
@@ -842,7 +909,8 @@ function update(rawDt) {
     for (const k in power) if (power[k] > 0) power[k] = Math.max(0, power[k] - dt);
     invuln = Math.max(0, invuln - dt);
     if ((streakT -= dt) <= 0) streak = 0;
-    if (P.duckT > 0 && (P.duckT -= dt) <= 0) { P.duckT = 0; P.duck = false; }
+    // swipe duck: lasts a moment on the ground, as long as the finger stays down, or until the cave is over
+    if (P.duckT > 0 && P.y <= 0 && !P.hold && !caveDuck() && (P.duckT -= dt) <= 0) { P.duckT = 0; P.duck = false; }
 
     const wasAir = P.y > 0;
     P.vy -= GRAV * dt; P.y += P.vy * dt;
@@ -966,7 +1034,11 @@ function update(rawDt) {
             burst(3, m.position.x, m.position.y, 0, sparkMat, 2);
           } else if (o.kind === 'gem') { addScore(100, 'Gem', 'gem'); bump(.2); tip('gem'); sfx.gem(); burst(14, m.position.x, m.position.y, 0, burstMat, 3.5); }
           else {
-            if (o.type === 'roar') startRoar(); else { power[o.type] = POW_TIME[o.type]; sfx.power(); banner(POW_LABEL[o.type]); }
+            if (touchMode && o.type === 'roar' && meter < 1 && power.roar <= 0) { meter = 1; sfx.power(); banner('Roar ready!'); tip('meter'); }
+            else if (o.type === 'roar') startRoar();
+            else if (touchMode && o.type in bank && !bank[o.type]) { bank[o.type] = 1; sfx.power(); banner(POW_LABEL[o.type] + ' saved'); tip('bank'); }
+            else { power[o.type] = POW_TIME[o.type]; sfx.power(); banner(POW_LABEL[o.type]); }
+            buzz(30);
             burst(12, m.position.x, m.position.y, 0, sparkMat, 3.5);
           }
         }
@@ -1023,17 +1095,36 @@ function updateHud() {
   const ready = meter >= 1 && power.roar <= 0 && state === 'run';
   $('#meterWrap').classList.toggle('ready', ready); $('#meterWrap').classList.toggle('active', power.roar > 0);
   $('#roarBtn').hidden = !ready;
+  if (touchMode) { // phone power buttons
+    const A = $('#abilities'); A.hidden = state !== 'run';
+    for (const b of A.children) {
+      const k = b.dataset.k, on = k === 'roar' ? ready : bank[k] > 0;
+      b.classList.toggle('ready', on); b.classList.toggle('active', power[k] > 0);
+      if (k === 'roar') { b.style.setProperty('--p', mv.toFixed(2)); b.setAttribute('aria-disabled', !ready); } else b.hidden = !on;
+    }
+  }
   const c = combo();
   if (c !== hud.combo) { const el = $('#combo'); el.textContent = 'Ember chain ×' + c; el.hidden = c < 2; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); hud.combo = c; }
   $('#mult').hidden = !(power.x2 > 0);
   for (const k in pills) { const on = power[k] > 0; pills[k].hidden = !on; if (on) pills[k].style.setProperty('--p', power[k] / POW_TIME[k]); }
 }
 
+// true from just before a cave until its last stalactite is behind you
+function caveDuck() {
+  return touchMode && things.some((o) => o.kind === 'cave' && o.mesh.position.z > -speed * .5 && o.mesh.position.z < o.len - 6);
+}
+
 function flashHit() { const f = $('#hitFlash'); f.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('on'))); }
 
+let slowT = 0, slowN = 0;
 setCycle(0);
 renderer.setAnimationLoop(() => {
-  const dt = Math.min(clock.getDelta(), .05);
+  const raw = clock.getDelta(), dt = Math.min(raw, .05);
+  // slow phone? draw a little less sharp so the run stays smooth
+  if (touchMode && state === 'run' && raw < .2) {
+    slowT += raw;
+    if (++slowN === 90) { if (slowT / 90 > 1 / 42 && pxRatio > .9) { pxRatio = Math.max(.9, pxRatio * .8); renderer.setPixelRatio(pxRatio); } slowT = slowN = 0; }
+  }
   if (state !== 'pause') update(dt);
   updateMusic();
   renderer.render(scene, camera);

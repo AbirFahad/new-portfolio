@@ -338,6 +338,7 @@
     if (isBest) s.best = state.rounds;
     if (isFast) s.bestTime = state.elapsed;
     store.set('stats', s);
+    lbOpen();
     $('winRounds').textContent = state.rounds;
     $('winMeta').textContent = `Time ${fmtTime(state.elapsed)}. ` + (
       isBest && isFast ? 'Best rounds and best time.' :
@@ -351,6 +352,65 @@
   $('againBtn').addEventListener('click', shuffle);
   $('winDeckBtn').addEventListener('click', () => { $('win').hidden = true; openDrawer('deckDrawer'); });
   $('shuffleBtn').addEventListener('click', shuffle);
+  $('scoresBtn').addEventListener('click', () => { openDrawer('menuDrawer'); $('menuDrawer').scrollTop = 0; });
+
+  /* ---------- Leaderboard: the same Google script as Dune Rex, on its own list ---------- */
+  const LB_URL = 'https://script.google.com/macros/s/AKfycbxVseAwNIT83ueStX3aTf6Utbpq3d2GEZL7WG4jgVlNRsKO8nEX9zpqAJfR2K-FBETQ/exec';
+  // The script keeps the highest number, so fewest rounds (then fastest time) is stored as 1,000,000 minus rounds and seconds.
+  const lbPack = (rounds, ms) => 1e6 - Math.min(rounds, 99) * 1e4 - Math.min(Math.floor(ms / 1000), 9999);
+  const lbText = n => { const v = 1e6 - n; return `${Math.floor(v / 1e4)} rounds · ${fmtTime(v % 1e4 * 1000)}`; };
+  const lbLists = () => [...document.querySelectorAll('.lb-list')];
+  const lbNote = t => lbLists().forEach(ol => {
+    const li = document.createElement('li'); li.className = 'none'; li.textContent = t; ol.replaceChildren(li);
+  });
+  function lbDraw(top, me) {
+    if (!top.length) return lbNote('No scores yet. Be the first!');
+    lbLists().forEach(ol => ol.replaceChildren(...top.map(([name, n]) => {
+      const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b');
+      a.textContent = name; b.textContent = lbText(n); li.append(a, b);
+      if (name === me) li.className = 'me';
+      return li;
+    })));
+  }
+  async function lbCall(query, opt) {
+    const r = await fetch(LB_URL + query, { ...opt, signal: AbortSignal.timeout?.(15000) });
+    const d = await r.json();
+    if (d.error) throw d.error;
+    if (d.game !== 'afterglow') throw new Error('no Afterglow list'); // never mix with the Dune Rex scores
+    return d;
+  }
+  let lbAsk = 0;
+  async function lbLoad() {
+    const ask = ++lbAsk;
+    if (lbLists().some(ol => !ol.querySelector('b'))) lbNote('Loading…');
+    try { const d = await lbCall('?game=afterglow'); if (ask === lbAsk) lbDraw(d.top, store.get('name', '')); return true; }
+    catch { if (ask === lbAsk && lbLists().some(ol => ol.querySelector('.none'))) lbNote('Could not load the leaderboard.'); return false; }
+  }
+  async function lbOpen() {
+    const deck = state.deck;
+    $('lb').hidden = true;
+    $('lbForm').hidden = false; $('lbSave').disabled = false; $('lbMsg').textContent = '';
+    $('lbName').value = store.get('name', '');
+    if (await lbLoad() && deck === state.deck) $('lb').hidden = false;
+  }
+  $('lbForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('lbName').value.trim(), deck = state.deck;
+    if (!name || $('lbSave').disabled) return;
+    $('lbSave').disabled = true; $('lbName').blur(); $('lbMsg').textContent = 'Saving…';
+    try {
+      const d = await lbCall('', { method: 'POST', body: JSON.stringify({ game: 'afterglow', name, score: lbPack(state.rounds, state.elapsed) }) });
+      store.set('name', d.name);
+      lbAsk++; lbDraw(d.top, d.name);
+      if (deck !== state.deck) return; // already on the next board
+      $('lbForm').hidden = true;
+      $('lbMsg').textContent = d.rank ? `Saved! ${d.name} is number ${d.rank}.` : 'Saved! Not in the top 50 yet.';
+    } catch (err) {
+      if (deck !== state.deck) return;
+      $('lbSave').disabled = false;
+      $('lbMsg').textContent = typeof err === 'string' ? err : 'Could not save. Try again.';
+    }
+  });
 
   /* ---------- Drawers ---------- */
   let openedFrom = null;
@@ -396,6 +456,7 @@
     $('stats').innerHTML = `<dt>Boards cleared</dt><dd>${s.solved}</dd>` +
       `<dt>Best rounds</dt><dd>${s.best ?? '·'}</dd>` +
       `<dt>Best time</dt><dd>${s.bestTime == null ? '·' : fmtTime(s.bestTime)}</dd>`;
+    lbLoad();
     const r = $('resetBtn');
     r.textContent = 'Reset stats'; r.classList.remove('btn-danger'); r.dataset.armed = '';
   }
@@ -418,6 +479,7 @@
 
   /* ---------- Keyboard ---------- */
   document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' && e.target.closest?.('#lbForm')) return; // typing a name
     if (e.key === 'Escape') {
       if (!$('scrim').hidden) closeDrawers();
       else if (!$('win').hidden) $('win').hidden = true;
