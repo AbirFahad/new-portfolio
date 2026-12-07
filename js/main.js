@@ -301,6 +301,12 @@ if (fcar) {
 
 /* 10. Recommendations: word for word from LinkedIn */
 const people = [
+  { name: 'Md Rafiqul Islam', role: 'B2B & Corporate Sales Professional, EdTech & IT Expert', tag: 'My manager · Creative IT & AgentX (NetCom)', date: 'Dec 2026', img: 'rafiqul', org: 'Creative IT',
+    q: ['I’ve worked alongside Fahad at both Creative IT and AgentX (NetCom), and he is the kind of teammate every organization values having on board.',
+        'What sets Fahad apart is his strong work ethic and sense of ownership. Rather than simply checking off tasks, he takes full responsibility for outcomes, brings genuine energy to his work, and consistently strives for quality.'] },
+  { name: 'Halima Akter', role: 'Executive, Inside Dhaka Operation, Pathao', tag: 'Teammate · Pathao', date: 'Dec 2026', img: 'halima', org: 'Pathao',
+    q: ['I had the pleasure of working with Abdullah Al Fahad at Pathao. During our time working together, he demonstrated strong technical skills, a willingness to learn.',
+        'Beyond his technical abilities, his positive attitude and commitment to delivering quality work made him a valuable member of the team. Wish him all the best in his future endeavors.'] },
   { name: 'Fardin Rahman Khan Raafi', role: 'Marketing Executive, Augmex Technologies', tag: 'Studied together · BUBT', date: 'Nov 2026', img: 'raafi', org: 'BUBT',
     q: ['I studied BBA with Abdullah Al Fahad at BUBT, and having worked together on several university projects, started our own blog website, and teamed up for case competitions and global championships, I got to see his hard work firsthand from day one.',
         'Fahad is the definition of guts and taking action. While most people overthink, he actually steps up and makes things happen.'] },
