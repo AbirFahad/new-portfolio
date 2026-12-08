@@ -29,7 +29,7 @@
 <!-- font loads in the background so the page shows straight away (it swaps in when ready) -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=58">
+<link rel="stylesheet" href="css/style.css?v=59">
 <!-- Facts about me for search engines and AI answers (facts only, all from this site) -->
 <script type="application/ld+json">
 {
@@ -250,8 +250,8 @@
 </div>
 </div>
 
-<!-- Services: a star bursts as the title arrives, then the cards stack over each other while the big line beside them
-     changes to match the top one (js part 25). Each "Ask for" button opens Contact with that topic already picked (js part 18) -->
+<!-- Services: a star bursts as the title arrives, then each card tips up and lands on the one before (js part 25).
+     Pictures are in images/services. Each "Ask for" button opens Contact with that topic already picked (js part 18) -->
 <section class="sv" id="services" aria-labelledby="sv-h">
   <div class="head reveal">
     <div class="sv-burst" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.9 7.2 4.8 11.1 12 12-7.2.9-11.1 4.8-12 12-.9-7.2-4.8-11.1-12-12C7.2 11.1 11.1 7.2 12 0Z"/></svg><b>Got an idea?</b></div>
@@ -261,24 +261,12 @@
     </div>
   </div>
   <div class="sv-deck">
-    <div class="sv-side" aria-hidden="true">
-      <div class="sv-now">
-        <p class="sv-line on"><b>01</b>Know what to order, and when.</p>
-        <p class="sv-line"><b>02</b>A place online that&rsquo;s yours.</p>
-        <p class="sv-line"><b>03</b>Show it, don&rsquo;t just tell it.</p>
-        <p class="sv-line"><b>04</b>Stop doing it all by hand.</p>
-      </div>
-    </div>
     <ol class="sv-stack" id="sv-stack">
       <li class="sv-item" style="--i:0">
         <article class="sv-card">
-          <h3><i class="sv-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 3v16a2 2 0 0 0 2 2h16"/><path pathLength="1" d="m7 15 4-5 4 3 5-7"/></svg></i>SCM reporting &amp; planning<span class="sv-n" aria-hidden="true">01</span></h3>
-          <!-- stock going down, hitting the reorder line, and filling up again -->
-          <div class="sv-art sv-scm" aria-hidden="true">
-            <svg viewBox="0 0 500 160" preserveAspectRatio="none"><path class="fill" d="M0 30 L110 128 V30 L220 128 V30 L330 128 V30 L440 128 V30 L500 83 V160 H0Z"/><path class="rop" d="M0 104H500"/><path class="ln" pathLength="1" d="M0 30 L110 128 V30 L220 128 V30 L330 128 V30 L440 128 V30 L500 83"/></svg>
-            <em class="s1">Stock</em><em class="s2">Reorder point</em><em class="s3">Order now</em>
-          </div>
+          <div class="sv-pic"><img src="images/services/dashboard.webp" alt="An example supply planning dashboard: demand forecast, days of cover and what to order next" width="1240" height="968" loading="lazy" decoding="async"></div>
           <div class="sv-b">
+            <h3>SCM reporting &amp; planning</h3>
             <p>Demand forecasts, material plans and clear reports in Excel or Power BI, from someone who plans 330+ SKUs at work.</p>
             <p class="sv-go"><a class="btn" href="contact?for=scm">Ask for a plan</a><a class="sv-see" href="experience">See my SCM work</a></p>
           </div>
@@ -286,12 +274,9 @@
       </li>
       <li class="sv-item" style="--i:1">
         <article class="sv-card">
-          <h3><i class="sv-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M2 9h20"/></svg></i>Websites &amp; portfolios<span class="sv-n" aria-hidden="true">02</span></h3>
-          <div class="sv-art sv-web" aria-hidden="true">
-            <div class="sv-win"><span class="pj-bar"><i></i><i></i><i></i><em>abdullahalfahad.me/portfolio2</em></span><img src="images/projects/portfolio-v1.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
-            <div class="sv-win"><span class="pj-bar"><i></i><i></i><i></i><em>abdullahalfahad.me</em></span><img src="images/projects/portfolio-v2.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
-          </div>
+          <div class="sv-pic"><img src="images/services/websites.webp" alt="This website open on a computer and on a phone" width="1240" height="920" loading="lazy" decoding="async"></div>
           <div class="sv-b">
+            <h3>Websites &amp; portfolios</h3>
             <p>A personal portfolio or a site for your business, made to look right on phones and computers, then put live on your own address.</p>
             <p class="sv-go"><a class="btn" href="contact?for=website">Ask for a website</a><a class="sv-see" href="projects">See sites I've built</a></p>
           </div>
@@ -299,9 +284,9 @@
       </li>
       <li class="sv-item" style="--i:2">
         <article class="sv-card">
-          <h3><i class="sv-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 4l14 8-14 8Z"/></svg></i>Motion videos<span class="sv-n" aria-hidden="true">03</span></h3>
-          <div class="sv-art sv-cut" aria-hidden="true"><div class="sv-tl"><span><i></i><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i><i></i></span><b></b></div></div>
+          <div class="sv-pic"><video class="sv-vid" src="images/services/motion.mp4" poster="images/services/motion.webp" muted loop playsinline preload="none" width="960" height="540" aria-label="Clip from my video about the ship that blocked the Suez Canal"></video></div>
           <div class="sv-b">
+            <h3>Motion videos</h3>
             <p>SaaS demos, product launches and service explainers, cut with motion and AI.</p>
             <p class="sv-go"><a class="btn" href="contact?for=video">Ask for a video</a></p>
           </div>
@@ -309,9 +294,9 @@
       </li>
       <li class="sv-item" style="--i:3">
         <article class="sv-card">
-          <h3><i class="sv-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></i>AI automations<span class="sv-n" aria-hidden="true">04</span></h3>
-          <div class="sv-art sv-flow" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24"><path pathLength="1" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path pathLength="1" d="M8 12h8"/><path pathLength="1" d="M8 16h5"/></svg>Form filled</span><i></i><span class="ai"><svg class="ic" viewBox="0 0 24 24"><path pathLength="1" d="M12 3c.6 5.4 3.6 8.4 9 9-5.4.6-8.4 3.6-9 9-.6-5.4-3.6-8.4-9-9 5.4-.6 8.4-3.6 9-9z"/></svg>AI reads it</span><i></i><span><svg class="ic" viewBox="0 0 24 24"><path pathLength="1" d="M22 2 11 13"/><path pathLength="1" d="M22 2l-7 20-4-9-9-4z"/></svg>Reply sent</span></div>
+          <div class="sv-pic"><img src="images/services/automation.webp" alt="A workflow: an order form goes to an AI agent, which sends a reply by email and adds a row to a sheet" width="1240" height="920" loading="lazy" decoding="async"></div>
           <div class="sv-b">
+            <h3>AI automations</h3>
             <p>Hand your repeat work, like replies, reports and copy-paste jobs, to a workflow that runs by itself.</p>
             <p class="sv-go"><a class="btn" href="contact?for=automation">Ask for an automation</a></p>
           </div>
@@ -390,61 +375,60 @@
   </div>
 </section>
 
-<!-- Wins and leadership: a 3D carousel. The middle card faces you, the ones beside it turn inwards (js part 26) -->
+<!-- Who I am: three dashed circles. Colour floods a circle from the spot the mouse (or finger) touches it; labels show where two colours meet (js part 27) -->
+<section class="vn" aria-labelledby="vn-h">
+  <div class="vn-l">
+    <div class="head reveal">
+      <h2 id="vn-h">Part planner, part builder.</h2>
+    </div>
+    <p class="vn-p reveal">Supply chain taught me how a business runs. AI lets me build the fix myself, and an eye for design makes people want to use it. Most people bring one of the three. You get all of them in one person.</p>
+    <div class="vn-nums reveal" id="vn-nums">
+      <div class="vn-up">
+        <svg viewBox="0 0 204 92" aria-hidden="true"><path class="vn-st" d="M4 84V74h28v-10h28v-10h28v-10h28v-10h28v-10h28v-10h28V90H4z"/><g class="vn-box"><rect x="10" y="58" width="16" height="16" rx="1.5"/><path d="M10 64h16M18 58v6"/></g></svg>
+        <strong><b data-count="1">1</b> year</strong><span>in corporate, trainee to executive in 6 months</span>
+      </div>
+      <a class="vn-run" href="projects">
+        <svg viewBox="0 0 204 92" aria-hidden="true"><circle cx="168" cy="22" r="11" fill="#ffb340"/><path class="vn-gr" d="M-60 74H270M-60 81H270"/><g class="vn-cac"><path d="M4 74V48h7v26zM-3 53h4v8h3v4h-7zM11 57h3v-7h4v11h-7z"/></g><g class="vn-dino"><path d="M18 0h15v3h-15zM18 3h3v3h-3zM24 3h12v3h-12zM18 6h18v3h-18zM18 9h12v3h-12zM0 12h3v3h-3zM15 12h15v3h-15zM0 15h6v3h-6zM12 15h18v3h-18zM0 18h30v3h-30zM3 21h24v3h-24zM6 24h21v3h-21zM9 27h15v3h-15z"/><path class="vn-l1" d="M9 30h6v3h-3v3H9z"/><path class="vn-l2" d="M18 30h6v3h-3v3h-3z"/></g></svg>
+        <strong><b data-count="5">5</b>+</strong><span>sites and games built with AI</span>
+      </a>
+    </div>
+  </div>
+  <div class="vn-fig reveal" id="vn-fig">
+    <svg viewBox="24 8 592 564" role="img" aria-label="Three overlapping circles: supply chain, AI, and design. Supply chain and AI make planning tools. Supply chain and design make clear reports. AI and design make websites and motion videos. I sit in the middle.">
+      <defs><clipPath id="vn-k0"><circle cx="320" cy="200" r="185"/></clipPath><clipPath id="vn-k1"><circle cx="215" cy="380" r="185"/></clipPath><clipPath id="vn-k2"><circle cx="425" cy="380" r="185"/></clipPath></defs>
+      <g class="vn-r"><circle cx="320" cy="200" r="183"/><circle cx="215" cy="380" r="183"/><circle cx="425" cy="380" r="183"/></g>
+      <g class="vn-c"><g clip-path="url(#vn-k0)"><circle cx="0" cy="0" r="380" fill="#f0442f"/></g><g clip-path="url(#vn-k1)"><circle cx="0" cy="0" r="380" fill="#ffb340"/></g><g clip-path="url(#vn-k2)"><circle cx="0" cy="0" r="380" fill="#ffe4d2"/></g></g>
+      <g class="vn-t"><text class="w" x="320" y="98">Supply chain</text><text x="112" y="450">AI</text><text x="522" y="450">Design</text></g>
+      <g class="vn-o"><text class="w" x="217" y="256">Planning<tspan x="217" dy="25">tools</tspan></text><text class="w" x="423" y="256">Clear<tspan x="423" dy="25">reports</tspan></text><text x="320" y="428">Websites<tspan x="320" dy="25">&amp; videos</tspan></text></g>
+      <g class="vn-me"><circle cx="320" cy="320" r="56" fill="#141211"/><text x="318" y="335">AF<tspan fill="#f0442f">.</tspan></text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- Wins and leadership: a station-style flip board. Pick a line and the board flips to it (js part 26).
+     data-a = the white lines, data-b = the yellow lines; | starts a new line; 16 letters a line, 4 lines at most -->
 <section class="wins" aria-labelledby="wins-h">
-  <div class="wc-words" aria-hidden="true"><span data-w="Competitions  Scholarships  Clubs  Volunteering  "></span><span data-w="Leadership  TEDx  Rotaract  Campus life  "></span></div>
+  <span class="ghost-word slide" aria-hidden="true" data-w="After hours"></span>
   <div class="head reveal">
     <span class="tag">Wins &amp; leadership</span>
     <h2 id="wins-h">Off the clock.</h2>
   </div>
-  <div class="wc reveal" id="wc">
-    <ul class="wc-stage">
-      <li class="wc-card" data-p="0"><div class="wc-t"><div class="wc-pic"><svg class="wc-art" viewBox="0 0 320 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="a-sw " style="transform-origin:106px 0"><path d="M87 -10h38V94l-19 14-19-14z" fill="#ffe3cf"/><path d="M100 -10h12V103l-6 5-6-5z" fill="#c42a19"/><circle cx="106" cy="146" r="48" fill="#dfe4ea"/><circle cx="106" cy="146" r="37" fill="#f7f9fb" stroke="#b9c1cb" stroke-width="3"/><text x="106" y="163" text-anchor="middle" font-size="48" font-weight="800" fill="#7a1207">2</text></g><g class="a-sw b" style="transform-origin:214px 0"><path d="M195 -10h38V94l-19 14-19-14z" fill="#ffe3cf"/><path d="M208 -10h12V103l-6 5-6-5z" fill="#c42a19"/><circle cx="214" cy="146" r="48" fill="#dfe4ea"/><circle cx="214" cy="146" r="37" fill="#f7f9fb" stroke="#b9c1cb" stroke-width="3"/><text x="214" y="163" text-anchor="middle" font-size="48" font-weight="800" fill="#7a1207">2</text></g></svg><small>Competition</small></div><div class="wc-stub"><strong>Runner&#8209;up, twice</strong><p>Bizz Masters S1 competitions</p></div></div></li>
-      <li class="wc-card" data-p="1"><div class="wc-t"><div class="wc-pic"><svg class="wc-art" viewBox="0 0 320 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="130" r="72" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="24"/><circle class="a-ring" cx="160" cy="130" r="72" fill="none" stroke="#fff3d6" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="70 100" transform="rotate(-90 160 130)"/><text x="160" y="145" text-anchor="middle" font-size="42" font-weight="800" fill="#fff" letter-spacing="-2">70%</text><g class="a-cap" style="transform-origin:214px 62px"><path d="M156 52 214 28l58 24-58 24z" fill="#3a1602"/><path d="M182 66v22c18 12 46 12 64 0V66l-32 14z" fill="#532105"/><path d="M262 56v34" stroke="#ffe08a" stroke-width="4"/><circle cx="262" cy="94" r="6" fill="#ffe08a"/></g></svg><small>Scholarship</small></div><div class="wc-stub"><strong>70% scholarship</strong><p>ISCEA Global Case Competition 2025</p></div></div></li>
-      <li class="wc-card" data-p="2"><div class="wc-t"><div class="wc-pic"><svg class="wc-art" viewBox="0 0 320 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="a-beam" style="transform-origin:160px -20px"><path d="M146-20h28l86 214H60z" fill="#fff" fill-opacity=".22"/></g><g class="a-beam b" style="transform-origin:160px -20px"><path d="M152-20h16l44 214H108z" fill="#fff" fill-opacity=".25"/></g><ellipse cx="160" cy="184" rx="100" ry="20" fill="#e62117"/><ellipse cx="160" cy="181" rx="100" ry="20" fill="#ff5545"/><path d="M160 100v80M136 182h48" stroke="#24060a" stroke-width="7" stroke-linecap="round"/><rect x="143" y="54" width="34" height="62" rx="17" fill="#24060a"/><path d="M150 72h20M150 84h20M150 96h20" stroke="#ffb09a" stroke-width="3" stroke-linecap="round"/><circle class="a-hd" cx="12" cy="232" r="21" fill="#2c0409" style="animation-delay:0s"/><circle class="a-hd" cx="62" cy="238" r="21" fill="#2c0409" style="animation-delay:0.4s"/><circle class="a-hd" cx="112" cy="234" r="21" fill="#2c0409" style="animation-delay:0.8s"/><circle class="a-hd" cx="162" cy="238" r="21" fill="#2c0409" style="animation-delay:0.2s"/><circle class="a-hd" cx="212" cy="234" r="21" fill="#2c0409" style="animation-delay:0.6s"/><circle class="a-hd" cx="262" cy="238" r="21" fill="#2c0409" style="animation-delay:0.1s"/><circle class="a-hd" cx="310" cy="232" r="21" fill="#2c0409" style="animation-delay:0.5s"/></svg><small>TEDx</small></div><div class="wc-stub"><strong>Technical Team Lead</strong><p>TEDx Dhanmondi</p></div></div></li>
-      <li class="wc-card" data-p="3"><div class="wc-t"><div class="wc-pic"><svg class="wc-art" viewBox="0 0 320 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><circle class="a-st" cx="60" cy="86" r="4"/><circle class="a-st" cx="262" cy="64" r="5"/><circle class="a-st" cx="238" cy="150" r="3"/><circle class="a-st" cx="86" cy="160" r="3"/><circle class="a-st" cx="200" cy="30" r="3"/></g><g transform="rotate(24 160 120)"><g class="a-rk"><path class="a-fl" style="transform-origin:160px 172px" d="M144 170q-4 34 16 62 20-28 16-62z" fill="#ffe08a"/><path d="M130 132l-26 34 4 22 28-18zM190 132l26 34-4 22-28-18z" fill="#7a1207"/><path d="M160 22c34 32 42 78 28 150h-56c-14-72-6-118 28-150z" fill="#fff7ee"/><path d="M160 22c13 12 22 26 28 42h-56c6-16 15-30 28-42z" fill="#d6301d"/><circle cx="160" cy="98" r="17" fill="#2b201c" stroke="#ffb340" stroke-width="6"/><path d="M132 172h56l-7 10h-42z" fill="#2b201c"/></g></g></svg><small>Leadership</small></div><div class="wc-stub"><strong>Executive</strong><p>Hult Prize</p></div></div></li>
-      <li class="wc-card" data-p="-3"><div class="wc-t"><div class="wc-pic"><svg class="wc-art" viewBox="0 0 320 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="226" r="158" fill="#fff" fill-opacity=".14"/><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"><circle cx="160" cy="226" r="158"/><ellipse cx="160" cy="226" rx="58" ry="158"/><ellipse cx="160" cy="226" rx="114" ry="158"/><path d="M160 60v180M22 150q138 40 276 0M50 112q110 26 220 0"/></g><g fill="none" stroke="#ffb340" stroke-width="4" stroke-linecap="round"><path class="a-arc" pathLength="1" d="M70 168Q92 62 190 108"/><path class="a-arc b" pathLength="1" d="M190 108Q240 60 262 172"/></g><g fill="#ffb340"><circle cx="70" cy="168" r="8"/><circle cx="262" cy="172" r="8"/></g><circle class="a-ping" cx="190" cy="108" r="10" fill="#ffb340" style="transform-origin:190px 108px"/><circle cx="190" cy="108" r="9" fill="#fff"/></svg><small>Volunteering</small></div><div class="wc-stub"><strong>International Service Director</strong><p>Rotaract Club of Dhaka Dynamic · 2024–25</p></div></div></li>
-      <li class="wc-card" data-p="-2"><div class="wc-t"><div class="wc-pic"><svg class="wc-art" viewBox="0 0 320 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="68" y="54" width="184" height="124" rx="12" fill="#0e0b0a"/><rect x="78" y="64" width="164" height="104" rx="5" fill="#2b201c"/><path d="M44 184h232l-12 18a8 8 0 0 1-7 4H63a8 8 0 0 1-7-4z" fill="#f3e9df"/><path d="M138 184h44l-5 7h-34z" fill="#c4b1a1"/><g stroke-width="9" stroke-linecap="round"><path class="a-ty" pathLength="1" d="M94 86h62" stroke="#ffb340"/><path class="a-ty" pathLength="1" d="M94 106h96" stroke="#ff8f4d" style="animation-delay:.35s"/><path class="a-ty" pathLength="1" d="M94 126h44" stroke="#ff8a73" style="animation-delay:.7s"/><path class="a-ty" pathLength="1" d="M94 146h76" stroke="#ff8f4d" style="animation-delay:1.05s"/></g><g class="a-ptr"><path d="M206 110v48l12-10 9 20 11-5-9-19h16z" fill="#fff" stroke="#0e0b0a" stroke-width="3" stroke-linejoin="round"/></g></svg><small>Ambassador</small></div><div class="wc-stub"><strong>Campus Ambassador</strong><p>Creative IT Institute</p></div></div></li>
-      <li class="wc-card" data-p="-1"><div class="wc-t"><div class="wc-pic"><svg class="wc-art" viewBox="0 0 320 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="a-sw" style="transform-origin:160px -40px"><path d="M150-40h20v92h-20z" fill="#3a0a05"/><rect x="146" y="44" width="28" height="18" rx="5" fill="#fff7ee"/><rect x="58" y="54" width="204" height="138" rx="16" fill="#fff7ee"/><path d="M58 88V70a16 16 0 0 1 16-16h172a16 16 0 0 1 16 16v18z" fill="#c42a19"/><rect x="138" y="62" width="44" height="8" rx="4" fill="#3a0a05"/><clipPath id="wc-id"><rect x="74" y="100" width="72" height="80" rx="10"/></clipPath><g clip-path="url(#wc-id)"><rect x="74" y="100" width="72" height="80" fill="#ffd2b0"/><image href="images/headshot-cutout-440.webp" x="66" y="102" width="88" height="102" preserveAspectRatio="xMidYMin slice"/></g><text x="158" y="118" font-size="15" font-weight="800" fill="#3a0a05">Abdullah</text><text x="158" y="136" font-size="15" font-weight="800" fill="#3a0a05">Al Fahad</text><path d="M158 154h84M158 168h52" stroke="#e3b394" stroke-width="7" stroke-linecap="round"/></g></svg><small>Club</small></div><div class="wc-stub"><strong>General Member</strong><p>BUBT Business Club</p></div></div></li>
-    </ul>
-    <div class="wc-nav">
-      <button class="fcar-btn" id="wc-prev" aria-label="Previous card">←</button>
-      <button class="wc-play" id="wc-play" aria-label="Pause the cards"><span aria-hidden="true"></span></button>
-      <button class="fcar-btn" id="wc-next" aria-label="Next card">→</button>
+  <div class="fb reveal" id="fb">
+    <div class="fb-case" aria-hidden="true">
+      <div class="fb-grid" id="fb-grid"></div>
     </div>
-  </div>
-</section>
-
-<!-- Factory visits: centre photo big, side photos small -->
-<section class="visits" aria-labelledby="visits-h">
-  <span class="ghost-word slide" aria-hidden="true" data-w="Factory floor"></span>
-  <div class="head reveal">
-    <span class="tag">Factory visits</span>
-    <h2 id="visits-h">Where the plan meets the line.</h2>
-  </div>
-  <div class="fcar" id="fcar">
-    <figure class="slide-card">
-      <img src="images/thumbs/mahtab.jpg" srcset="images/thumbs/mahtab.jpg 600w, images/mahtab.jpg 1280w" sizes="(max-width:600px) 80vw, 420px" alt="Inside Mahtab Flexible Printing, a foil factory" width="1280" height="960" loading="lazy" decoding="async">
-      <figcaption><strong>Mahtab Flexible Printing Ltd. · Foil Factory</strong><span>October 2026 · Singair, Manikganj</span></figcaption>
-    </figure>
-    <figure class="slide-card">
-      <img src="images/thumbs/KR_Flexpack_factory_floor_process_flowchart.jpeg" srcset="images/thumbs/KR_Flexpack_factory_floor_process_flowchart.jpeg 600w, images/KR_Flexpack_factory_floor_process_flowchart.jpeg 1050w" sizes="(max-width:600px) 80vw, 420px" alt="Process flowchart on the KR Flexipack factory floor" width="1050" height="1400" loading="lazy" decoding="async">
-      <figcaption><strong>KR Flexipack · Foil making, A to Z</strong><span>October 2026 · Sitakunda, Chattogram</span></figcaption>
-    </figure>
-    <figure class="slide-card">
-      <img src="images/thumbs/Biscuit_production_line_conveyor.jpeg" srcset="images/thumbs/Biscuit_production_line_conveyor.jpeg 600w, images/Biscuit_production_line_conveyor.jpeg 1050w" sizes="(max-width:600px) 80vw, 420px" alt="Biscuits moving along a production line conveyor" width="1050" height="1400" loading="lazy" decoding="async">
-      <figcaption><strong>A biscuit line</strong></figcaption>
-    </figure>
-    <figure class="slide-card">
-      <img src="images/thumbs/Selfie_in_factory_with_hairnet.jpeg" srcset="images/thumbs/Selfie_in_factory_with_hairnet.jpeg 600w, images/Selfie_in_factory_with_hairnet.jpeg 1050w" sizes="(max-width:600px) 80vw, 420px" alt="Fahad in a hairnet on a factory floor" width="1050" height="1400" loading="lazy" decoding="async">
-      <figcaption><strong>On the floor</strong></figcaption>
-    </figure>
-    <figure class="slide-card">
-      <img src="images/thumbs/Selfie_outside_factory_building_at_night.jpeg" srcset="images/thumbs/Selfie_outside_factory_building_at_night.jpeg 600w, images/Selfie_outside_factory_building_at_night.jpeg 1400w" sizes="(max-width:600px) 80vw, 420px" alt="Fahad outside a factory building at night" width="1400" height="1050" loading="lazy" decoding="async">
-      <figcaption><strong>After the night shift</strong></figcaption>
-    </figure>
-    <button class="fcar-btn prev" id="fcar-prev" aria-label="Previous photo">←</button>
-    <button class="fcar-btn next" id="fcar-next" aria-label="Next photo">→</button>
+    <div class="fb-side">
+    <ul class="fb-list">
+      <li><button type="button" data-a="BIZZ MASTERS S1" data-b="RUNNER-UP, TWICE"><span>Bizz Masters S1</span><span class="vh">: Runner-up, twice</span></button></li>
+      <li><button type="button" data-a="ISCEA GLOBAL|CASE COMPETITION" data-b="70% SCHOLARSHIP"><span>ISCEA Global Case Competition 2025</span><span class="vh">: 70% scholarship</span></button></li>
+      <li><button type="button" data-a="TEDX DHANMONDI" data-b="TECHNICAL|TEAM LEAD"><span>TEDx Dhanmondi</span><span class="vh">: Technical Team Lead</span></button></li>
+      <li><button type="button" data-a="HULT PRIZE" data-b="EXECUTIVE"><span>Hult Prize</span><span class="vh">: Executive</span></button></li>
+      <li><button type="button" data-a="ROTARACT CLUB OF|DHAKA DYNAMIC" data-b="INTERNATIONAL|SERVICE DIRECTOR"><span>Rotaract Club of Dhaka Dynamic, 2024–25</span><span class="vh">: International Service Director</span></button></li>
+      <li><button type="button" data-a="CREATIVE IT" data-b="CAMPUS|AMBASSADOR"><span>Creative IT Institute</span><span class="vh">: Campus Ambassador</span></button></li>
+      <li><button type="button" data-a="BUBT BUSINESS|CLUB" data-b="GENERAL MEMBER"><span>BUBT Business Club</span><span class="vh">: General Member</span></button></li>
+    </ul>
+    <button class="fb-play" id="fb-play" type="button">Pause</button>
+    </div>
   </div>
 </section>
 
@@ -552,6 +536,6 @@
   <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
 </footer>
 <script src="js/posts.js?v=58"></script>
-<script src="js/main.js?v=58"></script>
+<script src="js/main.js?v=59"></script>
 </body>
 </html>

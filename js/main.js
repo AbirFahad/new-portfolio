@@ -292,33 +292,6 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();
 
-/* 9. Factory visits carousel: middle photo in focus, neighbours smaller and grey */
-const fcar = $('fcar');
-if (fcar) {
-  const slides = [...fcar.querySelectorAll('.slide-card')];
-  const len = slides.length;
-  let at = 0;
-  function place() {
-    slides.forEach((s, k) => {
-      let d = k - at;
-      if (d > len / 2) d -= len;
-      if (d < -len / 2) d += len;
-      const far = Math.abs(d);
-      s.style.transform = 'translateX(' + d * 60 + '%) scale(' + (1 - far * .18) + ')';
-      s.style.opacity = far > 2 ? 0 : 1 - far * .25;
-      s.style.zIndex = 10 - far;
-      s.style.visibility = far > 2 ? 'hidden' : 'visible';
-      s.classList.toggle('on', d === 0);
-      s.setAttribute('aria-hidden', d !== 0);
-    });
-  }
-  function go(n) { at = (n + len) % len; place(); }
-  $('fcar-prev').onclick = () => go(at - 1);
-  $('fcar-next').onclick = () => go(at + 1);
-  slides.forEach((s, k) => s.addEventListener('click', () => { if (k !== at) go(k); }));
-  place();
-}
-
 /* 10. Recommendations: word for word from LinkedIn */
 const people = [
   { name: 'Md Rafiqul Islam', role: 'B2B & Corporate Sales Professional, EdTech & IT Expert', tag: 'My manager · Creative IT & AgentX (NetCom)', date: 'Dec 2026', img: 'rafiqul', org: 'Creative IT',
@@ -711,7 +684,7 @@ if (!calm) {
       const txt = !big && !!t.closest('p, h1, h2, h3, h4, li, blockquote, figcaption');
       ring.classList.toggle('big', big);
       ring.classList.toggle('txt', txt);
-      ring.classList.toggle('crd', !big && !txt && !!t.closest('.box, .wc-card, .post, .card, .slide-card'));
+      ring.classList.toggle('crd', !big && !txt && !!t.closest('.box, .post, .card'));
       if (!run) { run = true; requestAnimationFrame(follow); }
     }, { passive: true });
     document.addEventListener('mouseleave', () => { ring.classList.add('off'); dot.classList.add('off'); });
@@ -819,78 +792,126 @@ document.addEventListener('click', e => {
 /* 24. Footer copyright year stays current */
 document.querySelectorAll('.copy').forEach(p => { p.textContent = p.textContent.replace(/\d{4}/, new Date().getFullYear()); });
 
-/* 25. Services: the cards stack with CSS (sticky). Here: how far each card is buried, and which line shows beside the stack */
+/* 25. Services: the cards stack with CSS (sticky). Here: each one lies back as it comes up the screen and stands up as it lands */
 const stack = $('sv-stack');
 if (stack) {
-  const items = [...stack.children], lines = [...document.querySelectorAll('.sv-line')];
-  let wait = false, top = -1;
+  const items = [...stack.children];
+  let wait = false;
   function pileCards() {
     wait = false;
-    const r = items.map(el => el.getBoundingClientRect());
-    let now = 0;
-    items.forEach((el, k) => {
-      const next = r[k + 1];
-      // 0 = next card hasn't reached this one, 1 = only this card's title strip is left showing
-      const hid = next ? Math.min(1, Math.max(0, (r[k].bottom - next.top) / (r[k].height - el.querySelector('h3').offsetHeight))) : 0;
-      el.style.setProperty('--d', hid * (items.length - 1 - k));
-      if (hid > .5 || (next && next.top < innerHeight * .45)) now = k + 1;
-    });
-    if (now === top) return;
-    top = now;
-    items.forEach((el, k) => el.classList.toggle('top', k === now));
-    lines.forEach((l, k) => { l.classList.toggle('on', k === now); l.classList.toggle('up', k < now); });
+    // 1 = still near the bottom of the screen, 0 = landed on the pile
+    const tilt = items.map(el => Math.min(1, Math.max(0, (el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).top)) / (innerHeight * .8))));
+    let over = 0;
+    for (let k = items.length - 1; k >= 0; k--) {
+      items[k].style.setProperty('--tilt', k ? tilt[k] : 0);
+      items[k].style.setProperty('--d', over);
+      over += 1 - tilt[k];
+    }
   }
   const later = () => { if (!wait) { wait = true; requestAnimationFrame(pileCards); } };
   addEventListener('scroll', later, { passive: true });
   addEventListener('resize', later);
   pileCards();
-  // go back to a card that others have covered: click its title strip, or reach its buttons with the Tab key
+  // Tab key lands on a button of a covered card: scroll back to that card
   function showCard(k) {
     const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
     let y = stack.getBoundingClientRect().top + scrollY;
     for (let i = 0; i < k; i++) y += items[i].offsetHeight + parseFloat(getComputedStyle(items[i]).marginBottom) + gap;
     scrollTo({ top: y - parseFloat(getComputedStyle(items[k]).top), behavior: calm ? 'auto' : 'smooth' });
   }
-  items.forEach((el, k) => {
-    el.querySelector('h3').addEventListener('click', () => { if (k !== top) showCard(k); });
-    el.addEventListener('focusin', e => { if (k !== top && e.target.matches(':focus-visible')) showCard(k); });
-  });
+  items.forEach((el, k) => el.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) showCard(k); }));
+  // the video only loads and plays while it's on screen
+  const vid = stack.querySelector('video');
+  if (vid && !calm) new IntersectionObserver(es => { es[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe(vid);
 }
 
-/* 26. Wins: 3D card carousel. Moves by itself; waits while you point at it, tab into it, or it's off screen.
-   Side cards come forward on click (not on hover: the next one would land under the cursor and spin forever) */
-const wc = $('wc');
-if (wc) {
-  const cards = [...wc.querySelectorAll('.wc-card')], n = cards.length, play = $('wc-play');
-  let at = 0, seen = false, over = false, auto = !calm, timer, x0 = 0, y0 = 0;
-  function wcTick() { clearTimeout(timer); if (auto && seen && !over && !document.hidden) timer = setTimeout(() => wcGo(1), 2500); }
-  function wcGo(by) {
-    at = (at + by + n) % n;
-    cards.forEach((c, k) => { const p = (k - at + n) % n; c.dataset.p = p > n / 2 ? p - n : p; });
-    wcTick();
+/* 26. Wins: the flip board. Each tile runs through a few random letters before it lands, left to right.
+   It moves on by itself; waits while you point at it, tab into it, or it's off screen. The bottom row of tiles shows how far along it is */
+const fb = $('fb');
+if (fb) {
+  const COLS = 16, ROWS = 5, ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const picks = [...fb.querySelectorAll('.fb-list button')], play = $('fb-play');
+  const tiles = Array.from({ length: COLS * ROWS }, () => { const t = document.createElement('i'); t.append(document.createElement('b')); $('fb-grid').append(t); return t; });
+  let at = 0, seen = false, over = false, auto = !calm, timer, run = 0;
+  function fbTick() { clearTimeout(timer); if (auto && seen && !over && !document.hidden) timer = setTimeout(() => fbShow(at + 1), 5000); }
+  function fbFlip(t, ch, left, mine, done) {
+    if (mine !== run) return;   // a newer line was picked
+    const b = t.firstChild, end = left <= 0;
+    b.textContent = end ? ch : ABC[Math.random() * ABC.length | 0];
+    if (end) done();
+    b.animate([{ transform: 'rotateX(75deg)' }, { transform: 'none' }], { duration: 75 });
+    if (!end) setTimeout(() => fbFlip(t, ch, left - 1, mine, done), 75);
   }
-  function wcPaint() {
-    play.classList.toggle('off', !auto);
-    play.setAttribute('aria-label', auto ? 'Pause the cards' : 'Play the cards');
+  function fbShow(k) {
+    at = (k + picks.length) % picks.length;
+    const mine = ++run, d = picks[at].dataset, white = d.a.split('|'), yellow = d.b.split('|'), lines = [...white, ...yellow], top = (ROWS - 1 - lines.length) >> 1;  // top: centres short messages
+    picks.forEach((p, n) => p.setAttribute('aria-pressed', n === at));
+    tiles.forEach((t, n) => {
+      const x = n % COLS, y = n / COLS | 0;
+      if (y === ROWS - 1) {   // progress: red on the left to yellow on the right
+        t.style.transition = calm ? '' : 'background .3s ' + x * 25 + 'ms';
+        t.style.background = x < (at + 1) / picks.length * COLS ? 'color-mix(in srgb,#ffb340 ' + x / 15 * 100 + '%,#e23a26)' : '';
+        return;
+      }
+      const ch = ((lines[y - top] || '')[x] || '').trim(), y1 = y - top >= white.length;
+      const paint = () => t.classList.toggle('y', y1);
+      if (calm) { t.firstChild.textContent = ch; paint(); }
+      else if (ch || t.firstChild.textContent) setTimeout(() => fbFlip(t, ch, 3 + Math.random() * 5 | 0, mine, paint), x * 28 + y * 60);
+    });
+    fbTick();
   }
-  $('wc-prev').onclick = () => wcGo(-1);
-  $('wc-next').onclick = () => wcGo(1);
-  play.onclick = () => { auto = !auto; wcPaint(); wcTick(); };
-  cards.forEach(c => c.addEventListener('click', () => { const p = +c.dataset.p; if (Math.abs(p) === 1) wcGo(p); }));
-  const hold = v => { over = v; wcTick(); };
-  wc.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
-  wc.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
-  wc.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold(true); });
-  wc.addEventListener('focusout', () => { if (!wc.matches(':hover')) hold(false); });
-  wc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') wcGo(-1); if (e.key === 'ArrowRight') wcGo(1); });
-  // swipe on phones
-  wc.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; clearTimeout(timer); }, { passive: true });
-  wc.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) wcGo(dx < 0 ? 1 : -1); else wcTick();
-  }, { passive: true });
-  wc.addEventListener('touchcancel', wcTick, { passive: true });
-  document.addEventListener('visibilitychange', wcTick);
-  new IntersectionObserver(es => { seen = es[0].isIntersecting; wc.closest('section').classList.toggle('live', seen); wcTick(); }, { threshold: .3 }).observe(wc);
-  wcPaint();
+  picks.forEach((p, n) => { p.onclick = () => { if (n !== at) fbShow(n); }; });
+  play.hidden = calm;
+  play.onclick = () => { auto = !auto; play.textContent = auto ? 'Pause' : 'Play'; fbTick(); };
+  const hold = v => { over = v; fbTick(); };
+  fb.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
+  fb.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
+  fb.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold(true); });
+  fb.addEventListener('focusout', () => { if (!fb.matches(':hover')) hold(false); });
+  document.addEventListener('visibilitychange', fbTick);
+  let first = true;
+  new IntersectionObserver(es => {
+    seen = es[es.length - 1].isIntersecting;
+    if (seen && first) { first = false; fbShow(0); } else fbTick();
+  }, { threshold: .3 }).observe(fb.querySelector('.fb-case'));
+}
+
+/* 27. Who I am: colour floods a circle from where the mouse enters it, and drains when the mouse leaves the drawing.
+   Phones: the three fill by themselves on arrival; a tap empties or refills a circle. The dino runs on hover, and for a few seconds on arrival */
+const vn = $('vn-fig');
+if (vn) {
+  const svg = vn.querySelector('svg'), MID = [[320, 200], [215, 380], [425, 380]], on = [false, false, false];
+  const ink = [...vn.querySelectorAll('.vn-c g')], names = vn.querySelectorAll('.vn-t text'), mixes = vn.querySelectorAll('.vn-o text'), me = vn.querySelector('.vn-me');
+  function vnSet(k, yes, p) {
+    if (on[k] === yes) return;
+    on[k] = yes;
+    if (p) {
+      ink[k].style.setProperty('--ix', p.x + 'px'); ink[k].style.setProperty('--iy', p.y + 'px');
+      if (yes) { const c = ink[k].firstChild; c.style.transition = 'none'; c.getBoundingClientRect(); c.style.transition = ''; }  // start at the touch point, don't slide there
+    }
+    ink[k].classList.toggle('on', yes);
+    names[k].classList.toggle('on', yes);
+    [[0, 1], [0, 2], [1, 2]].forEach(([a, b], n) => mixes[n].classList.toggle('on', on[a] && on[b]));
+    me.classList.toggle('on', on[0] && on[1] && on[2]);
+  }
+  const spot = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const inside = p => [0, 1, 2].filter(k => Math.hypot(p.x - MID[k][0], p.y - MID[k][1]) < 185);
+  const all = () => [0, 1, 2].forEach(k => setTimeout(() => vnSet(k, true, { x: 320, y: 320 }), calm ? 0 : k * 350));
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const p = spot(e); inside(p).forEach(k => vnSet(k, true, p)); } });
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !calm) [0, 1, 2].forEach(k => vnSet(k, false)); });
+  const touch = matchMedia('(hover: none)').matches;
+  svg.addEventListener('click', e => {
+    if (e.pointerType === 'mouse') return;
+    const p = spot(e), hit = inside(p), yes = !hit.every(k => on[k]);
+    hit.forEach(k => vnSet(k, yes, p));
+  });
+  if (calm) all();
+  else if (touch) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); all(); } }, { threshold: .5 }); io.observe(svg); }
+  const run = vn.parentNode.querySelector('.vn-run');
+  const game = v => run.classList.toggle('go', v);
+  if (!calm) {
+    run.addEventListener('pointerenter', () => game(true));
+    run.addEventListener('pointerleave', () => game(false));
+    new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; game(v); if (v && !touch) setTimeout(() => { if (!run.matches(':hover')) game(false); }, 5100); }, { threshold: .6 }).observe(run);
+  }
 }
