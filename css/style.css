@@ -1094,35 +1094,33 @@ html.light .sv-card{background:#fff;border-color:#e2deda;box-shadow:0 -6px 26px 
 .vn .head h2{margin-top:0;text-wrap:balance;font-size:clamp(34px,4.6vw,60px)}
 .vn .head h2::after{left:0;translate:0}
 .vn-p{margin:0 0 30px;max-width:52ch;color:var(--mu);font-size:18px;line-height:1.6}
-/* the two cards: a parcel hops up six steps; my dino game runs. Once when they arrive, again on hover */
+/* the two cards: my office ID card on a strap, and a hand of real project pictures. They move once on arrival, again on hover (js part 27) */
 .vn-nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:540px}
-.vn-nums > *{position:relative;overflow:hidden;padding:108px 20px 20px;border-radius:14px;background:#ffb340;color:#1c120a;text-decoration:none;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.vn-nums > *{position:relative;overflow:hidden;padding:182px 20px 20px;border-radius:14px;background:#ffb340;color:#1c120a;text-decoration:none;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .vn-nums > .vn-run{background:#c9301e;color:#fff}
 .vn-nums > *:hover{transform:translateY(-4px)}
-.vn-nums svg{position:absolute;top:8px;left:0;width:100%;height:92px;overflow:visible}
+
 .vn-nums strong{display:block;font-size:clamp(26px,2.9vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
 .vn-nums b{font-weight:inherit}
-.vn-nums span{display:block;margin-top:6px;font-size:15px;line-height:1.35;font-weight:600}
-.vn-st{fill:rgb(28 18 10 / .12);stroke:#1c120a;stroke-width:2.5;stroke-linejoin:round}
-.vn-box rect{fill:#c9301e;stroke:#1c120a;stroke-width:2}
-.vn-box path{fill:none;stroke:#1c120a;stroke-width:2}
-.vn-nums.in .vn-box{animation:vn-hop 2.4s .3s both}
-.vn-up:hover .vn-box{animation:vn-hop2 2.4s both!important}
-@keyframes vn-hop{0%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}7%{transform:translate(16px,-26px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}12%{transform:translate(28px,-10px)}16%{transform:translate(28px,-10px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}23%{transform:translate(44px,-36px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}28%{transform:translate(56px,-20px)}32%{transform:translate(56px,-20px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}39%{transform:translate(72px,-46px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}44%{transform:translate(84px,-30px)}48%{transform:translate(84px,-30px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}55%{transform:translate(100px,-56px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}60%{transform:translate(112px,-40px)}64%{transform:translate(112px,-40px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}71%{transform:translate(128px,-66px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}76%{transform:translate(140px,-50px)}80%{transform:translate(140px,-50px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}87%{transform:translate(156px,-76px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}92%{transform:translate(168px,-60px)}100%{transform:translate(168px,-60px)}}
-@keyframes vn-hop2{0%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}7%{transform:translate(16px,-26px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}12%{transform:translate(28px,-10px)}16%{transform:translate(28px,-10px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}23%{transform:translate(44px,-36px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}28%{transform:translate(56px,-20px)}32%{transform:translate(56px,-20px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}39%{transform:translate(72px,-46px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}44%{transform:translate(84px,-30px)}48%{transform:translate(84px,-30px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}55%{transform:translate(100px,-56px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}60%{transform:translate(112px,-40px)}64%{transform:translate(112px,-40px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}71%{transform:translate(128px,-66px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}76%{transform:translate(140px,-50px)}80%{transform:translate(140px,-50px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}87%{transform:translate(156px,-76px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}92%{transform:translate(168px,-60px)}100%{transform:translate(168px,-60px)}}
-.vn-dino{translate:26px 38px}
-.vn-dino path{fill:#fff}
-.vn-cac{fill:#4e0c05;transform:translateX(150px)}
-.vn-gr{stroke:#fff;stroke-width:2;fill:none;stroke-dasharray:30 6 8 6;opacity:.75}
-.vn-run.go .vn-cac{animation:vn-cac 1.7s linear infinite}
-.vn-run.go .vn-gr{animation:vn-gr .36s linear infinite}
-.vn-run.go .vn-dino{animation:vn-jump 1.7s linear infinite}
-.vn-run.go .vn-l1{animation:vn-leg .2s steps(1) infinite}
-.vn-run.go .vn-l2{animation:vn-leg .2s -.1s steps(1) infinite}
-@keyframes vn-cac{from{transform:translateX(215px)}to{transform:translateX(-20px)}}
-@keyframes vn-gr{to{stroke-dashoffset:50}}
-@keyframes vn-jump{0%,56%{transform:none;animation-timing-function:cubic-bezier(.15,.6,.45,1)}75%{transform:translateY(-40px);animation-timing-function:cubic-bezier(.55,0,.85,.4)}93%,to{transform:none}}
-@keyframes vn-leg{50%{transform:translateY(-3px)}}
+.vn-nums > * > span{display:block;margin-top:6px;font-size:15px;line-height:1.35;font-weight:600}
+.id-hang{--w:96px;position:absolute;top:0;left:50%;width:var(--w);margin-left:calc(var(--w) / -2);transform-origin:50% -20px}
+.id-strap{display:block;width:14px;height:34px;margin:0 auto -6px;background:linear-gradient(90deg,#8f1d10,#c9301e 35% 65%,#8f1d10)}
+.id-card{position:relative;height:calc(var(--w) * 1.42);transform-style:preserve-3d;transform:perspective(500px) rotateY(180deg)}
+.id-f{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:9px;background:#fffaf4;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 18px rgb(90 45 0 / .35)}
+.id-b{transform:rotateY(180deg);background:#1c120a}
+.id-slot{flex:none;width:26px;height:5px;margin:6px auto;border-radius:9px;background:#1c120a}
+.id-b .id-slot{background:#ffb340}
+.id-f img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 20%}
+.id-a img{filter:grayscale(1)}
+.id-f em{flex:none;padding:6px 2px 7px;font-style:normal;font-weight:800;font-size:calc(var(--w) * .155);line-height:1;letter-spacing:-.02em;text-align:center;color:#1c120a}
+.id-b em{background:#c9301e;color:#fff}
+.fan{--w:116px;position:absolute;top:56px;left:50%;width:var(--w);margin-left:calc(var(--w) / -2);height:calc(var(--w) * .625)}
+.fan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:7px;border:2.5px solid #fff2e8;box-sizing:border-box;box-shadow:0 6px 14px rgb(40 4 0 / .4);transform-origin:50% 190%;transform:rotate(calc(var(--r) * .28));transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.fan img:nth-child(1){--r:-30deg}
+.fan img:nth-child(2){--r:-10deg}
+.fan img:nth-child(3){--r:10deg}
+.fan img:nth-child(4){--r:30deg}
+.vn-run:is(.go,:hover,:focus-visible) .fan img{transform:rotate(var(--r))}
 /* the circles: always coloured. Over one, the AF badge comes and does that job; where they overlap, those zoom and the rest step back */
 .vn-fig.reveal{opacity:1;transform:none}
 .vn-fig svg{display:block;width:100%;max-width:600px;margin:0 auto;overflow:visible;-webkit-tap-highlight-color:transparent}
@@ -1139,53 +1137,40 @@ html.light .sv-card{background:#fff;border-color:#e2deda;box-shadow:0 -6px 26px 
 .vn-t text.on,.vn-s > g.on{transform:scale(var(--zoom,1.24))}
 .vn-z .vn-t text:not(.on){opacity:.45}
 .vn-z .vn-o text:not(.on){opacity:0}
-.vn-z:not(.vn-z3) .vn-me{opacity:0;transform:scale(.6)}
 .vn-fig:not(.in) .vn-c circle{transform:scale(.4);opacity:0}
 .vn-t,.vn-o{transition:opacity .5s .45s}
 .vn-fig:not(.in) :is(.vn-t,.vn-o,.vn-me){opacity:0}
 .vn-fig .vn-o text{font-size:21px;font-weight:700}
 .vn-s{pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
-.vn-s > g{opacity:0;transition:opacity .15s}
-.vn-s > .on{opacity:1;transition:opacity .3s .4s}
+.vn-s > g{opacity:0;transition:transform .65s cubic-bezier(.34,1.5,.5,1),opacity .4s}
+.vn-s > .on{opacity:1;transition-delay:0s,.15s}
+.vn-s > g:not(.on) *{animation-play-state:paused!important}  /* fades out where it is, no reset */
 .vn-par rect{fill:#ffb340;stroke:#5e1108;stroke-width:2.5}
 .vn-par path{fill:none;stroke:#5e1108;stroke-width:2.5}
 .vn-ln{stroke:#fff;stroke-width:4;stroke-dasharray:14 9;fill:none}
-.vn-belt.on .vn-par{animation:vn-go 1.3s linear infinite}
-.vn-belt.on .vn-ln{animation:vn-belt .333s linear infinite}
-@keyframes vn-go{to{transform:translateX(90px)}}
-@keyframes vn-belt{to{stroke-dashoffset:-23}}
 .vn-ai > *{translate:0 -22px}
 .vn-wire{fill:none;stroke:#1c120a;stroke-width:2;opacity:.4}
 .vn-ai circle{fill:#1c120a;transform-box:fill-box;transform-origin:center}
 .vn-sig{fill:none;stroke:#c9301e;stroke-width:5;stroke-dasharray:.22 1.2;stroke-dashoffset:.22}
-.vn-ai.on .vn-sig{animation:vn-sig 1.2s linear infinite}
-.vn-ai.on circle{animation:vn-dot 1.2s ease-in-out infinite}
-.vn-ai.on circle ~ circle{animation-delay:.35s}
+.vn-ai .vn-sig{animation:vn-sig 1.2s linear infinite}
+.vn-ai circle{animation:vn-dot 1.2s ease-in-out infinite}
+.vn-ai circle ~ circle{animation-delay:.35s}
 .vn-star{fill:#c9301e;transform-box:fill-box;transform-origin:center}
-.vn-ai.on .vn-star{animation:vn-star 1.2s .5s ease-in-out infinite}
+.vn-ai .vn-star{animation:vn-star 1.2s .5s ease-in-out infinite}
 @keyframes vn-sig{to{stroke-dashoffset:-1}}
 @keyframes vn-dot{30%{transform:scale(1.35)}60%{transform:none}}
 @keyframes vn-star{40%{transform:scale(1.5) rotate(45deg)}80%,to{transform:rotate(90deg)}}
 .vn-cur{fill:none;stroke:#c9301e;stroke-width:6;stroke-dasharray:1 1;stroke-dashoffset:1}
 .vn-pen rect{fill:#fff;stroke:#1c120a;stroke-width:2.5}
 .vn-pen circle{fill:#1c120a}
-.vn-pen.on .vn-cur{animation:vn-cur 2s cubic-bezier(.6,0,.3,1) infinite}
-@keyframes vn-cur{from{stroke-dashoffset:1}55%,80%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:0;opacity:0}}
 /* one circle: the AF badge comes over and does the job, so the scene makes room for it (js part 27) */
-.vn-z1 .vn-belt{translate:0 14px}
-.vn-z1 .vn-par > g:nth-child(even){display:none}
-.vn-z1 .vn-belt.on .vn-par{animation:vn-go1 2.2s .6s linear infinite}
-.vn-z1 .vn-belt.on .vn-ln{animation:vn-belt .281s linear infinite}
-.vn-z1 .vn-star{visibility:hidden}
-.vn-z1 .vn-pen.on .vn-cur{animation:vn-cur1 1.5s .6s ease-in-out infinite alternate}
-@keyframes vn-go1{to{transform:translateX(180px)}}
-@keyframes vn-cur1{to{stroke-dashoffset:0}}
+.vn-belt{translate:0 14px}
+.vn-star{transition:opacity .3s}
+.vn-z1 .vn-star{opacity:0}
 .vn-fig .w{fill:#fff}
-.vn-me{transform-origin:320px 320px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .25s,translate .6s cubic-bezier(.4,0,.2,1),rotate .6s cubic-bezier(.4,0,.2,1),scale .6s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.vn-me{transform-origin:320px 320px;transition:opacity .25s;pointer-events:none}
 .vn-me circle{stroke:color-mix(in srgb,var(--tx) 42%,transparent);stroke-width:2}
-.vn-me.on{transform:scale(1.18)}
 .vn-fig .vn-me text{font-size:42px;fill:#fff;letter-spacing:-.05em}
-@media (prefers-reduced-motion:reduce){.vn-box{transform:translate(168px,-60px)}}
 @media (max-width:900px){.vn{grid-template-columns:minmax(0,1fr);gap:44px}}
 
 /* Wins: a flip board like in an old station, with a list to pick from (js part 26) */
@@ -1309,11 +1294,12 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
   .tools-k{margin-top:8px}
   /* the two number cards: short wide rows, drawing on the right */
   .vn-nums{grid-template-columns:minmax(0,1fr);gap:10px}
-  .vn-nums > *{min-height:92px;padding:14px 136px 14px 18px;display:flex;flex-direction:column;justify-content:center}
-  .vn-nums svg{left:auto;right:8px;top:12px;width:124px;height:68px}
-  .vn-run svg{overflow:hidden}
+  .vn-nums > *{min-height:142px;padding:14px 160px 14px 18px;display:flex;flex-direction:column;justify-content:center}
+  .id-hang{--w:76px;left:auto;right:40px;margin:0}
+  .id-strap{height:24px}
+  .fan{--w:80px;left:auto;right:44px;top:40px;margin:0}
   .vn-nums strong{font-size:26px}
-  .vn-nums span{margin-top:2px;font-size:14px;text-wrap:balance}
+  .vn-nums > * > span{margin-top:2px;font-size:14px;text-wrap:balance}
   /* wins: shorter board, list becomes one swipe row */
   .fb{gap:14px}
   .fb-case{padding:8px;border-radius:12px}

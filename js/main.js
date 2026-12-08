@@ -873,6 +873,31 @@ if (fb) {
     fbTick();
   }
   picks.forEach((p, n) => { p.onclick = () => { if (n !== at) fbShow(n); }; });
+  // the mouse (or a finger) brushing over the board: the tiles it passes flip and flash red to yellow. Pointing at a name shows it
+  if (!calm) {
+    const brushed = new Map();
+    const brush = e => {
+      const t = e.target.closest && e.target.closest('.fb-grid i'), n = tiles.indexOf(t);
+      if (n < 0 || n === brush.n) return;
+      brush.n = n;
+      tiles.forEach((x, m) => {
+        const far = Math.hypot(m % COLS - n % COLS, (m / COLS | 0) - (n / COLS | 0));
+        if (far > 1.5 || m >= COLS * (ROWS - 1) || performance.now() - (brushed.get(x) || -999) < 650) return;
+        brushed.set(x, performance.now());
+        const hue = `color-mix(in srgb,#ffb340 ${m % COLS / 15 * 100}%,#e23a26)`, delay = far * 70;
+        x.animate([{ boxShadow: 'inset 0 0 0 60px ' + hue }, { boxShadow: 'inset 0 0 0 60px transparent' }], { duration: far ? 420 : 620, delay, easing: 'ease-in' });
+        x.firstChild.animate([{ transform: 'rotateX(0)', color: '#1c120a' }, { transform: 'rotateX(90deg)', offset: .35, color: '#1c120a' }, { transform: 'rotateX(-90deg)', offset: .351 }, { transform: 'rotateX(0)' }], { duration: 380, delay, easing: 'ease-out' });
+      });
+    };
+    $('fb-grid').addEventListener('pointermove', brush);
+    $('fb-grid').addEventListener('pointerdown', brush);
+    $('fb-grid').addEventListener('pointerleave', () => { brush.n = -1; });
+    let peek;
+    picks.forEach((p, n) => {
+      p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') peek = setTimeout(() => { if (n !== at) fbShow(n); }, 140); });
+      p.addEventListener('pointerleave', () => clearTimeout(peek));
+    });
+  }
   play.hidden = calm;
   play.onclick = () => { auto = !auto; play.textContent = auto ? 'Pause' : 'Play'; fbTick(); };
   const hold = v => { over = v; fbTick(); };
@@ -890,53 +915,57 @@ if (fb) {
 
 /* 27. Who I am: over one circle, the AF badge rolls out of the middle and does that job (hops parcels, joins the network, draws the curve).
    Where two overlap both zoom a little and play; in the middle all three do.
-   Phones: each plays once on arrival, then on tap. The dino runs on hover, and for a few seconds on arrival */
+   Phones: each plays once on arrival, then on tap */
 const vn = $('vn-fig');
 if (vn) {
   const svg = vn.querySelector('svg'), MID = [[320, 200], [215, 380], [425, 380]], touch = phone;
   const discs = [...vn.querySelectorAll('.vn-c circle')], scenes = [...vn.querySelector('.vn-s').children], me = vn.querySelector('.vn-me');
   const names = [...vn.querySelectorAll('.vn-t text')], mixes = vn.querySelectorAll('.vn-o text');
-  let off, now = '', moves = [];
-  // the badge's job in each circle: where it rolls to, how small it gets, then what it does there (times match the CSS of the scenes)
-  const pen = vn.querySelector('.vn-cur'), at = (x, y) => (x - 320) + 'px ' + (y - 320) + 'px';
-  const curve = t => { const p = pen.getPointAtLength(pen.getTotalLength() * t); return at(p.x, p.y); };
-  const loop = (frames, duration, more) => moves.push(me.animate(frames, { duration, delay: 600, iterations: Infinity, ...more }));
-  const JOBS = [
-    { to: at(320, 180), size: .36, go() {
-      loop([{ translate: at(320, 180), offset: 0 }, { translate: at(320, 180), offset: .07, easing: 'cubic-bezier(.2,.6,.4,1)' }, { translate: at(320, 126), offset: .34, easing: 'cubic-bezier(.6,0,.8,.4)' }, { translate: at(320, 180), offset: .61 }, { translate: at(320, 180), offset: 1 }], 2200);
-      loop([{ rotate: '-360deg' }, { rotate: '-720deg' }], 2200);
-    } },
-    { to: at(162, 353), size: .52, go() { loop([{ scale: .52 }, { scale: .62, offset: .25 }, { scale: .52, offset: .6 }, { scale: .52 }], 1200); } },
-    { to: curve(0), size: .34, go() { loop(Array.from({ length: 21 }, (_, k) => ({ translate: curve(k / 20) })), 1500, { direction: 'alternate', easing: 'ease-in-out' }); } }
-  ];
-  function vnBadge(job) {
-    const c = getComputedStyle(me), from = [c.translate, c.rotate, c.scale];   // leave from wherever it is right now
-    moves.forEach(m => m.cancel()); moves = [];
-    me.style.transition = 'none';
-    ['translate', 'rotate', 'scale'].forEach((k, n) => { me.style[k] = from[n]; });
-    me.getBoundingClientRect();
-    me.style.transition = '';
-    me.style.translate = job ? job.to : '0px 0px';
-    me.style.rotate = job ? '-360deg' : '0deg';
-    me.style.scale = job ? job.size : 1;
-    if (job) job.go();
+  const par = vn.querySelector('.vn-par'), belt = vn.querySelector('.vn-ln'), cur = vn.querySelector('.vn-cur');
+  // One clock moves the badge, the parcels and the curve together, so nothing can jump: a change of mind just starts a new glide from where the badge is
+  const TRIP = 750, JOB = { x: 0, y: 0, s: 1 };
+  let off, wait, want = '', now = '', mode = -1, all = false, since = 0, from = { ...JOB }, pos = { ...JOB }, spin = 0, spin0 = 0, road = 0, last = 0, frame = 0;
+  const draw = t => .5 - .5 * Math.cos(Math.max(0, t - TRIP) / 1500 * Math.PI);   // 0 to 1 and back, starts once the badge has arrived
+  const bez = (u, a, b, c, d) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d;
+  function vnTarget(t) {   // where the badge should be, t ms after it was called
+    if (mode === 0) {
+      const near = ((79 + road - 320) % 180 + 270) % 180 - 90;   // the closest parcel, in front or behind
+      return { x: 0, y: -140 - Math.max(0, 48 * (1 - (near / 75) ** 2)), s: .36 };
+    }
+    if (mode === 1) return { x: -158, y: 33, s: .52 + .04 * Math.sin(t / 260) };
+    if (mode === 2) { const u = draw(t); return { x: bez(u, 478, 490, 562, 582) - 320, y: bez(u, 405, 335, 335, 405) - 320, s: .34 }; }
+    return { x: 0, y: 0, s: all ? 1.18 : 1 };
+  }
+  function vnFrame(time) {
+    const dt = Math.min(40, time - last), t = time - since, k = Math.min(1, t / TRIP), e = k * k * k * (k * (6 * k - 15) + 10), to = vnTarget(t);
+    last = time;
+    for (const p in pos) pos[p] = from[p] + (to[p] - from[p]) * e;
+    const turn = mode === 0 ? 0 : Math.round(spin0 / 360) * 360 - (mode < 0 ? 0 : 360);   // upright again wherever it stops
+    spin = mode === 0 ? spin + dt * .24 * e : spin0 + (turn - spin0) * e;
+    road = (road + dt * .082) % 180;
+    me.style.transform = `translate(${pos.x}px,${pos.y}px) rotate(${spin}deg) scale(${pos.s})`;
+    par.style.transform = `translateX(${road}px)`;
+    belt.style.strokeDashoffset = -road * 184 / 180;   // 184 = 8 dashes, so the loop has no seam
+    if (scenes[2].classList.contains('on')) cur.style.strokeDashoffset = 1 - draw(t);
+    frame = mode < 0 && !now && t > 900 ? 0 : requestAnimationFrame(vnFrame);   // back home and quiet: rest
   }
   function vnPlay(list) {
     if (list.join() === now) return;
     now = list.join();
-    vnBadge(list.length === 1 ? JOBS[list[0]] : null);
+    mode = list.length === 1 ? list[0] : -1; all = list.length === 3;
+    from = { ...pos }; spin0 = spin; since = performance.now();
+    if (!frame) { last = since; frame = requestAnimationFrame(vnFrame); }
     svg.classList.toggle('vn-z1', list.length === 1);
     [discs, names, scenes].forEach(set => set.forEach((el, k) => el.classList.toggle('on', list.includes(k))));
     [[0, 1], [0, 2], [1, 2]].forEach(([a, b], k) => mixes[k].classList.toggle('on', list.includes(a) && list.includes(b)));
     svg.classList.toggle('vn-z', list.length > 1);
-    svg.classList.toggle('vn-z3', list.length === 3);
     svg.style.setProperty('--zoom', [1, 1, touch ? 1.05 : 1.1, 1.05][list.length]);
-    me.classList.toggle('on', list.length === 3);
   }
+  const vnSoon = list => { clearTimeout(wait); wait = setTimeout(() => vnPlay(list), 90); };   // only where the mouse settles, not every edge it crosses
   const inside = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [0, 1, 2].filter(k => Math.hypot(p.x - MID[k][0], p.y - MID[k][1]) < 185); };
   if (!calm) {
-    svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') vnPlay(inside(e)); });
-    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') vnPlay([]); });
+    svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const l = inside(e); if (l.join() !== want) { want = l.join(); vnSoon(l); } } });
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { want = ''; vnSoon([]); } });
     svg.addEventListener('click', e => { if (e.pointerType === 'mouse') return; clearTimeout(off); vnPlay(inside(e)); off = setTimeout(() => vnPlay([]), 5000); });
     if (touch) {
       const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); tour(0); } }, { threshold: .7 });
@@ -944,11 +973,41 @@ if (vn) {
       setTimeout(() => io.observe(svg), 800);
     }
   }
-  const run = vn.parentNode.querySelector('.vn-run');
-  const game = v => run.classList.toggle('go', v);
+  // the two cards. The office ID card swings and turns from Trainee to Executive (always finishes, so it can't snap back); the project pictures fan out
+  const nums = $('vn-nums'), hang = nums.querySelector('.id-hang'), idc = nums.querySelector('.id-card'), run = nums.querySelector('.vn-run');
   if (!calm) {
-    run.addEventListener('pointerenter', () => game(true));
-    run.addEventListener('pointerleave', () => game(false));
-    new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; game(v); if (v && !touch) setTimeout(() => { if (!run.matches(':hover')) game(false); }, 5100); }, { threshold: .6 }).observe(run);
-  }
+    const P = 'perspective(500px) rotateY(';
+    let busy;
+    const idShow = first => {
+      if (busy && busy.playState === 'running') return;
+      hang.animate(['0deg', '9deg', '-7deg', '5deg', '-3deg', '1.5deg', '0deg'].map(r => ({ transform: `rotate(${r})`, easing: 'ease-in-out' })), { duration: 3000 });
+      busy = idc.animate(first
+        ? [{ transform: P + '0)' }, { transform: P + '0)', offset: .4, easing: 'cubic-bezier(.5,0,.3,1)' }, { transform: P + '180deg)', offset: .8 }, { transform: P + '180deg)' }]
+        : [{ transform: P + '-180deg)', easing: 'cubic-bezier(.5,0,.3,1)' }, { transform: P + '0deg)', offset: .28 }, { transform: P + '0deg)', offset: .5, easing: 'cubic-bezier(.5,0,.3,1)' }, { transform: P + '180deg)', offset: .85 }, { transform: P + '180deg)' }], { duration: 2600 });
+    };
+    hang.parentNode.addEventListener('pointerenter', () => idShow(false));
+    // the pictures gather up, then deal themselves out again one by one
+    const pics = [...run.querySelectorAll('.fan img')];
+    let deal;
+    run.addEventListener('pointerenter', () => {
+      if (deal && deal.playState === 'running') return;
+      pics.forEach((p, k) => { deal = p.animate([{ easing: 'cubic-bezier(.5,0,.3,1)' }, { transform: 'rotate(0deg)', offset: .3, easing: 'cubic-bezier(.2,.7,.3,1)' }, { transform: 'rotate(var(--r)) translateY(-18px)', offset: .68, easing: 'ease-in-out' }, {}], { duration: 900, delay: k * 80 }); });
+    });
+    // both cards lean towards the mouse
+    [...nums.children].forEach(el => {
+      el.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const b = el.getBoundingClientRect();
+        el.style.transform = `perspective(700px) rotateX(${(.5 - (e.clientY - b.top) / b.height) * 10}deg) rotateY(${((e.clientX - b.left) / b.width - .5) * 12}deg) translateY(-4px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (!x.isIntersecting) return;
+      io.unobserve(x.target);
+      if (x.target === run) { run.classList.add('go'); if (!touch) setTimeout(() => run.classList.remove('go'), 2200); }   // phones keep it fanned out
+      else idShow(true);
+    }), { threshold: .6 });
+    [hang.parentNode, run].forEach(el => io.observe(el));
+  } else run.classList.add('go');
 }
