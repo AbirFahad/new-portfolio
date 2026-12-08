@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<title>Gallery · Abdullah Al Fahad</title>
+<!-- LINK PREVIEW: the text and picture shown when this page is shared on
+     LinkedIn, WhatsApp, Facebook or Google. Words are in content.md.
+     CHECK: once the site is live, change "images/headshot.jpg" in og:image
+     to the full address, e.g. https://your-site-address/images/headshot.jpg
+     (LinkedIn needs the full address to show the picture). -->
+<meta name="description" content="Photos from factory visits, events and work by Abdullah Al Fahad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdullahalfahad.me/portfolio2/gallery.html">
+<link rel="canonical" href="https://abdullahalfahad.me/portfolio2/gallery.html">
+<meta property="og:title" content="Gallery · Abdullah Al Fahad">
+<meta property="og:description" content="Photos from factory visits, events and work by Abdullah Al Fahad.">
+<meta property="og:image" content="https://abdullahalfahad.me/images/projects/portfolio-v1.jpg">
+<meta property="og:image:alt" content="Home page of the demo portfolio.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="stylesheet" href="css/style.css">
+<!-- use the saved light/dark choice straight away (before the page draws) -->
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('ldSeen'))document.documentElement.classList.add('ld-seen')}catch(e){}</script>
+</head>
+<body>
+<!-- LOADING SCREEN: your icon blinking inside a spinning ring; fades out
+     once the page has loaded (js/main.js part 25) -->
+<div class="loader" aria-hidden="true"><span class="ld-ring"></span><img class="ld-icon" src="favicon.ico?v=2" alt="" width="48" height="48"></div>
+<div class="progress"></div>
+
+<!-- ===== FLOATING PILL NAV (same on every page) ===== -->
+<nav class="nav">
+  <a class="logo" href="./">AF<span>.</span></a>
+  <div class="links" id="navLinks">
+      <a class="link" href="./">Home</a>
+      <a class="link" href="skills.html">Skills</a>
+      <a class="link" href="experience.html">Experience</a>
+      <a class="link" href="certificates.html">Certificates</a>
+      <a class="link active" href="gallery.html">Gallery</a>
+      <a class="link cta" href="contact.html">Get in Touch</a>
+  </div>
+  <!-- phones only: the "Get in Touch" button stays in the bar, the other pages
+       open from the menu icon (js part 2) -->
+  <a class="nav-cta" href="contact.html">Get in Touch</a>
+  <button class="theme-btn" aria-label="Toggle theme">☀️</button>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+
+
+<!-- ===== PAGE HEADING ===== -->
+<header class="page-head g-head">
+  <div class="wrap">
+    <span class="tag reveal">Gallery</span>
+    <h1 class="title reveal d1" data-anim="pop">Moments along the way.</h1>
+    <p class="sub reveal d2">Work, factory floors, events and the days in between. Tap a photo to open it.</p>
+    <!-- FILTER: show one kind of photo (js/main.js part 24) -->
+    <div class="filters reveal d3" role="group" aria-label="Show">
+      <button class="on" data-gf="all" aria-pressed="true">All</button>
+      <button data-gf="work" aria-pressed="false">Work</button>
+      <button data-gf="factory" aria-pressed="false">Factory</button>
+      <button data-gf="events" aria-pressed="false">Events</button>
+      <button data-gf="life" aria-pressed="false">Life</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== PHOTO WALL =====
+     A "masonry" wall: photos in columns, each with its own shape (--r, e.g.
+     4/5 tall, 16/10 wide, 1/1 square), so the wall looks random and lively.
+     Photos rise in with a little tilt as you scroll (--rot); hover zooms the
+     photo and shows its caption; click opens it big (js/main.js part 13).
+     Photos live in site/images/ (photo 1 = mahtab.jpg).
+     TO ADD A PHOTO: put it in site/images/, copy one
+     <button class="b-tile g-item ..."> block and change:
+       data-g        = work / factory / events / life (for the filter)
+       --r           = its shape (4/5, 3/4, 2/3 tall; 1/1 square; 4/3, 3/2, 16/9 wide)
+       data-caption, data-date, data-place AND the matching words inside
+     A date or place that isn't known is simply left out (empty data-date /
+     data-place and no line in b-meta).
+     A photo that isn't there yet shows a camera placeholder, so nothing looks broken. -->
+<section class="g-sec">
+  <div class="wrap">
+    <div class="g-wall">
+      <button class="b-tile g-item ph reveal" type="button" data-g="factory" style="--r:4/3;--i:0;--rot:-3deg" data-caption="Mahtab Flexible Printing Ltd. · Foil Factory" data-date="October 2026" data-place="Singair, Manikganj">
+        <img src="mahtab.jpg" srcset="images/thumbs/mahtab.jpg 600w, mahtab.jpg 1280w" sizes="(max-width: 960px) 50vw, 400px" alt="Mahtab Flexible Printing Ltd. · Foil Factory" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Factory</span>
+          <span class="b-title">Mahtab Flexible Printing Ltd. · Foil Factory</span>
+          <span class="b-meta"><span>📅 October 2026</span><span>📍 Singair, Manikganj</span></span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:4/3;--i:1;--rot:2deg" data-caption="Speaking at the TEDxDhanmondi orientation" data-date="July 2025" data-place="">
+        <img src="images/TEDxDhanmondi_orientation_July_2025_speaking.jpg" srcset="images/thumbs/TEDxDhanmondi_orientation_July_2025_speaking.jpg 600w, images/TEDxDhanmondi_orientation_July_2025_speaking.jpg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="Speaking at the TEDxDhanmondi orientation" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Speaking at the TEDxDhanmondi orientation</span>
+          <span class="b-meta"><span>📅 July 2025</span></span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="factory" style="--r:3/4;--i:2;--rot:-1.5deg" data-caption="Biscuit production line" data-date="" data-place="">
+        <img src="images/Biscuit_production_line_conveyor.jpeg" srcset="images/thumbs/Biscuit_production_line_conveyor.jpeg 600w, images/Biscuit_production_line_conveyor.jpeg 1050w" sizes="(max-width: 960px) 50vw, 400px" alt="Biscuit production line" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Factory</span>
+          <span class="b-title">Biscuit production line</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:0;--rot:2.5deg" data-caption="Bizz Masters Ad Maker · 1st Runner-up" data-date="" data-place="">
+        <img src="images/Bizz_Master_Ad_Maker_1st_Runner_Up.jpeg" srcset="images/thumbs/Bizz_Master_Ad_Maker_1st_Runner_Up.jpeg 600w, images/Bizz_Master_Ad_Maker_1st_Runner_Up.jpeg 1051w" sizes="(max-width: 960px) 50vw, 400px" alt="Bizz Masters Ad Maker · 1st Runner-up" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Bizz Masters Ad Maker · 1st Runner-up</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="work" style="--r:4/3;--i:1;--rot:-2deg" data-caption="At the Pathao office" data-date="" data-place="">
+        <img src="images/Pathao_office_sign_portrait.jpeg" srcset="images/thumbs/Pathao_office_sign_portrait.jpeg 600w, images/Pathao_office_sign_portrait.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="At the Pathao office" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Work</span>
+          <span class="b-title">At the Pathao office</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="life" style="--r:9/16;--i:2;--rot:1.5deg" data-caption="Coffee break" data-date="" data-place="">
+        <img src="images/Selfie_drinking_coffee_at_cafe.jpeg" srcset="images/thumbs/Selfie_drinking_coffee_at_cafe.jpeg 600w, images/Selfie_drinking_coffee_at_cafe.jpeg 787w" sizes="(max-width: 960px) 50vw, 400px" alt="Coffee break" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Life</span>
+          <span class="b-title">Coffee break</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:4/3;--i:0;--rot:-3deg" data-caption="Installation Ceremony · Dhaka Dynamic" data-date="" data-place="">
+        <img src="images/Rotary_Installation_Ceremony_Dhaka_Dynamic_group.jpeg" srcset="images/thumbs/Rotary_Installation_Ceremony_Dhaka_Dynamic_group.jpeg 600w, images/Rotary_Installation_Ceremony_Dhaka_Dynamic_group.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="Installation Ceremony · Dhaka Dynamic" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Installation Ceremony · Dhaka Dynamic</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="factory" style="--r:3/4;--i:1;--rot:2deg" data-caption="KR Flexipack · production process flowchart" data-date="October 2026" data-place="Sitakunda, Chattogram">
+        <img src="images/KR_Flexpack_factory_floor_process_flowchart.jpeg" srcset="images/thumbs/KR_Flexpack_factory_floor_process_flowchart.jpeg 600w, images/KR_Flexpack_factory_floor_process_flowchart.jpeg 1050w" sizes="(max-width: 960px) 50vw, 400px" alt="KR Flexipack · production process flowchart" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Factory</span>
+          <span class="b-title">KR Flexipack · production process flowchart</span>
+          <span class="b-meta"><span>📅 October 2026</span><span>📍 Sitakunda, Chattogram</span></span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="work" style="--r:4/3;--i:2;--rot:-1.5deg" data-caption="Team photo · Creative IT Institute" data-date="" data-place="">
+        <img src="images/Creative_IT_Institute_team_group_photo.jpeg" srcset="images/thumbs/Creative_IT_Institute_team_group_photo.jpeg 600w, images/Creative_IT_Institute_team_group_photo.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="Team photo · Creative IT Institute" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Work</span>
+          <span class="b-title">Team photo · Creative IT Institute</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:9/16;--i:0;--rot:2.5deg" data-caption="Hult Prize OnCampus · Video Editor plaque" data-date="" data-place="">
+        <img src="images/Hult_Prize_OnCampus_Video_Editor_plaque.jpeg" srcset="images/thumbs/Hult_Prize_OnCampus_Video_Editor_plaque.jpeg 600w, images/Hult_Prize_OnCampus_Video_Editor_plaque.jpeg 787w" sizes="(max-width: 960px) 50vw, 400px" alt="Hult Prize OnCampus · Video Editor plaque" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Hult Prize OnCampus · Video Editor plaque</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="work" style="--r:4/3;--i:1;--rot:-2deg" data-caption="At the office" data-date="" data-place="">
+        <img src="images/At_the_office_15_Oct_2026.jpeg" srcset="images/thumbs/At_the_office_15_Oct_2026.jpeg 600w, images/At_the_office_15_Oct_2026.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="At the office" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Work</span>
+          <span class="b-title">At the office</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="life" style="--r:3/4;--i:2;--rot:1.5deg" data-caption="By the calligraphy wall" data-date="" data-place="">
+        <img src="images/Portrait_black_shirt_calligraphy_wall.jpeg" srcset="images/thumbs/Portrait_black_shirt_calligraphy_wall.jpeg 600w, images/Portrait_black_shirt_calligraphy_wall.jpeg 1051w" sizes="(max-width: 960px) 50vw, 400px" alt="By the calligraphy wall" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Life</span>
+          <span class="b-title">By the calligraphy wall</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:16/9;--i:0;--rot:-3deg" data-caption="Bizz Masters Season 1 booth camp · BUBT Business Club" data-date="" data-place="">
+        <img src="images/Bizz_Master_Season1_booth_camp_BUBT_Business_Club.jpeg" srcset="images/thumbs/Bizz_Master_Season1_booth_camp_BUBT_Business_Club.jpeg 600w, images/Bizz_Master_Season1_booth_camp_BUBT_Business_Club.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="Bizz Masters Season 1 booth camp · BUBT Business Club" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Bizz Masters Season 1 booth camp · BUBT Business Club</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="factory" style="--r:3/4;--i:1;--rot:2deg" data-caption="On the production floor" data-date="" data-place="">
+        <img src="images/Selfie_in_factory_with_hairnet.jpeg" srcset="images/thumbs/Selfie_in_factory_with_hairnet.jpeg 600w, images/Selfie_in_factory_with_hairnet.jpeg 1050w" sizes="(max-width: 960px) 50vw, 400px" alt="On the production floor" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Factory</span>
+          <span class="b-title">On the production floor</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:4/3;--i:2;--rot:-1.5deg" data-caption="Regular meeting · Rotaract Club of Dhaka Dynamic" data-date="" data-place="">
+        <img src="images/Rotaract_Dhaka_Dynamic_regular_meeting_President_Secretary.jpeg" srcset="images/thumbs/Rotaract_Dhaka_Dynamic_regular_meeting_President_Secretary.jpeg 600w, images/Rotaract_Dhaka_Dynamic_regular_meeting_President_Secretary.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="Regular meeting · Rotaract Club of Dhaka Dynamic" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Regular meeting · Rotaract Club of Dhaka Dynamic</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:0;--rot:2.5deg" data-caption="ISCEA certificate at Mind Mapper" data-date="" data-place="">
+        <img src="images/ISCEA_certificate_folder_at_Mind_Mapper.jpeg" srcset="images/thumbs/ISCEA_certificate_folder_at_Mind_Mapper.jpeg 600w, images/ISCEA_certificate_folder_at_Mind_Mapper.jpeg 1050w" sizes="(max-width: 960px) 50vw, 400px" alt="ISCEA certificate at Mind Mapper" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">ISCEA certificate at Mind Mapper</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="work" style="--r:4/3;--i:1;--rot:-2deg" data-caption="With the Pathao team" data-date="" data-place="">
+        <img src="images/Pathao_team_photo_with_Artisan_gift_bag.jpg" srcset="images/thumbs/Pathao_team_photo_with_Artisan_gift_bag.jpg 600w, images/Pathao_team_photo_with_Artisan_gift_bag.jpg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="With the Pathao team" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Work</span>
+          <span class="b-title">With the Pathao team</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:2;--rot:1.5deg" data-caption="TEDx Dhanmondi" data-date="" data-place="">
+        <img src="images/TEDx_Dhanmondi_sign_portrait.jpeg" srcset="images/thumbs/TEDx_Dhanmondi_sign_portrait.jpeg 600w, images/TEDx_Dhanmondi_sign_portrait.jpeg 1071w" sizes="(max-width: 960px) 50vw, 400px" alt="TEDx Dhanmondi" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">TEDx Dhanmondi</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:4/3;--i:0;--rot:-3deg" data-caption="AI in Digital Marketing · registration booth" data-date="" data-place="">
+        <img src="images/AI_in_Digital_Marketing_registration_booth.jpeg" srcset="images/thumbs/AI_in_Digital_Marketing_registration_booth.jpeg 600w, images/AI_in_Digital_Marketing_registration_booth.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="AI in Digital Marketing · registration booth" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">AI in Digital Marketing · registration booth</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:1;--rot:2deg" data-caption="End Polio Now · Rotaract" data-date="" data-place="">
+        <img src="images/Rotaract_End_Polio_Now_tshirt_portrait.jpeg" srcset="images/thumbs/Rotaract_End_Polio_Now_tshirt_portrait.jpeg 600w, images/Rotaract_End_Polio_Now_tshirt_portrait.jpeg 864w" sizes="(max-width: 960px) 50vw, 400px" alt="End Polio Now · Rotaract" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">End Polio Now · Rotaract</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="factory" style="--r:4/3;--i:2;--rot:-1.5deg" data-caption="Outside the factory at night" data-date="" data-place="">
+        <img src="images/Selfie_outside_factory_building_at_night.jpeg" srcset="images/thumbs/Selfie_outside_factory_building_at_night.jpeg 600w, images/Selfie_outside_factory_building_at_night.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="Outside the factory at night" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Factory</span>
+          <span class="b-title">Outside the factory at night</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="work" style="--r:3/4;--i:0;--rot:2.5deg" data-caption="Internship report · Dept. of Marketing, BUBT" data-date="" data-place="">
+        <img src="images/BUBT_internship_report_Dept_of_Marketing.jpeg" srcset="images/thumbs/BUBT_internship_report_Dept_of_Marketing.jpeg 600w, images/BUBT_internship_report_Dept_of_Marketing.jpeg 1050w" sizes="(max-width: 960px) 50vw, 400px" alt="Internship report · Dept. of Marketing, BUBT" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Work</span>
+          <span class="b-title">Internship report · Dept. of Marketing, BUBT</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="work" style="--r:4/3;--i:1;--rot:-2deg" data-caption="Team photo in the conference room" data-date="" data-place="">
+        <img src="images/Team_group_photo_in_conference_room.jpeg" srcset="images/thumbs/Team_group_photo_in_conference_room.jpeg 600w, images/Team_group_photo_in_conference_room.jpeg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="Team photo in the conference room" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Work</span>
+          <span class="b-title">Team photo in the conference room</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:2;--rot:1.5deg" data-caption="Two Certificates of Achievement" data-date="" data-place="">
+        <img src="images/Holding_two_Certificates_of_Achievement.jpeg" srcset="images/thumbs/Holding_two_Certificates_of_Achievement.jpeg 600w, images/Holding_two_Certificates_of_Achievement.jpeg 961w" sizes="(max-width: 960px) 50vw, 400px" alt="Two Certificates of Achievement" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Two Certificates of Achievement</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="work" style="--r:3/4;--i:0;--rot:-3deg" data-caption="Street outreach with students · Creative IT Institute" data-date="" data-place="">
+        <img src="images/Creative_IT_Institute_street_outreach_with_students.jpg" srcset="images/thumbs/Creative_IT_Institute_street_outreach_with_students.jpg 600w, images/Creative_IT_Institute_street_outreach_with_students.jpg 696w" sizes="(max-width: 960px) 50vw, 400px" alt="Street outreach with students · Creative IT Institute" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Work</span>
+          <span class="b-title">Street outreach with students · Creative IT Institute</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="life" style="--r:4/3;--i:1;--rot:2deg" data-caption="Class project team · BUBT" data-date="" data-place="">
+        <img src="images/BUBT_class_project_team_with_WASH_board.jpg" srcset="images/thumbs/BUBT_class_project_team_with_WASH_board.jpg 600w, images/BUBT_class_project_team_with_WASH_board.jpg 1400w" sizes="(max-width: 960px) 50vw, 400px" alt="Class project team · BUBT" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Life</span>
+          <span class="b-title">Class project team · BUBT</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:2;--rot:-1.5deg" data-caption="Rotaract conference, with an award" data-date="28 February" data-place="BMA Auditorium">
+        <img src="images/Rotaract_conference_BMA_Auditorium_28_Feb_with_award.jpeg" srcset="images/thumbs/Rotaract_conference_BMA_Auditorium_28_Feb_with_award.jpeg 600w, images/Rotaract_conference_BMA_Auditorium_28_Feb_with_award.jpeg 1050w" sizes="(max-width: 960px) 50vw, 400px" alt="Rotaract conference, with an award" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Rotaract conference, with an award</span>
+          <span class="b-meta"><span>📅 28 February</span><span>📍 BMA Auditorium</span></span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:0;--rot:2.5deg" data-caption="Microsoft event, with the speaker" data-date="" data-place="">
+        <img src="images/Microsoft_event_with_speaker.jpg" srcset="images/thumbs/Microsoft_event_with_speaker.jpg 600w, images/Microsoft_event_with_speaker.jpg 1050w" sizes="(max-width: 960px) 50vw, 400px" alt="Microsoft event, with the speaker" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Microsoft event, with the speaker</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:1;--rot:-2deg" data-caption="At the Installation Ceremony" data-date="" data-place="">
+        <img src="images/Portrait_at_Installation_Ceremony_Board_of_Directors_backdrop.jpeg" srcset="images/thumbs/Portrait_at_Installation_Ceremony_Board_of_Directors_backdrop.jpeg 600w, images/Portrait_at_Installation_Ceremony_Board_of_Directors_backdrop.jpeg 1050w" sizes="(max-width: 960px) 50vw, 400px" alt="At the Installation Ceremony" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">At the Installation Ceremony</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="events" style="--r:3/4;--i:2;--rot:1.5deg" data-caption="Appreciation crest · BUBT Business Club, Bizz Masters" data-date="" data-place="">
+        <img src="images/BUBT_Business_Club_appreciation_crest_Bizz_Master.jpeg" srcset="images/thumbs/BUBT_Business_Club_appreciation_crest_Bizz_Master.jpeg 600w, images/BUBT_Business_Club_appreciation_crest_Bizz_Master.jpeg 1051w" sizes="(max-width: 960px) 50vw, 400px" alt="Appreciation crest · BUBT Business Club, Bizz Masters" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Events</span>
+          <span class="b-title">Appreciation crest · BUBT Business Club, Bizz Masters</span>
+        </span>
+      </button>
+      <button class="b-tile g-item ph reveal" type="button" data-g="life" style="--r:3/4;--i:0;--rot:-3deg" data-caption="With a friend, ID cards on" data-date="" data-place="">
+        <img src="images/With_friend_in_blazer_and_ID_cards.jpeg" srcset="images/thumbs/With_friend_in_blazer_and_ID_cards.jpeg 600w, images/With_friend_in_blazer_and_ID_cards.jpeg 1051w" sizes="(max-width: 960px) 50vw, 400px" alt="With a friend, ID cards on" loading="lazy" decoding="async" data-ph>
+        <span class="b-cap">
+          <span class="g-kind">Life</span>
+          <span class="b-title">With a friend, ID cards on</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER (same on every page) =====
+     A glass card with three columns: who you are, quick links, and how to
+     reach you, plus a copyright line along the bottom. aria-current="page"
+     marks the page you're on in the Quick links list. -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-card glass">
+
+      <!-- WHO YOU ARE -->
+      <div class="foot-brand">
+        <a class="foot-name" href="./">Abdullah Al <span class="grad">Fahad.</span></a>
+        <p class="foot-intro">Supply chain executive in Dhaka. I plan materials and packaging so production never waits.</p>
+        <!-- two small pills: status + the live time in Dhaka (js part 11) -->
+        <div class="foot-pills">
+          <p class="foot-status"><span class="dot"></span> Open to ideas &amp; collabs</p>
+          <p class="foot-status foot-time"><span aria-hidden="true">🕘</span> <b data-dhaka-time>--:--</b>in Dhaka</p>
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <nav class="foot-col" aria-label="Footer">
+        <h4>Explore</h4>
+        <ul class="foot-links">
+          <li><a href="./">Home</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="certificates.html">Certificates</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="contact.html">Get in Touch</a></li>
+        </ul>
+      </nav>
+
+      <!-- GET IN TOUCH -->
+      <div class="foot-col">
+        <h4>Get in touch</h4>
+        <ul class="foot-contact">
+          <li><a href="mailto:abirfahad2003@gmail.com"><span class="fi" aria-hidden="true">✉️</span><span class="ul">abirfahad2003@gmail.com</span></a></li>
+          <li><a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">💼</span><span class="ul">LinkedIn profile</span></a></li>
+          <li><span class="fi" aria-hidden="true">📍</span>Dhaka, Bangladesh</li>
+        </ul>
+        <!-- CV is sent by email: this opens Contact on the main site -->
+        <a class="btn primary foot-cv" href="/contact">Download CV ↓</a>
+      </div>
+
+      <!-- call to action card: goes to the Get in Touch (Contact) page.
+           Sits in one row with the newsletter card on computers -->
+      <a class="foot-cta" href="contact.html">
+        <span class="foot-cta-text"><b>Have a role or project in mind?</b><small>Let's plan it out together.</small></span>
+        <span class="foot-cta-btn">Get in Touch →</span>
+      </a>
+
+      <!-- NEWSLETTER (all six footers, Nov 2026): a small SCM Daily Drop
+           sign-up under Explore + Get in touch. Same Kit form as the Home
+           card (js part 35). KIT FORM ID: replace YOUR_FORM_ID here too. -->
+      <div class="foot-nl">
+        <div class="foot-nl-text">
+          <b><span aria-hidden="true">📦</span> SCM Daily Drop <em>Sun · Tue · Thu</em></b>
+          <small>Supply chain, explained like a friend would. A free 4-minute read.</small>
+        </div>
+        <div class="foot-nl-side">
+          <form class="nl-form" action="https://app.kit.com/forms/YOUR_FORM_ID/subscriptions" method="post" novalidate>
+            <label class="sr-only" for="footNlEmail">Email address for the newsletter</label>
+            <input id="footNlEmail" name="email_address" type="email" required placeholder="you@email.com" autocomplete="email">
+            <button type="submit" class="nl-btn">Subscribe <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="nl-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- BOTTOM LINE -->
+      <div class="foot-bottom">
+        <span>© 2026 Abdullah Al Fahad. All rights reserved.</span>
+        <span>Built with HTML, CSS and a little JS</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
