@@ -64,7 +64,7 @@ if (loader) {
 
 /* 5. Roles under the name: each one rolls up into view letter by letter, waits, then rolls up and out
    as the next one rolls in (the look is in the CSS, "role roll") */
-const roles = ['Supply Chain Executive', 'S&OP + Demand Planner', 'AI + Vibe Coder', 'Import & LC Nerd', 'Excel + Power BI Builder'];
+const roles = ['Website Builder', 'Motion Video Maker', 'AI Automation Builder', 'Supply Chain Executive'];
 const typed = $('typed');
 if (typed) {
   if (calm) typed.textContent = roles[0];
@@ -560,6 +560,9 @@ if (form) {
     $('ct-count').textContent = f.message.value.length + ' / 1500';
     steps.forEach((s, k) => s.classList.toggle('on', k < done));
   }
+  // the service buttons open contact?for=website (or video, automation): pick that topic
+  const want = [...form.querySelectorAll('[data-for]')].find(r => r.dataset.for === new URLSearchParams(location.search).get('for'));
+  if (want) want.checked = true;
   form.addEventListener('input', ready);
   form.addEventListener('submit', e => {
     e.preventDefault();
