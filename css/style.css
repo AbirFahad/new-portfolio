@@ -273,7 +273,7 @@ html.light .map iframe{filter:grayscale(1) contrast(.95);opacity:.7}
 .redpill:hover .marquee span{animation-play-state:paused}
 /* tools: app-style icon tiles sliding right to left, faded at both ends */
 .tools{text-align:center;padding:26px 0 24px}
-.tool-strip{overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.tool-strip{overflow:hidden;padding:34px 0 8px;margin-top:-26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
 .tool-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
 .tools:hover .tool-track{animation-play-state:paused}
 .tool{flex:none;width:112px;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -566,7 +566,7 @@ img.missing{background:var(--ln);min-height:120px;color:transparent}
   .ft-row{gap:18px}
   .post img{height:140px}
   .mailbox{min-width:0;width:100%;flex:none}
-  .mailbox input,.mb-txt{padding-left:16px;padding-right:8px;font-size:15px}
+  .mailbox input,.mb-txt{padding-left:16px;padding-right:8px;font-size:16px}
   .mb-btn{padding:13px 20px}
   .facts{grid-template-columns:1fr}
   .ft-nav a{font-size:15px}
@@ -1100,7 +1100,7 @@ html.light .sv-card{background:#fff;border-color:#e2deda;box-shadow:0 -6px 26px 
 .vn-nums > .vn-run{background:#c9301e;color:#fff}
 .vn-nums > *:hover{transform:translateY(-4px)}
 .vn-nums svg{position:absolute;top:8px;left:0;width:100%;height:92px;overflow:visible}
-.vn-nums strong{display:block;font-size:clamp(26px,2.9vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vn-nums strong{display:block;font-size:clamp(26px,2.9vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
 .vn-nums b{font-weight:inherit}
 .vn-nums span{display:block;margin-top:6px;font-size:15px;line-height:1.35;font-weight:600}
 .vn-st{fill:rgb(28 18 10 / .12);stroke:#1c120a;stroke-width:2.5;stroke-linejoin:round}
@@ -1123,23 +1123,65 @@ html.light .sv-card{background:#fff;border-color:#e2deda;box-shadow:0 -6px 26px 
 @keyframes vn-gr{to{stroke-dashoffset:50}}
 @keyframes vn-jump{0%,56%{transform:none;animation-timing-function:cubic-bezier(.15,.6,.45,1)}75%{transform:translateY(-40px);animation-timing-function:cubic-bezier(.55,0,.85,.4)}93%,to{transform:none}}
 @keyframes vn-leg{50%{transform:translateY(-3px)}}
-/* the circles: dashed rings until touched, then colour floods in from that spot */
+/* the circles: always coloured. Over one, the AF badge comes and does that job; where they overlap, those zoom and the rest step back */
 .vn-fig.reveal{opacity:1;transform:none}
 .vn-fig svg{display:block;width:100%;max-width:600px;margin:0 auto;overflow:visible;-webkit-tap-highlight-color:transparent}
 .vn-fig text{font-weight:800;font-size:28px;letter-spacing:-.02em;text-anchor:middle;fill:#1c120a;pointer-events:none;user-select:none;-webkit-user-select:none}
-.vn-r circle{fill:transparent;stroke:color-mix(in srgb,var(--tx) 42%,transparent);stroke-width:2;stroke-dasharray:9 9;animation:vn-march 1.6s linear infinite}
-@keyframes vn-march{to{stroke-dashoffset:-18}}
-.vn-c{isolation:isolate;pointer-events:none}
-.vn-c g{mix-blend-mode:multiply}
-.vn-c circle{transform:translate(var(--ix,320px),var(--iy,320px)) scale(0);transition:transform .5s cubic-bezier(.5,0,.8,.4)}
-.vn-c .on circle{transform:translate(var(--ix),var(--iy)) scale(1);transition:transform .85s cubic-bezier(.22,.7,.3,1)}
-.vn-fig .vn-t text{fill:var(--tx);transition:fill .3s .1s}
-.vn-fig .vn-t .on{fill:#1c120a}
-.vn-fig .vn-t .w.on{fill:#fff}
-.vn-fig .vn-o text{font-size:21px;font-weight:700;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
-.vn-fig .vn-o .on{opacity:1;transform:none;transition:opacity .4s .3s,transform .5s cubic-bezier(.22,1,.36,1) .3s}
+.vn-c{isolation:isolate}
+.vn-c circle{mix-blend-mode:multiply;transform-box:fill-box;transform-origin:center;transition:transform .65s cubic-bezier(.34,1.5,.5,1),opacity .5s}
+.vn-z .vn-c circle:not(.on){transform:scale(.9);opacity:.3}
+.vn-c circle.on{transform:scale(var(--zoom,1.24))}
+/* a circle's name and scene zoom with it, around the same middle */
+.vn-t text,.vn-s > g{transform-origin:320px 200px}
+.vn-t text:nth-child(2),.vn-s > g:nth-child(2){transform-origin:215px 380px}
+.vn-t text:nth-child(3),.vn-s > g:nth-child(3){transform-origin:425px 380px}
+.vn-t text,.vn-o text{transition:transform .65s cubic-bezier(.34,1.5,.5,1),opacity .3s}
+.vn-t text.on,.vn-s > g.on{transform:scale(var(--zoom,1.24))}
+.vn-z .vn-t text:not(.on){opacity:.45}
+.vn-z .vn-o text:not(.on){opacity:0}
+.vn-z:not(.vn-z3) .vn-me{opacity:0;transform:scale(.6)}
+.vn-fig:not(.in) .vn-c circle{transform:scale(.4);opacity:0}
+.vn-t,.vn-o{transition:opacity .5s .45s}
+.vn-fig:not(.in) :is(.vn-t,.vn-o,.vn-me){opacity:0}
+.vn-fig .vn-o text{font-size:21px;font-weight:700}
+.vn-s{pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
+.vn-s > g{opacity:0;transition:opacity .15s}
+.vn-s > .on{opacity:1;transition:opacity .3s .4s}
+.vn-par rect{fill:#ffb340;stroke:#5e1108;stroke-width:2.5}
+.vn-par path{fill:none;stroke:#5e1108;stroke-width:2.5}
+.vn-ln{stroke:#fff;stroke-width:4;stroke-dasharray:14 9;fill:none}
+.vn-belt.on .vn-par{animation:vn-go 1.3s linear infinite}
+.vn-belt.on .vn-ln{animation:vn-belt .333s linear infinite}
+@keyframes vn-go{to{transform:translateX(90px)}}
+@keyframes vn-belt{to{stroke-dashoffset:-23}}
+.vn-ai > *{translate:0 -22px}
+.vn-wire{fill:none;stroke:#1c120a;stroke-width:2;opacity:.4}
+.vn-ai circle{fill:#1c120a;transform-box:fill-box;transform-origin:center}
+.vn-sig{fill:none;stroke:#c9301e;stroke-width:5;stroke-dasharray:.22 1.2;stroke-dashoffset:.22}
+.vn-ai.on .vn-sig{animation:vn-sig 1.2s linear infinite}
+.vn-ai.on circle{animation:vn-dot 1.2s ease-in-out infinite}
+.vn-ai.on circle ~ circle{animation-delay:.35s}
+.vn-star{fill:#c9301e;transform-box:fill-box;transform-origin:center}
+.vn-ai.on .vn-star{animation:vn-star 1.2s .5s ease-in-out infinite}
+@keyframes vn-sig{to{stroke-dashoffset:-1}}
+@keyframes vn-dot{30%{transform:scale(1.35)}60%{transform:none}}
+@keyframes vn-star{40%{transform:scale(1.5) rotate(45deg)}80%,to{transform:rotate(90deg)}}
+.vn-cur{fill:none;stroke:#c9301e;stroke-width:6;stroke-dasharray:1 1;stroke-dashoffset:1}
+.vn-pen rect{fill:#fff;stroke:#1c120a;stroke-width:2.5}
+.vn-pen circle{fill:#1c120a}
+.vn-pen.on .vn-cur{animation:vn-cur 2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes vn-cur{from{stroke-dashoffset:1}55%,80%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:0;opacity:0}}
+/* one circle: the AF badge comes over and does the job, so the scene makes room for it (js part 27) */
+.vn-z1 .vn-belt{translate:0 14px}
+.vn-z1 .vn-par > g:nth-child(even){display:none}
+.vn-z1 .vn-belt.on .vn-par{animation:vn-go1 2.2s .6s linear infinite}
+.vn-z1 .vn-belt.on .vn-ln{animation:vn-belt .281s linear infinite}
+.vn-z1 .vn-star{visibility:hidden}
+.vn-z1 .vn-pen.on .vn-cur{animation:vn-cur1 1.5s .6s ease-in-out infinite alternate}
+@keyframes vn-go1{to{transform:translateX(180px)}}
+@keyframes vn-cur1{to{stroke-dashoffset:0}}
 .vn-fig .w{fill:#fff}
-.vn-me{transform-origin:320px 320px;transition:transform .5s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.vn-me{transform-origin:320px 320px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .25s,translate .6s cubic-bezier(.4,0,.2,1),rotate .6s cubic-bezier(.4,0,.2,1),scale .6s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .vn-me circle{stroke:color-mix(in srgb,var(--tx) 42%,transparent);stroke-width:2}
 .vn-me.on{transform:scale(1.18)}
 .vn-fig .vn-me text{font-size:42px;fill:#fff;letter-spacing:-.05em}
@@ -1160,6 +1202,8 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
 .fb-list button{display:block;width:100%;padding:12px 0 12px 16px;border:0;border-left:3px solid var(--ln);background:none;color:var(--mu);font:inherit;font-size:15.5px;font-weight:600;line-height:1.35;text-align:left;cursor:pointer;transition:color .2s,border-color .2s}
 .fb-list button:hover{color:var(--tx)}
 .fb-list button[aria-pressed="true"]{color:var(--tx);border-color:var(--ac)}
+.fb-r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}  /* on computers the board says it; phones show it */
+.fb-list li{position:relative}
 .fb-play{margin:16px 0 0 19px;padding:8px 0;border:0;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .fb-play:hover{color:var(--tx)}
 @media (min-width:901px) and (max-width:1150px){.fb-grid i{font-size:2.3vw}}
@@ -1222,6 +1266,66 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
 .vd:hover .vd-btn,.vd-play:focus-visible .vd-btn{transform:scale(1.12)}
 .vd-frame{aspect-ratio:16/9;background:#000}
 .vd-frame iframe{width:100%;height:100%;border:0;display:block}
+
+/* Coloured section titles: the colour only fills the title's own box, so give the box room for tails (g, p, y) and the last letter */
+.head h2{padding:.1em .1em .24em;margin-block:calc(18px - .1em) calc(18px - .24em);margin-inline:-.1em}
+.head h2::after{bottom:calc(.24em - 13px)}
+.vn .head h2{margin-top:-.1em}
+.vn .head h2::after{left:.1em}
+.ft-name span,.nf-code{padding-right:.07em}
+
+/* Phones: lighter effects so scrolling stays smooth */
+@media (hover:none),(max-width:700px){
+  .loader{display:none}
+  html::after{animation:none;inset:0}
+  .head h2{animation:h2-shine 4.5s cubic-bezier(.6,0,.3,1) infinite}
+  .nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .map{background:radial-gradient(circle at 50% 42%,transparent 0 34px,color-mix(in srgb,var(--ac) 35%,transparent) 35px 36px,transparent 37px 69px,color-mix(in srgb,var(--ac) 22%,transparent) 70px 71px,transparent 72px 109px,color-mix(in srgb,var(--ac) 12%,transparent) 110px 111px,transparent 112px),var(--bg2)}
+  .map iframe{display:none}
+}
+/* Phones: sizes and finger-friendly links */
+@media (max-width:600px){
+  .nav{padding-block:10px}
+  .sv-stack{gap:6vh}
+  .sv-card{height:min(500px,calc(100svh - 150px))}
+  .logo{padding:6px 10px 6px 0}
+  .ft-nav{row-gap:0}
+  .ft-nav a{padding:10px 0}
+  .more,.vv-open{padding:10px 0}
+  .more{margin-top:18px}
+  .pj-link{padding:12px 0 8px}
+  .art-links a{padding-block:10px}
+  .reach a.mail-copy{padding:8px 0}
+  .sv-see,.fb-play{padding:10px 0}
+  .map a{display:inline-block;padding:8px 0}
+  .t-cat,.ct-count,.pill{font-size:12px}
+  .field input,.field textarea{font-size:16px}
+  .box.map{padding:0}
+  /* tools: smaller icons */
+  .box.tools{padding:18px 0 16px}
+  .tool{width:104px;gap:6px}
+  .tool i{width:48px;height:48px;border-radius:14px;font-size:20px}
+  .tool i svg{width:26px;height:26px}
+  .tools-k{margin-top:8px}
+  /* the two number cards: short wide rows, drawing on the right */
+  .vn-nums{grid-template-columns:minmax(0,1fr);gap:10px}
+  .vn-nums > *{min-height:92px;padding:14px 136px 14px 18px;display:flex;flex-direction:column;justify-content:center}
+  .vn-nums svg{left:auto;right:8px;top:12px;width:124px;height:68px}
+  .vn-run svg{overflow:hidden}
+  .vn-nums strong{font-size:26px}
+  .vn-nums span{margin-top:2px;font-size:14px;text-wrap:balance}
+  /* wins: shorter board, list becomes one swipe row */
+  .fb{gap:14px}
+  .fb-case{padding:8px;border-radius:12px}
+  .fb-grid{min-height:0}
+  .fb-grid i{aspect-ratio:5/6;font-size:3.6vw}
+  /* every win at once, like an airport timetable: name on the left, role on the right; tap one to put it on the board */
+  .fb-list button{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:50px;padding:8px 12px;border:0;border-bottom:1px solid var(--ln);font-size:14px}
+  .fb-list button > span:first-child{flex:1 1 56%}
+  .fb-r{position:static;flex:0 1 44%;width:auto;height:auto;clip-path:none;white-space:normal;text-align:right;font-size:13px;font-weight:500}
+  .fb-list button[aria-pressed="true"]{background:#c42a19;border-color:transparent;border-radius:10px;color:#fff}
+  .fb-play{margin:0 auto}
+}
 
 /* no sideways page scroll on phones (clip keeps the sticky menu working, unlike hidden) */
 html{overflow-x:clip}

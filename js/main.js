@@ -41,7 +41,9 @@ function topbar() {
 
 /* 4. Loader: red counter 0 → 100, then the cover slides away */
 // once per visit: on later pages (or coming back) it is skipped (the "seen" class, set in each page's head, hides it at once)
-const seen = document.documentElement.classList.contains('seen');
+const phone = innerWidth <= 700 || matchMedia('(hover: none)').matches;  // phones and tablets get lighter effects
+// phones skip it, so the page shows straight away
+const seen = phone || document.documentElement.classList.contains('seen');
 if (seen) $('loader')?.remove();
 try { sessionStorage.seen = 1; } catch (e) { /* private mode: it just shows each time */ }
 const loader = seen ? null : $('loader');
@@ -211,9 +213,11 @@ function light() {
 const heads = document.querySelectorAll('.head h2');
 const net = document.createElement('canvas'), nc = net.getContext('2d');
 net.className = 'bgnet'; net.setAttribute('aria-hidden', 'true');
-const PAR = calm ? 1 : .4;  // how fast the grid moves compared with the page
+const PAR = phone ? 0 : calm ? 1 : .4;  // how fast the grid moves compared with the page
 const REACH = 190;          // how far from the cursor dots light up
 let aim = null, litDots = new Map(), running = false;  // litDots: how lit each dot is, 0 to 1
+// a phone's address bar sliding away counts as a resize: only react when the width really changes
+function onWidth(fn) { let w = innerWidth; addEventListener('resize', () => { if (!phone || innerWidth !== w) { w = innerWidth; fn(); } }); }
 function buildNet() {
   const dpr = Math.min(1.5, devicePixelRatio || 1);
   net.width = innerWidth * dpr; net.height = innerHeight * dpr; nc.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -244,8 +248,8 @@ function glowLoop() {
 if (document.querySelector('main')) {
   document.body.prepend(net);
   buildNet();
-  addEventListener('resize', buildNet);
-  if (!calm) {
+  onWidth(buildNet);
+  if (!calm && !phone) {
     const glow = (x, y) => { aim = { x, y }; if (!running) { running = true; requestAnimationFrame(glowLoop); } };
     const finger = e => glow(e.touches[0].clientX, e.touches[0].clientY), off = () => { aim = null; };
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') glow(e.clientX, e.clientY); }, { passive: true });
@@ -270,14 +274,16 @@ function fitTitles() {
   });
 }
 fitTitles();
-addEventListener('resize', fitTitles);
+onWidth(fitTitles);
 if (document.fonts) document.fonts.ready.then(fitTitles);
 
 function draw() {
-  if (!running) drawNet();
+  if (!running && !phone) drawNet();
+  const end = scrollY + innerHeight > root.scrollHeight - 4;  // at the very bottom every title is full
   heads.forEach(h => {
     const r = h.getBoundingClientRect();
-    h.style.setProperty('--f', (calm ? 100 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .45))) * 100) + '%');
+    if (r.bottom < -innerHeight || r.top > innerHeight * 1.2) return;
+    h.style.setProperty('--f', (calm || end ? 100 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .45))) * 100) + '%');
   });
 }
 
@@ -375,7 +381,7 @@ document.querySelectorAll('.post-grid').forEach(g => {
 
 /* 10b. The Dhaka map pulls in a lot of Google code, so it only loads when you scroll near it (keeps phones fast) */
 const mapFrame = document.querySelector('iframe[data-src]');
-if (mapFrame) {
+if (mapFrame && !phone) {  // phones show a light drawn one instead
   const load = () => { mapFrame.src = mapFrame.dataset.src; mapFrame.removeAttribute('data-src'); };
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '300px' }).observe(mapFrame);
   else load();
@@ -447,7 +453,7 @@ if (vItems.length) {
     img.classList.add('out');
     setTimeout(() => {
       img.onload = () => img.classList.remove('out');
-      img.srcset = 'images/thumbs/certs/' + d.slug + '.jpg 640w, images/certs/' + d.slug + '.jpg 1400w';
+      img.srcset = 'images/thumbs/certs/' + d.slug + '.webp 640w, images/certs/' + d.slug + '.jpg 1400w';
       img.src = 'images/certs/' + d.slug + '.jpg';
       img.alt = 'Certificate: ' + title;
     }, calm ? 0 : 180);
@@ -492,6 +498,10 @@ if (lb) {
   $('lb-prev').onclick = () => showPhoto(at - 1);
   $('lb-next').onclick = () => showPhoto(at + 1);
   $('lb-x').onclick = () => lb.close();
+  // phones: swipe left or right
+  let sx = 0, sy = 0;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - sx; if (!e.touches.length && Math.abs(dx) > 45 && Math.abs(dx) > 2 * Math.abs(t.clientY - sy)) showPhoto(at + (dx < 0 ? 1 : -1)); }, { passive: true });
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
   lb.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') showPhoto(at - 1);
@@ -799,6 +809,8 @@ if (stack) {
   let wait = false;
   function pileCards() {
     wait = false;
+    const box = stack.getBoundingClientRect();
+    if (box.top > innerHeight * 1.5 || box.bottom < -innerHeight) return;  // far off screen: nothing to do
     // 1 = still near the bottom of the screen, 0 = landed on the pile
     const tilt = items.map(el => Math.min(1, Math.max(0, (el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).top)) / (innerHeight * .8))));
     let over = 0;
@@ -822,7 +834,7 @@ if (stack) {
   items.forEach((el, k) => el.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) showCard(k); }));
   // the video only loads and plays while it's on screen
   const vid = stack.querySelector('video');
-  if (vid && !calm) new IntersectionObserver(es => { es[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe(vid);
+  if (vid && !calm && !navigator.connection?.saveData) new IntersectionObserver(es => { es[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe(vid);
 }
 
 /* 26. Wins: the flip board. Each tile runs through a few random letters before it lands, left to right.
@@ -833,7 +845,7 @@ if (fb) {
   const picks = [...fb.querySelectorAll('.fb-list button')], play = $('fb-play');
   const tiles = Array.from({ length: COLS * ROWS }, () => { const t = document.createElement('i'); t.append(document.createElement('b')); $('fb-grid').append(t); return t; });
   let at = 0, seen = false, over = false, auto = !calm, timer, run = 0;
-  function fbTick() { clearTimeout(timer); if (auto && seen && !over && !document.hidden) timer = setTimeout(() => fbShow(at + 1), 5000); }
+  function fbTick() { clearTimeout(timer); if (auto && seen && !over && !document.hidden) timer = setTimeout(() => fbShow(at + 1), 3500); }
   function fbFlip(t, ch, left, mine, done) {
     if (mine !== run) return;   // a newer line was picked
     const b = t.firstChild, end = left <= 0;
@@ -876,37 +888,62 @@ if (fb) {
   }, { threshold: .3 }).observe(fb.querySelector('.fb-case'));
 }
 
-/* 27. Who I am: colour floods a circle from where the mouse enters it, and drains when the mouse leaves the drawing.
-   Phones: the three fill by themselves on arrival; a tap empties or refills a circle. The dino runs on hover, and for a few seconds on arrival */
+/* 27. Who I am: over one circle, the AF badge rolls out of the middle and does that job (hops parcels, joins the network, draws the curve).
+   Where two overlap both zoom a little and play; in the middle all three do.
+   Phones: each plays once on arrival, then on tap. The dino runs on hover, and for a few seconds on arrival */
 const vn = $('vn-fig');
 if (vn) {
-  const svg = vn.querySelector('svg'), MID = [[320, 200], [215, 380], [425, 380]], on = [false, false, false];
-  const ink = [...vn.querySelectorAll('.vn-c g')], names = vn.querySelectorAll('.vn-t text'), mixes = vn.querySelectorAll('.vn-o text'), me = vn.querySelector('.vn-me');
-  function vnSet(k, yes, p) {
-    if (on[k] === yes) return;
-    on[k] = yes;
-    if (p) {
-      ink[k].style.setProperty('--ix', p.x + 'px'); ink[k].style.setProperty('--iy', p.y + 'px');
-      if (yes) { const c = ink[k].firstChild; c.style.transition = 'none'; c.getBoundingClientRect(); c.style.transition = ''; }  // start at the touch point, don't slide there
-    }
-    ink[k].classList.toggle('on', yes);
-    names[k].classList.toggle('on', yes);
-    [[0, 1], [0, 2], [1, 2]].forEach(([a, b], n) => mixes[n].classList.toggle('on', on[a] && on[b]));
-    me.classList.toggle('on', on[0] && on[1] && on[2]);
+  const svg = vn.querySelector('svg'), MID = [[320, 200], [215, 380], [425, 380]], touch = phone;
+  const discs = [...vn.querySelectorAll('.vn-c circle')], scenes = [...vn.querySelector('.vn-s').children], me = vn.querySelector('.vn-me');
+  const names = [...vn.querySelectorAll('.vn-t text')], mixes = vn.querySelectorAll('.vn-o text');
+  let off, now = '', moves = [];
+  // the badge's job in each circle: where it rolls to, how small it gets, then what it does there (times match the CSS of the scenes)
+  const pen = vn.querySelector('.vn-cur'), at = (x, y) => (x - 320) + 'px ' + (y - 320) + 'px';
+  const curve = t => { const p = pen.getPointAtLength(pen.getTotalLength() * t); return at(p.x, p.y); };
+  const loop = (frames, duration, more) => moves.push(me.animate(frames, { duration, delay: 600, iterations: Infinity, ...more }));
+  const JOBS = [
+    { to: at(320, 180), size: .36, go() {
+      loop([{ translate: at(320, 180), offset: 0 }, { translate: at(320, 180), offset: .07, easing: 'cubic-bezier(.2,.6,.4,1)' }, { translate: at(320, 126), offset: .34, easing: 'cubic-bezier(.6,0,.8,.4)' }, { translate: at(320, 180), offset: .61 }, { translate: at(320, 180), offset: 1 }], 2200);
+      loop([{ rotate: '-360deg' }, { rotate: '-720deg' }], 2200);
+    } },
+    { to: at(162, 353), size: .52, go() { loop([{ scale: .52 }, { scale: .62, offset: .25 }, { scale: .52, offset: .6 }, { scale: .52 }], 1200); } },
+    { to: curve(0), size: .34, go() { loop(Array.from({ length: 21 }, (_, k) => ({ translate: curve(k / 20) })), 1500, { direction: 'alternate', easing: 'ease-in-out' }); } }
+  ];
+  function vnBadge(job) {
+    const c = getComputedStyle(me), from = [c.translate, c.rotate, c.scale];   // leave from wherever it is right now
+    moves.forEach(m => m.cancel()); moves = [];
+    me.style.transition = 'none';
+    ['translate', 'rotate', 'scale'].forEach((k, n) => { me.style[k] = from[n]; });
+    me.getBoundingClientRect();
+    me.style.transition = '';
+    me.style.translate = job ? job.to : '0px 0px';
+    me.style.rotate = job ? '-360deg' : '0deg';
+    me.style.scale = job ? job.size : 1;
+    if (job) job.go();
   }
-  const spot = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-  const inside = p => [0, 1, 2].filter(k => Math.hypot(p.x - MID[k][0], p.y - MID[k][1]) < 185);
-  const all = () => [0, 1, 2].forEach(k => setTimeout(() => vnSet(k, true, { x: 320, y: 320 }), calm ? 0 : k * 350));
-  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const p = spot(e); inside(p).forEach(k => vnSet(k, true, p)); } });
-  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !calm) [0, 1, 2].forEach(k => vnSet(k, false)); });
-  const touch = matchMedia('(hover: none)').matches;
-  svg.addEventListener('click', e => {
-    if (e.pointerType === 'mouse') return;
-    const p = spot(e), hit = inside(p), yes = !hit.every(k => on[k]);
-    hit.forEach(k => vnSet(k, yes, p));
-  });
-  if (calm) all();
-  else if (touch) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); all(); } }, { threshold: .5 }); io.observe(svg); }
+  function vnPlay(list) {
+    if (list.join() === now) return;
+    now = list.join();
+    vnBadge(list.length === 1 ? JOBS[list[0]] : null);
+    svg.classList.toggle('vn-z1', list.length === 1);
+    [discs, names, scenes].forEach(set => set.forEach((el, k) => el.classList.toggle('on', list.includes(k))));
+    [[0, 1], [0, 2], [1, 2]].forEach(([a, b], k) => mixes[k].classList.toggle('on', list.includes(a) && list.includes(b)));
+    svg.classList.toggle('vn-z', list.length > 1);
+    svg.classList.toggle('vn-z3', list.length === 3);
+    svg.style.setProperty('--zoom', [1, 1, touch ? 1.05 : 1.1, 1.05][list.length]);
+    me.classList.toggle('on', list.length === 3);
+  }
+  const inside = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [0, 1, 2].filter(k => Math.hypot(p.x - MID[k][0], p.y - MID[k][1]) < 185); };
+  if (!calm) {
+    svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') vnPlay(inside(e)); });
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') vnPlay([]); });
+    svg.addEventListener('click', e => { if (e.pointerType === 'mouse') return; clearTimeout(off); vnPlay(inside(e)); off = setTimeout(() => vnPlay([]), 5000); });
+    if (touch) {
+      const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); tour(0); } }, { threshold: .7 });
+      const tour = k => { vnPlay(k < 3 ? [k] : []); if (k < 3) off = setTimeout(() => tour(k + 1), 3600); };
+      setTimeout(() => io.observe(svg), 800);
+    }
+  }
   const run = vn.parentNode.querySelector('.vn-run');
   const game = v => run.classList.toggle('go', v);
   if (!calm) {
