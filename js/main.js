@@ -64,7 +64,7 @@ if (loader) {
 
 /* 5. Roles under the name: each one rolls up into view letter by letter, waits, then rolls up and out
    as the next one rolls in (the look is in the CSS, "role roll") */
-const roles = ['Website Builder', 'Motion Video Maker', 'AI Automation Builder', 'Supply Chain Executive'];
+const roles = ['Supply Chain Executive', 'AI Automation Builder', 'Website Builder', 'Motion Video Maker'];
 const typed = $('typed');
 if (typed) {
   if (calm) typed.textContent = roles[0];
@@ -666,7 +666,7 @@ document.querySelectorAll('form.mailbox').forEach(f => f.addEventListener('submi
    cursor inside cards, and round buttons lean towards the cursor (magnet) */
 if (!calm && matchMedia('(hover: hover)').matches) {
   addEventListener('pointermove', e => {
-    const c = e.target.closest && e.target.closest('.box, .win, .post, .card');
+    const c = e.target.closest && e.target.closest('.box, .post, .card');
     if (!c) return;
     const r = c.getBoundingClientRect();
     c.style.setProperty('--mx', e.clientX - r.left + 'px');
@@ -711,7 +711,7 @@ if (!calm) {
       const txt = !big && !!t.closest('p, h1, h2, h3, h4, li, blockquote, figcaption');
       ring.classList.toggle('big', big);
       ring.classList.toggle('txt', txt);
-      ring.classList.toggle('crd', !big && !txt && !!t.closest('.box, .win, .post, .card, .slide-card'));
+      ring.classList.toggle('crd', !big && !txt && !!t.closest('.box, .wc-card, .post, .card, .slide-card'));
       if (!run) { run = true; requestAnimationFrame(follow); }
     }, { passive: true });
     document.addEventListener('mouseleave', () => { ring.classList.add('off'); dot.classList.add('off'); });
@@ -818,3 +818,79 @@ document.addEventListener('click', e => {
 
 /* 24. Footer copyright year stays current */
 document.querySelectorAll('.copy').forEach(p => { p.textContent = p.textContent.replace(/\d{4}/, new Date().getFullYear()); });
+
+/* 25. Services: the cards stack with CSS (sticky). Here: how far each card is buried, and which line shows beside the stack */
+const stack = $('sv-stack');
+if (stack) {
+  const items = [...stack.children], lines = [...document.querySelectorAll('.sv-line')];
+  let wait = false, top = -1;
+  function pileCards() {
+    wait = false;
+    const r = items.map(el => el.getBoundingClientRect());
+    let now = 0;
+    items.forEach((el, k) => {
+      const next = r[k + 1];
+      // 0 = next card hasn't reached this one, 1 = only this card's title strip is left showing
+      const hid = next ? Math.min(1, Math.max(0, (r[k].bottom - next.top) / (r[k].height - el.querySelector('h3').offsetHeight))) : 0;
+      el.style.setProperty('--d', hid * (items.length - 1 - k));
+      if (hid > .5 || (next && next.top < innerHeight * .45)) now = k + 1;
+    });
+    if (now === top) return;
+    top = now;
+    items.forEach((el, k) => el.classList.toggle('top', k === now));
+    lines.forEach((l, k) => { l.classList.toggle('on', k === now); l.classList.toggle('up', k < now); });
+  }
+  const later = () => { if (!wait) { wait = true; requestAnimationFrame(pileCards); } };
+  addEventListener('scroll', later, { passive: true });
+  addEventListener('resize', later);
+  pileCards();
+  // go back to a card that others have covered: click its title strip, or reach its buttons with the Tab key
+  function showCard(k) {
+    const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
+    let y = stack.getBoundingClientRect().top + scrollY;
+    for (let i = 0; i < k; i++) y += items[i].offsetHeight + parseFloat(getComputedStyle(items[i]).marginBottom) + gap;
+    scrollTo({ top: y - parseFloat(getComputedStyle(items[k]).top), behavior: calm ? 'auto' : 'smooth' });
+  }
+  items.forEach((el, k) => {
+    el.querySelector('h3').addEventListener('click', () => { if (k !== top) showCard(k); });
+    el.addEventListener('focusin', e => { if (k !== top && e.target.matches(':focus-visible')) showCard(k); });
+  });
+}
+
+/* 26. Wins: 3D card carousel. Moves by itself; waits while you point at it, tab into it, or it's off screen.
+   Side cards come forward on click (not on hover: the next one would land under the cursor and spin forever) */
+const wc = $('wc');
+if (wc) {
+  const cards = [...wc.querySelectorAll('.wc-card')], n = cards.length, play = $('wc-play');
+  let at = 0, seen = false, over = false, auto = !calm, timer, x0 = 0, y0 = 0;
+  function wcTick() { clearTimeout(timer); if (auto && seen && !over && !document.hidden) timer = setTimeout(() => wcGo(1), 2500); }
+  function wcGo(by) {
+    at = (at + by + n) % n;
+    cards.forEach((c, k) => { const p = (k - at + n) % n; c.dataset.p = p > n / 2 ? p - n : p; });
+    wcTick();
+  }
+  function wcPaint() {
+    play.classList.toggle('off', !auto);
+    play.setAttribute('aria-label', auto ? 'Pause the cards' : 'Play the cards');
+  }
+  $('wc-prev').onclick = () => wcGo(-1);
+  $('wc-next').onclick = () => wcGo(1);
+  play.onclick = () => { auto = !auto; wcPaint(); wcTick(); };
+  cards.forEach(c => c.addEventListener('click', () => { const p = +c.dataset.p; if (Math.abs(p) === 1) wcGo(p); }));
+  const hold = v => { over = v; wcTick(); };
+  wc.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
+  wc.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
+  wc.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold(true); });
+  wc.addEventListener('focusout', () => { if (!wc.matches(':hover')) hold(false); });
+  wc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') wcGo(-1); if (e.key === 'ArrowRight') wcGo(1); });
+  // swipe on phones
+  wc.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; clearTimeout(timer); }, { passive: true });
+  wc.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) wcGo(dx < 0 ? 1 : -1); else wcTick();
+  }, { passive: true });
+  wc.addEventListener('touchcancel', wcTick, { passive: true });
+  document.addEventListener('visibilitychange', wcTick);
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; wc.closest('section').classList.toggle('live', seen); wcTick(); }, { threshold: .3 }).observe(wc);
+  wcPaint();
+}

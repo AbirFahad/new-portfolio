@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <!-- use the saved light/dark choice straight away (before the page draws) -->
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('ldSeen'))document.documentElement.classList.add('ld-seen')}catch(e){}</script>
 </head>
@@ -36,6 +36,8 @@
 <!-- ===== FLOATING PILL NAV (same on every page) ===== -->
 <nav class="nav">
   <a class="logo" href="./">AF<span>.</span></a>
+  <!-- back to the main portfolio -->
+  <a class="nav-back" href="/" aria-label="Back to my main portfolio"><span aria-hidden="true">←</span> Main site</a>
   <div class="links" id="navLinks">
       <a class="link" href="./">Home</a>
       <a class="link active" href="skills.html">Skills</a>
