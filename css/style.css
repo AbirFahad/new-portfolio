@@ -469,6 +469,16 @@ blockquote p:last-child::after{content:"\201D"}
 .box:hover::before,.post:hover::before,.card:hover::before{opacity:1}
 .theme{transition:border-color .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
 
+/* Smooth page changes: the menu bar stays put, only the page under it fades and glides (browsers without support just load normally) */
+@view-transition{navigation:auto}
+.nav{view-transition-name:site-nav}
+::view-transition-group(site-nav){animation-duration:.4s}
+::view-transition-old(root){animation:vt-out .2s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .45s cubic-bezier(.2,.7,.2,1) .05s both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-12px) scale(.99)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
 /* Missing picture: grey box instead of a broken icon */
 img.missing{background:var(--ln);min-height:120px;color:transparent}
 
@@ -1078,6 +1088,12 @@ html:has(dialog[open]) :is(.cring,.cdot){opacity:0}
 /* --tilt: 1 while the card is still low on the screen, 0 once it has landed; --d: how many cards lie on top of it (js part 25) */
 .sv-card{--pad:14px;display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);height:clamp(380px,calc(100vh - var(--top) - 3 * var(--step) - 36px),500px);padding:var(--pad);border-radius:26px;background:#211f1e;border:1px solid #383432;box-shadow:0 -8px 30px rgb(0 0 0 / .35);transform:rotateX(calc(var(--tilt,0) * 48deg)) scale(calc(1 - var(--d,0) * .025));transform-origin:50% 0}
 html.light .sv-card{background:#fff;border-color:#e2deda;box-shadow:0 -6px 26px rgb(60 30 10 / .12)}
+/* Orange outline: a soft warm glow round each card, and a brighter streak that slowly travels along the edge */
+.sv-card{position:relative;border-color:rgb(255 107 53 / .38);box-shadow:0 -8px 30px rgb(0 0 0 / .35),0 0 36px -8px rgb(255 90 40 / .45),inset 0 0 46px -24px rgb(255 107 53 / .35)}
+.sv-card::before{content:"";position:absolute;inset:-1px;z-index:1;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 60%,rgb(240 68 47 / .9) 74%,#ffb340 82%,rgb(255 107 53 / .9) 88%,transparent 98%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:sv-ring 9s linear infinite;pointer-events:none}
+@keyframes sv-ring{to{--a:360deg}}
+html.light .sv-card{border-color:rgb(226 83 31 / .35);box-shadow:0 -6px 26px rgb(60 30 10 / .12),0 0 30px -8px rgb(226 83 31 / .35)}
+@media (prefers-reduced-motion:reduce){.sv-card::before{animation:none;--a:200deg}}
 .sv-pic{min-height:0;border-radius:14px;overflow:hidden;background:#161616}
 .sv-pic > *{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){.sv-pic > img[src*="automation"]{object-fit:contain;background:#262626}.sv-pic > img[src*="dashboard"]{object-fit:contain;background:#141211}}
