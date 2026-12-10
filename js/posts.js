@@ -7,6 +7,9 @@
    - text:  one short line about the post
    - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from posts/post-template.html */
 const POSTS = [
+  { title: 'The morning after a viral campaign', date: 'Dec 2026', cat: 'Supply chain',
+    img: 'img/posts/viral-empty-shelves-cover-600.webp', text: 'Marketing gets the screenshot. Supply chain gets the phone call. Co-written with Fardin Raafi.',
+    link: 'blog/viral-campaign-empty-shelves-supply-chain' },
   { title: 'How to change your Claude Code theme', date: 'Dec 2026', cat: 'AI & tools',
     img: 'img/posts/claude-code-theme-cover-600.webp', text: 'Three easy ways, with prompts to copy. No coding.',
     link: 'posts/claude-code-theme' },
