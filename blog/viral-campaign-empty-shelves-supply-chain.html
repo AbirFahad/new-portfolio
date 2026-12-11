@@ -551,7 +551,10 @@
     const jobs = new Map();
     const watch = (el, fn) => { if (!el) return; if (!io) return fn(null); jobs.set(el, fn); io.observe(el); };
     const unlock = () => { if (on) init().catch(() => {}); };
-    ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, unlock, { passive: true }));
+    ['pointerdown', 'pointerup', 'click', 'keydown', 'touchstart', 'touchend'].forEach(ev => addEventListener(ev, unlock, { passive: true, capture: true }));
+    // switch sound on as soon as the page opens: browsers allow this when the reader came here by a click on this site,
+    // so the first sections already have sound; otherwise it switches on at the reader's first tap or click
+    if (on) { unlock(); addEventListener('pageshow', unlock); }
     if (btn) btn.addEventListener('click', () => { on = !on; localStorage.setItem('ma-snd', on ? 'on' : 'off'); showBtn(); if (on) unlock(); });
     return { ready, watch, play: (k, ...a) => { if (ready()) S[k](ctx.currentTime + .03, ...a); }, S };
   })();
