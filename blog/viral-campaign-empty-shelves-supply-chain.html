@@ -35,7 +35,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css?v=68">
-<link rel="stylesheet" href="css/morning-after.css?v=13">
+<link rel="stylesheet" href="css/morning-after.css?v=14">
 <!-- Facts about this post for search engines and AI answers -->
 <script type="application/ld+json">
 {
@@ -495,13 +495,18 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     const btn = document.querySelector('[data-snd]');
     let on = localStorage.getItem('ma-snd') !== 'off', ctx = null, out = null, noise = null;
-    const showBtn = () => { if (!btn) return; btn.setAttribute('aria-pressed', on); btn.lastElementChild.textContent = on ? 'Sound on' : 'Sound off'; };
+    // the button says what a tap will do: before the browser allows sound it asks for a tap, then it mutes / unmutes
+    const showBtn = () => {
+      if (!btn) return; const live = on && ctx && ctx.state === 'running';
+      btn.setAttribute('aria-pressed', live); btn.classList.toggle('ask', on && !live); btn.classList.toggle('off', !on);
+      btn.lastElementChild.textContent = !on ? 'Sound off' : live ? 'Sound on' : 'Tap for sound';
+    };
     showBtn();
     if (!AC) { if (btn) btn.hidden = true; return { ready: () => false, play() {}, watch() {} }; }
     const ready = () => on && ctx && ctx.state === 'running';
     const init = () => {
       if (!ctx) {
-        ctx = new AC(); out = ctx.createGain(); out.gain.value = .55; out.connect(ctx.destination);
+        ctx = new AC(); ctx.onstatechange = showBtn; out = ctx.createGain(); out.gain.value = .55; out.connect(ctx.destination);
         noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
         const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       }
@@ -550,12 +555,14 @@
     }), { threshold: .5 });
     const jobs = new Map();
     const watch = (el, fn) => { if (!el) return; if (!io) return fn(null); jobs.set(el, fn); io.observe(el); };
-    const unlock = () => { if (on) init().catch(() => {}); };
+    const unlock = () => { if (on) init().then(showBtn).catch(() => {}); };
     ['pointerdown', 'pointerup', 'click', 'keydown', 'touchstart', 'touchend'].forEach(ev => addEventListener(ev, unlock, { passive: true, capture: true }));
     // switch sound on as soon as the page opens: browsers allow this when the reader came here by a click on this site,
     // so the first sections already have sound; otherwise it switches on at the reader's first tap or click
     if (on) { unlock(); addEventListener('pageshow', unlock); }
-    if (btn) btn.addEventListener('click', () => { on = !on; localStorage.setItem('ma-snd', on ? 'on' : 'off'); showBtn(); if (on) unlock(); });
+    let asking = false; // a tap on "Tap for sound" only switches sound on
+    if (btn) ['pointerdown', 'keydown'].forEach(ev => btn.addEventListener(ev, () => { asking = btn.classList.contains('ask'); }));
+    if (btn) btn.addEventListener('click', () => { if (asking || btn.classList.contains('ask')) { asking = false; unlock(); return; } on = !on; localStorage.setItem('ma-snd', on ? 'on' : 'off'); showBtn(); if (on) unlock(); });
     return { ready, watch, play: (k, ...a) => { if (ready()) S[k](ctx.currentTime + .03, ...a); }, S };
   })();
   // rubber stamps on the four "just make more" papers: each stamp lands as its paper comes into view

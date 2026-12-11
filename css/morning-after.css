@@ -675,3 +675,8 @@ html.light .ma-wall{box-shadow:0 1px 1px rgb(0 0 0 / .18),0 12px 24px -16px rgb(
 }
 @media (prefers-reduced-motion:reduce){.ma-sop *{animation:none!important;transition:none!important}}
 @media (max-width:700px){.ma-sop-grid .r span[data-w]{white-space:normal;line-height:1.25}.ma-sop-note{margin-top:12px}}
+/* v14: before sound is allowed, the button asks for a tap */
+.ma-snd.ask{color:var(--tx);border-color:color-mix(in srgb,var(--ac) 70%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);animation:ma-ask 1.8s ease-in-out infinite}
+.ma-snd.ask i{opacity:.5;animation:none}
+@keyframes ma-ask{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 0%,transparent),0 0 0 0 transparent}0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 45%,transparent)}}
+@media (prefers-reduced-motion:reduce){.ma-snd.ask{animation:none}}
