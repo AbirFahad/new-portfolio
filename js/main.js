@@ -4,6 +4,25 @@ const root = document.documentElement;
 /* "calm" = the device asks for less motion, so animations are skipped */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* 0b. Smooth scroll (Lenis): the mouse wheel glides instead of jumping. Phones keep their own touch scroll.
+   It drives itself each frame (autoRaf). Links to #parts glide too and stop below the menu bar (scroll-margin-top in CSS).
+   Boxes that scroll on their own (lists, pop-ups) still scroll. With "less motion" on, Lenis turns its smoothing off. */
+const lenis = window.Lenis ? new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true }) : null;
+// one way to glide the page: to a number (px from the top) or an element
+function glide(to, offset = 0) {
+  if (lenis) return lenis.scrollTo(to, { offset, immediate: calm });
+  const y = typeof to === 'number' ? to : to.getBoundingClientRect().top + scrollY;
+  scrollTo({ top: y + offset, behavior: calm ? 'auto' : 'smooth' });
+}
+// a pop-up is open: the page behind stays still until it closes
+function holdPage(dlg) {
+  if (!lenis) return;
+  lenis.stop();
+  // watch the pop-up's "open" mark: it goes away however it closes (×, Esc, a tap outside)
+  const watch = new MutationObserver(() => { if (!dlg.open) { watch.disconnect(); lenis.start(); } });
+  watch.observe(dlg, { attributes: true, attributeFilter: ['open'] });
+}
+
 /* 0. Missing pictures: show a soft grey box instead of a broken image */
 document.querySelectorAll('img').forEach(img => {
   img.addEventListener('error', () => img.classList.add('missing'), { once: true });
@@ -199,13 +218,35 @@ function slide() {
   });
 }
 
-/* 8. "What I do" text fills with a white-to-red gradient as you scroll through it */
+/* 8. "My day job" text: the words light up one by one as you scroll through it, like subtitles; numbers turn red */
 const lit = document.querySelector('#lit span');
+let litWords = [];
+if (lit) {
+  const words = lit.textContent.trim().split(/\s+/);
+  lit.textContent = '';
+  words.forEach((w, k) => {
+    const s = document.createElement('span');
+    s.className = 'lw' + (/\d/.test(w) ? ' num' : '');
+    s.textContent = w;
+    lit.append(s, k < words.length - 1 ? ' ' : '');
+  });
+  litWords = [...lit.querySelectorAll('.lw')];
+}
+// footer: while the footer comes into view, its content starts higher (hidden under the page) and settles into place
+const ftEl = document.querySelector('.ft2');
+function footerLift() {
+  if (!ftEl || calm) return;
+  const r = ftEl.getBoundingClientRect();
+  if (r.top > innerHeight) return;
+  const seen = Math.min(1, Math.max(0, (innerHeight - r.top) / Math.min(r.height, innerHeight)));
+  ftEl.style.setProperty('--fl', ((1 - seen) * -Math.min(r.height, innerHeight) * .45).toFixed(1) + 'px');
+}
 function light() {
   if (!lit) return;
   const r = lit.parentNode.getBoundingClientRect();
   const done = calm ? 1 : Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35)));
-  lit.style.backgroundSize = done * 100 + '% 100%';
+  const n = Math.round(done * litWords.length);
+  litWords.forEach((w, k) => w.classList.toggle('on', k < n));
 }
 
 /* 8b. Background: a flat grid of barely visible dots behind the page. The dots stay put; a circle of them around the cursor (or finger)
@@ -287,12 +328,76 @@ function draw() {
   });
 }
 
+/* 8d. Round 2 scroll picks
+   N2 a red circle grows from the middle of the screen and fills the "My day job" section
+   N6 big word rows in that section slide against each other as you scroll
+   N3 projects page (computers): the cards ride sideways while you scroll down
+   N8 experience page: the big year rolls to the year of the story in the middle of the screen
+   N5 the 4 numbers under "My day job" roll once like a car meter */
+const what = document.querySelector('.what'), wrows = [...document.querySelectorAll('.wrow')];
+function wipe() {
+  if (!what) return;
+  const r = what.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  const p = calm ? 1 : Math.min(1, Math.max(0, (innerHeight * .95 - r.top) / (innerHeight * .95)));
+  const cy = Math.min(r.height, Math.max(0, innerHeight / 2 - r.top)), full = Math.hypot(r.width / 2, Math.max(cy, r.height - cy));
+  what.style.setProperty('--cy', cy + 'px');
+  what.style.setProperty('--r', Math.pow(p, 1.6) * full + 'px');
+  if (calm) return;
+  const q = (innerHeight - r.top) / (innerHeight + r.height);  // 0 → 1 while the section passes
+  wrows.forEach(w => w.style.transform = 'translateX(' + (w.dataset.d < 0 ? -q * 30 : (q - 1) * 30) + '%)');
+}
+
+const pjGrid = document.querySelector('.pj-grid');
+let pjRide = null, pjStage = null, pjBar = null;
+if (pjGrid && !calm) {
+  pjRide = document.createElement('div'); pjRide.className = 'pj-ride';
+  pjStage = document.createElement('div'); pjStage.className = 'pj-stage';
+  pjBar = document.createElement('div'); pjBar.className = 'pj-prog'; pjBar.innerHTML = '<i></i>';
+  pjGrid.before(pjRide); pjStage.append(pjGrid, pjBar); pjRide.append(pjStage);
+  const fit = () => {
+    const on = innerWidth > 900;
+    pjRide.classList.toggle('on', on);
+    pjGrid.style.transform = '';
+    pjRide.style.height = on ? pjGrid.scrollWidth - innerWidth + innerHeight + 'px' : '';
+  };
+  fit(); onWidth(fit); addEventListener('load', fit);
+}
+function ride() {
+  if (!pjRide || !pjRide.classList.contains('on')) return;
+  const r = pjRide.getBoundingClientRect(), far = pjGrid.scrollWidth - innerWidth;
+  const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  pjGrid.style.transform = 'translateX(' + (-p * far) + 'px)';
+  pjBar.firstChild.style.width = p * 100 + '%';
+}
+
+const yyItems = document.querySelectorAll('.yy-it');
+if (yyItems.length) {
+  const roll = document.querySelector('.yy-yr div'), now = document.querySelector('.yy-now');
+  const pick = it => {
+    yyItems.forEach(x => x.classList.toggle('on', x === it));
+    roll.style.translate = '0 ' + (-it.dataset.y) + 'em';
+    now.textContent = it.querySelector('time').textContent + ' · ' + it.dataset.t;
+  };
+  pick(yyItems[0]);
+  const yyIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && pick(e.target)), { rootMargin: '-45% 0px -50% 0px' });
+  yyItems.forEach(x => yyIO.observe(x));
+}
+
+if (!calm) document.querySelectorAll('.disc [data-count]').forEach(b => {
+  const n = b.dataset.count;
+  b.removeAttribute('data-count');  // part 19's count-up skips it
+  b.setAttribute('aria-label', n);
+  b.innerHTML = [...n].map((d, k) => '<span class="odo" aria-hidden="true"><i style="transition-delay:' + (k * .15 + .2) + 's">'
+    + '<span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>' + d + '</span></i></span>').join('');
+});
+
 /* All scroll effects run together, at most once per screen refresh */
 let ticking = false;
 function onScroll() {
   if (ticking) return;
   ticking = true;
-  requestAnimationFrame(() => { topbar(); slide(); light(); fillLines(); draw(); ticking = false; });
+  requestAnimationFrame(() => { topbar(); slide(); light(); fillLines(); draw(); footerLift(); wipe(); ride(); ticking = false; });
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
@@ -400,7 +505,7 @@ clock(); setInterval(clock, 30000);
 const back = $('back');
 if (back) back.onclick = e => {
   e.preventDefault();
-  scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  glide(0);
 };
 
 /* ===== Inner pages. Each part checks its section exists, so every page can load this one file. ===== */
@@ -469,7 +574,7 @@ if (vItems.length) {
     if (innerWidth <= 1050) row.scrollBy({ left: b.getBoundingClientRect().left - row.getBoundingClientRect().left - 2, behavior: calm ? 'auto' : 'smooth' });
     $('vv-open').href = 'images/certs/' + d.slug + '.jpg';
     // on phones the viewer sits above the list, so bring it into view
-    if (scroll && innerWidth <= 1050) $('vv').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    if (scroll && innerWidth <= 1050) glide($('vv'), -90);
   }
   vItems.forEach((b, k) => b.onclick = () => showCert(k, true));
   $('vv-prev').onclick = () => showCert(at - 1);
@@ -493,7 +598,7 @@ if (lb) {
   tiles.forEach(t => t.onclick = () => {
     list = tiles.filter(x => !x.hidden);
     showPhoto(list.indexOf(t));
-    lb.showModal();
+    lb.showModal(); holdPage(lb);
   });
   $('lb-prev').onclick = () => showPhoto(at - 1);
   $('lb-next').onclick = () => showPhoto(at + 1);
@@ -656,11 +761,26 @@ if (!calm && matchMedia('(hover: hover)').matches) {
     c.style.setProperty('--my', e.clientY - r.top + 'px');
   }, { passive: true });
   document.querySelectorAll('.btn, .mb-btn, .fcar-btn, .ft-icons a, .theme').forEach(b => {
+    // big red buttons pull harder and their words move a little extra (a layered, magnetic feel)
+    const big = b.matches('.btn, .mb-btn'), pull = big ? .35 : .25;
+    let words = null;
+    if (big) {
+      words = document.createElement('span');
+      words.className = 'mag-t';
+      words.append(...b.childNodes);
+      b.append(words);
+    }
     b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.translate = (e.clientX - r.left - r.width / 2) * .25 + 'px ' + (e.clientY - r.top - r.height / 2) * .25 + 'px';
+      const r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      b.classList.remove('mag-back');
+      b.style.translate = x * pull + 'px ' + y * pull + 'px';
+      if (words) words.style.translate = x * .15 + 'px ' + y * .15 + 'px';
     });
-    b.addEventListener('pointerleave', () => b.style.translate = '');
+    b.addEventListener('pointerleave', () => {
+      b.classList.add('mag-back');  // springs back with a small wobble (CSS)
+      b.style.translate = '';
+      if (words) words.style.translate = '';
+    });
   });
 }
 
@@ -749,7 +869,7 @@ if (cvLink) {
     if (!a || (!CV_FORM && localStorage.getItem('cvEmail'))) return;
     e.preventDefault();
     msg.textContent = '';
-    dlg.showModal();
+    dlg.showModal(); holdPage(dlg);
     input.focus();
   });
 
@@ -796,7 +916,7 @@ document.addEventListener('click', e => {
   }
   d.querySelector('.vd-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.yt)
     + '?autoplay=1&rel=0" title="' + b.getAttribute('aria-label').replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-  d.showModal();
+  d.showModal(); holdPage(d);
 });
 
 /* 24. Footer copyright year stays current */
@@ -829,7 +949,7 @@ if (stack) {
     const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
     let y = stack.getBoundingClientRect().top + scrollY;
     for (let i = 0; i < k; i++) y += items[i].offsetHeight + parseFloat(getComputedStyle(items[i]).marginBottom) + gap;
-    scrollTo({ top: y - parseFloat(getComputedStyle(items[k]).top), behavior: calm ? 'auto' : 'smooth' });
+    glide(y - parseFloat(getComputedStyle(items[k]).top));
   }
   items.forEach((el, k) => el.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) showCard(k); }));
   // the video only loads and plays while it's on screen
@@ -1011,3 +1131,59 @@ if (vn) {
     [hang.parentNode, run].forEach(el => io.observe(el));
   } else run.classList.add('go');
 }
+
+
+/* 28. Scroll and hover picks (Dec 2026)
+   a. Ribbon follows your scroll: faster when you scroll fast, runs backwards when you scroll up, leans with the speed
+   b. Section titles rise from behind an invisible line when they come on screen
+   c. Cards tilt toward the mouse like a card in your hand (projects, blog, home posts)
+   d. Text links: the underline draws in from the side the mouse came from and leaves the way it goes
+   e. Footer: its content waits underneath the page and rises into place as the page lifts off it (footerLift, run with the scroll effects) */
+const rib = document.querySelector('.ribbon'), ribAnim = rib && rib.querySelector('.ribbon-track').getAnimations()[0];
+if (rib && ribAnim && !calm) {
+  let lastY = scrollY, speed = 0, dir = 1, inView = false, looping = false;
+  const step = () => {
+    const d = scrollY - lastY; lastY = scrollY;
+    speed += (d - speed) * .12;              // smoothed px per frame
+    if (Math.abs(d) > .5) dir = d > 0 ? 1 : -1;
+    ribAnim.playbackRate = dir * (1 + Math.min(Math.abs(speed), 60) / 4);
+    rib.style.setProperty('--sk', Math.max(-10, Math.min(10, -speed * .5)).toFixed(2) + 'deg');
+    if (inView) requestAnimationFrame(step); else looping = false;
+  };
+  new IntersectionObserver(es => {
+    inView = es[0].isIntersecting;
+    if (inView && !looping) { looping = true; lastY = scrollY; requestAnimationFrame(step); }
+  }).observe(rib);
+}
+
+if (!calm) document.querySelectorAll('.head h2').forEach(h => {
+  const mask = document.createElement('div');
+  mask.className = 'rise';
+  h.before(mask); mask.append(h);
+  h.addEventListener('transitionend', e => { if (e.propertyName === 'translate') mask.classList.add('done'); });
+});
+
+if (!calm && matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.pj, .post, .bpost').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      if (!c.classList.contains('in') && c.classList.contains('reveal')) return;
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      c.classList.add('tilting');
+      c.style.transform = 'perspective(900px) rotateX(' + ((.5 - py) * 10).toFixed(2) + 'deg) rotateY(' + ((px - .5) * 12).toFixed(2) + 'deg) scale(1.02)';
+      c.style.setProperty('--gx', px * 100 + '%'); c.style.setProperty('--gy', py * 100 + '%');
+    });
+    c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.transform = ''; });
+  });
+  document.querySelectorAll('.sv-see, .more').forEach(a => {
+    const side = e => { const r = a.getBoundingClientRect(); return e.clientX - r.left < r.width / 2 ? 'left' : 'right'; };
+    a.addEventListener('pointerenter', e => { a.style.setProperty('--o', side(e)); a.classList.add('ul-on'); });
+    a.addEventListener('pointerleave', e => { a.style.setProperty('--o', side(e)); a.classList.remove('ul-on'); });
+  });
+}
+
+// home and "Keep reading" posts: each card gets its own start spot and turn, so they come in like dealt cards (CSS)
+document.querySelectorAll('.posts .post-grid .post').forEach((c, k) => {
+  c.style.setProperty('--k', k);
+  c.style.setProperty('--dx', (1 - k % 3) * 120 + 'px');
+  c.style.setProperty('--dr', ((k % 2 ? 1 : -1) * (7 + k * 3)) + 'deg');
+});

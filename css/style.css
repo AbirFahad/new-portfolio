@@ -10,6 +10,14 @@ html.light{--ac-btn:#d6301d;--gw:#e2531f;--bg:#f6f4f1;--bg2:#fff;--bg3:#fff;--tx
 /* Basics */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+/* anything marked hidden stays hidden, even if its own style says display:grid or flex */
+[hidden]{display:none!important}
+/* Smooth scroll (Lenis, js/main.js part 0b): its recommended CSS. Lenis does the gliding, so the browser's own smooth scroll is off */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.55;overflow-x:clip;transition:background .4s,color .4s}
 /* tilted ribbon and giant words may poke out sideways: cut them at the edge so phones never scroll sideways */
 main{overflow-x:clip}
@@ -171,7 +179,7 @@ html.light .tag{background:#c42a19}
 .ribbon-wrap{position:relative;z-index:4;margin:40px 0}
 .hero + .ribbon-wrap{margin-top:-90px}
 .ribbon-wrap::before{content:"";position:absolute;left:-4vw;right:-4vw;top:12%;bottom:12%;background:var(--ac);opacity:.25;transform:rotate(-4deg);box-shadow:inset 0 0 20px #393939,0 0 30px var(--ac)}
-.ribbon{position:relative;margin:0 -4vw;background:var(--ac);color:#fff;transform:rotate(2deg);padding:22px 0;overflow:hidden;box-shadow:inset 0 0 20px rgb(0 0 0 / .35),0 0 30px var(--ac),0 30px 80px color-mix(in srgb,var(--ac) 35%,transparent)}
+.ribbon{position:relative;margin:0 -4vw;background:var(--ac);color:#fff;transform:rotate(2deg) skewX(var(--sk,0deg));padding:22px 0;overflow:hidden;box-shadow:inset 0 0 20px rgb(0 0 0 / .35),0 0 30px var(--ac),0 30px 80px color-mix(in srgb,var(--ac) 35%,transparent)}
 /* two copies of the items; sliding by half loops without a jump */
 .ribbon-track{display:flex;width:max-content;animation:marquee 56s linear infinite}
 .ribbon:hover .ribbon-track{animation-play-state:paused}
@@ -185,8 +193,10 @@ html.light .tag{background:#c42a19}
 .what{text-align:center;overflow:hidden}
 .lit{position:relative;z-index:2;max-width:980px;margin:0 auto 80px;font-size:clamp(24px,3.6vw,44px);font-weight:700;line-height:1.3;letter-spacing:-.015em}
 /* faint letters on top; the gradient behind them grows with scroll and shows through */
-.lit span{background:linear-gradient(90deg,var(--tx) 0%,#ffb3a8 55%,var(--ac) 100%) no-repeat 0 0/0% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:color-mix(in srgb,var(--tx) 12%,transparent)}
-html.light .lit span{background-image:linear-gradient(90deg,var(--tx) 0%,#e2531f 60%,var(--ac) 100%)}
+/* words light up one by one as you scroll (js part 8); numbers turn red */
+.lit .lw{color:color-mix(in srgb,var(--tx) 14%,transparent);transition:color .35s ease}
+.lit .lw.on{color:var(--tx)}
+.lit .lw.num.on{color:var(--ac)}
 /* number discs: spin in one after another, a red line runs round the edge, numbers count up;
    on hover they lift, fill with red light and a bright arc circles the edge */
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -454,15 +464,20 @@ blockquote p:last-child::after{content:"\201D"}
 .facts #clock{color:var(--ac)}
 .copy{margin-top:0;margin-bottom:0;padding-top:24px;border-top:1px solid var(--ln);color:var(--mu);font-size:13px}
 
-/* "Get in Touch" gets its own colour in each place: amber in the menu, a red-to-amber gradient in the footer */
-.link[href="contact.html"]:not(.active){color:var(--ac2)}
-.link[href="contact.html"]:not(.active)::after{background:var(--ac2)}
-.ft-nav a[href="contact.html"]{display:inline-block;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-/* "Get in Touch" (menu and footer): on hover it lifts a little and a warm shine runs through the letters */
-.link[href="contact.html"],.ft-nav a[href="contact.html"]{transition:color .25s,translate .3s cubic-bezier(.34,1.56,.64,1)}
-.link[href="contact.html"]:hover,.ft-nav a[href="contact.html"]:hover{translate:0 -2px;background:linear-gradient(90deg,var(--ac),var(--ac2),#fff2d6,var(--ac2),var(--ac)) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:cta-shine 1.4s linear infinite}
-.link[href="contact.html"]:hover::after{background:linear-gradient(90deg,var(--ac),var(--ac2))}
-@keyframes cta-shine{to{background-position:-200% 0}}
+/* "Get in Touch", everywhere (menu, footer, 404): no fill, just the words. The letters are a red → orange → amber → pink
+   gradient that keeps flowing, with a soft glow of the same colours around them. On hover it lifts and glows brighter.
+   Matches links ending in "contact" (contact, ../contact) */
+.link[href$="contact"],.ft-nav a[href$="contact"],.nf-btns a[href$="contact"]{display:inline-block;color:#ff6b35;
+  background:linear-gradient(100deg,#f0442f,#ff6b35,#ffb340,#ff3d7f,#f0442f) 0 0/300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 6px rgb(255 90 40 / .55)) drop-shadow(0 0 14px rgb(255 61 127 / .3));
+  animation:cta-flow 5s linear infinite,cta-glow 2.4s ease-in-out infinite;transition:translate .3s cubic-bezier(.34,1.56,.64,1)}
+.link[href$="contact"]::after{display:none}
+.nf-btns a[href$="contact"]{border-color:transparent;box-shadow:none}
+.ft-nav a[href$="contact"]{margin-left:4px}
+.link[href$="contact"]:hover,.ft-nav a[href$="contact"]:hover,.nf-btns a[href$="contact"]:hover,.link.active[href$="contact"]{translate:0 -2px;filter:drop-shadow(0 0 8px rgb(255 120 50 / .9)) drop-shadow(0 0 20px rgb(255 61 127 / .6))}
+@keyframes cta-flow{to{background-position:-300% 0}}
+@keyframes cta-glow{50%{filter:drop-shadow(0 0 9px rgb(255 120 50 / .8)) drop-shadow(0 0 20px rgb(255 61 127 / .5))}}
+@media (prefers-reduced-motion:reduce){.link[href$="contact"],.ft-nav a[href$="contact"],.nf-btns a[href$="contact"]{animation:none}}
 
 /* Cards: a soft red light follows the mouse (js part 21) */
 .box::before,.post::before,.card::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ac) 15%,transparent),transparent 70%);opacity:0;transition:opacity .5s;pointer-events:none}
@@ -1094,6 +1109,21 @@ html.light .sv-card{background:#fff;border-color:#e2deda;box-shadow:0 -6px 26px 
 @keyframes sv-ring{to{--a:360deg}}
 html.light .sv-card{border-color:rgb(226 83 31 / .35);box-shadow:0 -6px 26px rgb(60 30 10 / .12),0 0 30px -8px rgb(226 83 31 / .35)}
 @media (prefers-reduced-motion:reduce){.sv-card::before{animation:none;--a:200deg}}
+/* Each service card is a little app window: an orange frame and a title bar with minimise, maximise and close (just for looks) */
+.sv-card{grid-template-rows:auto minmax(0,1fr);border:2px solid #ff6b35;padding-top:0}
+html.light .sv-card{border-color:#e2531f}
+.sv-bar{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;height:40px;margin:0 calc(var(--pad) * -1) var(--pad);padding:0 6px;border-bottom:1px solid rgb(255 107 53 / .45);background:linear-gradient(90deg,rgb(255 107 53 / .04),rgb(255 107 53 / .16));border-radius:24px 24px 0 0}
+.sv-bar i{position:relative;width:44px;height:30px;border-radius:8px;transition:background .2s}
+.sv-bar i::before,.sv-bar i::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;box-sizing:border-box;border-color:#ff8a5c;transition:border-color .2s}
+.sv-min::before{width:12px;border-top:1.6px solid}
+.sv-max::before{width:11px;height:11px;border:1.6px solid;border-radius:2px}
+.sv-x::before,.sv-x::after{width:14px;border-top:1.6px solid;rotate:45deg}
+.sv-x::after{rotate:-45deg}
+.sv-card:hover .sv-min,.sv-card:hover .sv-max{background:rgb(255 107 53 / .1)}
+.sv-bar i:hover{background:rgb(255 107 53 / .22)}
+.sv-bar .sv-x:hover{background:#e81123}
+.sv-bar .sv-x:hover::before,.sv-bar .sv-x:hover::after{border-color:#fff}
+html.light .sv-bar i::before,html.light .sv-bar i::after{border-color:#d6301d}
 .sv-pic{min-height:0;border-radius:14px;overflow:hidden;background:#161616}
 .sv-pic > *{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){.sv-pic > img[src*="automation"]{object-fit:contain;background:#262626}.sv-pic > img[src*="dashboard"]{object-fit:contain;background:#141211}}
@@ -1218,8 +1248,10 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
 /* phones and tablets: picture on top, text under it */
 @media (max-width:900px){
   .sv-deck{max-width:600px}
-  .sv-card{--pad:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:min(560px,calc(100svh - 150px));border-radius:22px}
+  .sv-card{--pad:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:min(560px,calc(100svh - 150px));border-radius:22px}
   .sv-b{padding:20px 12px 14px}
+  .sv-bar{height:34px;border-radius:20px 20px 0 0}
+  .sv-bar i{width:38px;height:26px}
   .sv-b h3{margin-bottom:8px}
   .sv-b .sv-go{margin-top:16px}
 }
@@ -1249,7 +1281,6 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
-  .lit span{background-size:100% 100%}
   [data-split] .ch{opacity:1}
   .route .trail{stroke-dashoffset:0}
   .ring-m{--p:var(--to)}
@@ -1349,3 +1380,125 @@ html{overflow-x:clip}
   .mouse{bottom:106px}
 }
 @media (min-width:1001px) and (max-height:720px){.hero-go .btn{padding-block:10px}.mouse{display:none}}
+
+
+/* ===== Scroll and hover picks (js part 28, part 8, part 21) ===== */
+/* section titles rise from behind an invisible line */
+.rise{overflow:clip}
+.rise.done{overflow:visible}
+.rise > h2{transition:translate 1s cubic-bezier(.16,1,.3,1) .15s,scale .4s cubic-bezier(.3,1.6,.5,1)}
+.head:not(.in) .rise > h2{translate:0 105%}
+
+/* magnetic buttons: the words move a little extra; letting go springs back with a small wobble */
+.mag-t{display:inline-block;pointer-events:none;transition:translate .3s cubic-bezier(.2,.7,.2,1)}
+.btn.mag-back,.mb-btn.mag-back{transition:transform .3s,box-shadow .3s,translate .9s linear(0,.55 7%,1.12 18%,1.04 26%,.96 36%,1.015 50%,.995 68%,1)}
+.mag-back .mag-t{transition:translate .9s linear(0,.55 7%,1.12 18%,1.04 26%,.96 36%,1.015 50%,.995 68%,1)}
+
+/* cards tilt toward the mouse, with a soft white shine that follows it */
+.pj.tilting,.post.tilting,.bpost.tilting{transition:border-color .4s,box-shadow .4s,transform .15s ease-out}
+.pj::after,.post::after,.bpost::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgb(255 255 255 / .16),transparent 45%);opacity:0;transition:opacity .3s}
+.tilting::after{opacity:1}
+
+/* text links: the underline draws in from the side the mouse came from (a faint line stays so it still looks like a link) */
+.sv-see,.more{position:relative;text-decoration:none}
+.more:hover{text-decoration:none}
+.sv-see::before,.more::before,.sv-see::after,.more::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px}
+.sv-see::before,.more::before{background:currentColor;opacity:.25}
+.sv-see::after,.more::after{background:linear-gradient(90deg,var(--ac),var(--ac2));transform:scaleX(0);transform-origin:var(--o,left);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ul-on::after{transform:scaleX(1)}
+
+/* home posts come in like dealt cards (computers only; phones keep their swipe row) */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .posts .post-grid .post.reveal{transition:border-color .4s,box-shadow .4s,opacity .6s ease calc(var(--k,0) * .13s),transform 1s cubic-bezier(.34,1.4,.64,1) calc(var(--k,0) * .13s)}
+  .posts .post-grid .post.reveal:not(.in){opacity:0;transform:translate(var(--dx,0),170px) rotate(var(--dr,0deg))}
+  .posts .post-grid .post.tilting{transition:border-color .4s,box-shadow .4s,transform .15s ease-out}
+}
+
+/* footer: its content starts tucked under the page and settles as the page lifts off it */
+.ft2{box-shadow:inset 0 40px 50px -30px rgb(0 0 0 / .55)}
+.ft2 > *{translate:0 var(--fl,0px)}
+@media (prefers-reduced-motion:reduce){.ft2 > *{translate:none}}
+
+
+/* ===== Round 2 picks (js part 8d) ===== */
+/* Service cards: Mac-style window, 3px orange frame, traffic lights on the left (show their signs when you point at the card) */
+.sv-card{border-width:3px}
+.sv-bar{justify-content:flex-start;gap:8px;padding:0 16px}
+.sv-bar i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgb(0 0 0 / .25)}
+.sv-bar .sv-x{order:-1;background:#ff5f57}
+.sv-bar .sv-min{background:#febc2e}
+.sv-bar .sv-max{background:#28c840}
+.sv-bar i::before,.sv-bar i::after{border-color:rgb(0 0 0 / .55)!important;opacity:0;transition:opacity .2s}
+.sv-card:hover .sv-bar i::before,.sv-card:hover .sv-bar i::after{opacity:1}
+.sv-min::before{width:7px;border-top-width:1.4px}
+.sv-max::before,.sv-max::after{width:7px;height:0;border:0;border-top:1.4px solid;border-radius:0}
+.sv-max::after{rotate:90deg}
+.sv-x::before,.sv-x::after{width:8px;border-top-width:1.4px}
+.sv-card:hover .sv-min,.sv-bar i:hover{background:#febc2e}
+.sv-card:hover .sv-max,.sv-bar .sv-max:hover{background:#28c840}
+.sv-bar .sv-x:hover{background:#ff5f57}
+@media (max-width:900px){.sv-bar i{width:12px;height:12px}}
+
+/* N2: a red circle grows from the middle of the screen and fills the "My day job" section */
+.what::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 30%,#ff5a3c,var(--ac) 55%,#c92a17);clip-path:circle(var(--r,0px) at 50% var(--cy,50%));pointer-events:none}
+.what > *{position:relative;z-index:1}
+.what .ghost-word{position:absolute;z-index:1;color:#000;opacity:.12}
+.what .tag{background:#fff;color:var(--ac)}
+.what .lit .lw{color:rgb(255 255 255 / .28)}
+.what .lit .lw.on{color:#fff}
+.what .lit .lw.num.on{color:#ffd27a}
+/* white number circles on the red */
+.what .disc{background:#fff;border-color:#fff;box-shadow:0 18px 40px rgb(90 10 0 / .28);-webkit-backdrop-filter:none;backdrop-filter:none}
+.what .disc:hover{background:#fff;box-shadow:0 26px 60px rgb(90 10 0 / .4)}
+.what .disc strong{color:var(--ac)}
+.what .disc > span{color:#3d3d3d}
+html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
+
+/* N5: each digit is a little wheel that rolls once to its number */
+.disc .odo,.odo{display:inline-flex;height:1em;overflow:hidden;vertical-align:top;font-size:inherit;margin:0;color:inherit;line-height:1}
+.odo i{display:flex;flex-direction:column;font-style:normal;transition:translate 1.8s cubic-bezier(.2,.8,.2,1)}
+.odo i span{display:block;height:1em;line-height:1;margin:0!important;font-size:inherit!important;color:inherit!important}
+.disc.in .odo i{translate:0 -10em}
+
+/* N6: big rows of words slide against each other as you scroll */
+.wrows{margin:70px -5vw -40px;overflow:hidden;pointer-events:none;user-select:none}
+.wrow{display:flex;white-space:nowrap;font-size:clamp(46px,9vw,140px);font-weight:800;letter-spacing:-.05em;line-height:1.05;will-change:transform}
+.wrow span{padding-right:.4em;color:#fff}
+.wrow .o{color:transparent;-webkit-text-stroke:2px rgb(255 255 255 / .55)}
+.wrow .d{color:#1a0d0a}
+@media (prefers-reduced-motion:reduce){.wrows{display:none}}
+
+/* N3: projects ride sideways while you scroll down (computers) */
+.pj-ride.on .pj-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw)}
+.pj-ride.on .pj-grid{display:flex;gap:26px;width:max-content;padding:60px max(5vw,calc(50vw - 575px)) 0;will-change:transform}
+.pj-ride.on .pj{flex:0 0 min(440px,34vw)}
+.pj-ride.on .pj-shot{aspect-ratio:16/9}
+.pj-prog{display:none}
+.pj-ride.on .pj-prog{display:block;align-self:center;width:min(1150px,90vw);height:3px;margin-top:34px;border-radius:3px;background:var(--ln)}
+.pj-prog i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+
+/* N8: experience, year by year. The big year stays put while the story scrolls past */
+.yy{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw}
+.yy-left{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-self:start}
+.yy-left small{color:var(--ac);font-weight:800;letter-spacing:.12em;font-size:13px}
+.yy-yr{font-size:clamp(80px,10vw,150px);font-weight:800;line-height:1;letter-spacing:-.06em;height:1em;overflow:hidden;margin:6px 0 10px}
+.yy-yr div{transition:translate .8s cubic-bezier(.16,1,.3,1)}
+.yy-yr span{display:block;height:1em}
+.yy-yr span:first-child{color:var(--ac)}
+.yy-now{margin:0;font-weight:700;color:var(--mu);min-height:1.5em}
+.yy-list{list-style:none;margin:0;padding:30vh 0 30vh}
+.yy-it{min-height:46vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transition:opacity .5s}
+.yy-it.on{opacity:1}
+.yy-it time{color:var(--ac);font-weight:800;font-size:14px}
+.yy-it h3{margin:6px 0 8px;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1.15}
+.yy-it p{margin:0;color:var(--mu);max-width:460px}
+@media (max-width:900px){
+  .yy{grid-template-columns:1fr;gap:0}
+  .yy-left{top:66px;height:auto;z-index:3;flex-direction:row;align-items:baseline;gap:14px;padding:10px 0 12px;background:linear-gradient(var(--bg) 80%,transparent);margin:0 -5vw;padding-inline:5vw}
+  .yy-left small{display:none}
+  .yy-yr{font-size:56px;margin:0;flex:none}
+  .yy-now{font-size:14px}
+  .yy-list{padding:6vh 0 20vh}
+  .yy-it{min-height:38vh}
+}
+@media (prefers-reduced-motion:reduce){.yy-it{opacity:1}}
