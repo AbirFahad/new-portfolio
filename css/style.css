@@ -103,7 +103,7 @@ html.light .tag{background:#c42a19}
 .ic path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.65,0,.35,1)}
 .ic path:nth-child(2){transition-delay:.08s}.ic path:nth-child(3){transition-delay:.16s}.ic path:nth-child(n+4){transition-delay:.24s}
 .reveal:not(.in) .ic path{stroke-dashoffset:1;transition:none}
-:is(.tile,.hl,.ct-card,.track-steps li,.ct-chips li,.vi-group,.pj,.mail,.cv,.pj-stack li,.vibe li):hover .ic path{animation:ic-draw .55s cubic-bezier(.65,0,.35,1)}
+:is(.hl,.ct-card,.track-steps li,.ct-chips li,.vi-group,.pj,.mail,.cv,.pj-stack li,.vibe li):hover .ic path{animation:ic-draw .55s cubic-bezier(.65,0,.35,1)}
 @keyframes ic-draw{from{stroke-dashoffset:1}}
 .sub{color:var(--mu);margin:0 auto;max-width:480px}
 /* the word comes from data-w, drawn by CSS: it is decoration, so contrast checkers should not read it as text */
@@ -379,7 +379,6 @@ blockquote p:last-child::after{content:"\201D"}
 /* browser autofill paints a white box; keep the box see-through and the text light */
 .mailbox input:-webkit-autofill{-webkit-text-fill-color:var(--tx);caret-color:var(--tx);transition:background-color 9999s}
 .mailbox input{border-radius:99px}
-.mb-txt{flex:1;min-width:0;padding:0 22px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mb-btn{position:relative;overflow:hidden;flex:none;padding:15px 32px;border:0;border-radius:99px;background:var(--ac-btn);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 0 30px color-mix(in srgb,var(--ac) 65%,transparent);transition:box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
 .mb-btn{transition:background .35s,color .35s,box-shadow .35s,translate .3s cubic-bezier(.2,.7,.2,1)}
 .mb-btn:hover{background:#FFB340;color:#1a1a1a;box-shadow:0 0 50px color-mix(in srgb,#FFB340 75%,transparent)}
@@ -397,7 +396,6 @@ blockquote p:last-child::after{content:"\201D"}
 .cvd .mb-msg{margin-bottom:0}
 .cvd-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:var(--bg3);color:var(--tx);font-size:20px;line-height:1;cursor:pointer}
 .cvd-x:hover{border-color:var(--ac);color:var(--ac)}
-.cvd-skip{display:inline-block;margin-top:14px;color:var(--mu);font-size:13px}
 
 /* ---------- Giant "Back to top" ---------- */
 .back{display:block;text-align:center;padding:80px 5vw;font-size:clamp(48px,11vw,160px);font-weight:800;letter-spacing:-.05em;text-decoration:none;line-height:1;transition:color .4s}
@@ -591,7 +589,7 @@ img.missing{background:var(--ln);min-height:120px;color:transparent}
   .ft-row{gap:18px}
   .post img{height:140px}
   .mailbox{min-width:0;width:100%;flex:none}
-  .mailbox input,.mb-txt{padding-left:16px;padding-right:8px;font-size:16px}
+  .mailbox input{padding-left:16px;padding-right:8px;font-size:16px}
   .mb-btn{padding:13px 20px}
   .facts{grid-template-columns:1fr}
   .ft-nav a{font-size:15px}
@@ -631,37 +629,8 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}
 [data-cat]:not([hidden]){animation:pop .45s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes pop{from{transform:scale(.9)}}
 
-/* ---------- Skills ---------- */
-.skills-sec{max-width:1150px;margin:0 auto;padding-top:60px}
-.now{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.now h2{font-size:clamp(26px,3.4vw,38px);margin:14px 0 0}
-.rings{display:flex;gap:26px;flex-wrap:wrap}
-.rings > div{text-align:center}
-.rings small{display:block;margin-top:10px;font-weight:700}
-@property --p{syntax:"<number>";inherits:false;initial-value:0}
-.ring-m{--p:0;width:116px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p) * 1%),var(--ln) 0);-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%);transition:--p 1.8s cubic-bezier(.2,.7,.2,1) .3s}
-.rings > div{position:relative}
-.rings b{position:absolute;left:0;right:0;top:50px;font-size:12px}
-.now.in .ring-m{--p:var(--to)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:30px;perspective:900px}
-/* skill card: icon chip, small group label, name, level pill. Hover = lift + tilt, icon squashes then springs */
-.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px;border-radius:22px;background:var(--bg2);border:1px solid var(--ln);overflow:hidden;transition:border-color .25s,box-shadow .25s,opacity .8s,transform .25s cubic-bezier(.34,1.56,.64,1)}
-.tile.reveal:not(.in){transform:translateY(30px) rotateX(-12deg)}
-.tile::before{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--glow);opacity:0;transition:opacity .3s}
-.tile:hover{border-color:var(--ac);transform:translateY(-6px) rotateX(5deg);box-shadow:0 22px 40px rgb(0 0 0 / .35)}
-.tile:active{transform:scale(.97)}
-.tile:hover::before{opacity:1}
-.t-ic{display:grid;place-items:center;width:52px;height:52px;margin-bottom:8px;border-radius:15px;font-size:26px;color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,var(--bg3));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);transform-origin:50% 100%}
-.tile:hover .t-ic{animation:squash .45s cubic-bezier(.34,1.56,.64,1)}
 @keyframes squash{25%{transform:scale(1.18,.82)}55%{transform:scale(.9,1.12) translateY(-6px) rotate(-6deg)}80%{transform:scale(1.03,.97)}}
 .t-cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
-.tile h3{font-size:18px;line-height:1.3;margin:0 0 10px}
-.lvl{margin-top:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--ln);background:var(--bg3)}
-.lvl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
-.lvl.daily{border-color:color-mix(in srgb,var(--ac) 50%,transparent);color:var(--ac2)}
-.lvl.daily::before{animation:beat-r 2s infinite}
-.lvl.grow::before{background:transparent;border:1.5px solid var(--ac)}
-.tile[data-cat="ai"]{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 10%,var(--bg2)),var(--bg2) 60%)}
 /* filter change: the cards that stay pop back in one after another */
 .pop{animation:pop .3s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i,0) * 35ms)}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(12px)}}
@@ -1052,9 +1021,6 @@ html.light .vi-item.on b{color:color-mix(in srgb,var(--ac),#000 15%)}
   .g-wall{columns:2 140px;column-gap:10px}
   .g-item{margin-bottom:10px;border-radius:12px}
   .g-cap{display:none}
-  .rings{gap:14px}
-  .ring-m{width:92px}
-  .rings b{top:39px;font-size:11px}
   .vv-open{margin-left:0;width:100%}
   .lb figcaption{padding:12px 16px 66px}
 }
@@ -1109,21 +1075,21 @@ html.light .sv-card{background:#fff;border-color:#e2deda;box-shadow:0 -6px 26px 
 @keyframes sv-ring{to{--a:360deg}}
 html.light .sv-card{border-color:rgb(226 83 31 / .35);box-shadow:0 -6px 26px rgb(60 30 10 / .12),0 0 30px -8px rgb(226 83 31 / .35)}
 @media (prefers-reduced-motion:reduce){.sv-card::before{animation:none;--a:200deg}}
-/* Each service card is a little app window: an orange frame and a title bar with minimise, maximise and close (just for looks) */
-.sv-card{grid-template-rows:auto minmax(0,1fr);border:2px solid #ff6b35;padding-top:0}
+/* Each service card is a little Mac-style app window: a 3px orange frame and a title bar with the red, yellow and green lights (just for looks; their signs show when you point at the card) */
+.sv-card{grid-template-rows:auto minmax(0,1fr);border:3px solid #ff6b35;padding-top:0}
 html.light .sv-card{border-color:#e2531f}
-.sv-bar{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;height:40px;margin:0 calc(var(--pad) * -1) var(--pad);padding:0 6px;border-bottom:1px solid rgb(255 107 53 / .45);background:linear-gradient(90deg,rgb(255 107 53 / .04),rgb(255 107 53 / .16));border-radius:24px 24px 0 0}
-.sv-bar i{position:relative;width:44px;height:30px;border-radius:8px;transition:background .2s}
-.sv-bar i::before,.sv-bar i::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;box-sizing:border-box;border-color:#ff8a5c;transition:border-color .2s}
-.sv-min::before{width:12px;border-top:1.6px solid}
-.sv-max::before{width:11px;height:11px;border:1.6px solid;border-radius:2px}
-.sv-x::before,.sv-x::after{width:14px;border-top:1.6px solid;rotate:45deg}
+.sv-bar{grid-column:1/-1;display:flex;justify-content:flex-start;align-items:center;gap:8px;height:40px;margin:0 calc(var(--pad) * -1) var(--pad);padding:0 16px;border-bottom:1px solid rgb(255 107 53 / .45);background:linear-gradient(90deg,rgb(255 107 53 / .04),rgb(255 107 53 / .16));border-radius:24px 24px 0 0}
+.sv-bar i{position:relative;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgb(0 0 0 / .25)}
+.sv-bar .sv-x{order:-1;background:#ff5f57}
+.sv-bar .sv-min{background:#febc2e}
+.sv-bar .sv-max{background:#28c840}
+.sv-bar i::before,.sv-bar i::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;box-sizing:border-box;border-color:rgb(0 0 0 / .55);opacity:0;transition:opacity .2s}
+.sv-card:hover .sv-bar i::before,.sv-card:hover .sv-bar i::after{opacity:1}
+.sv-min::before{width:7px;border-top:1.4px solid}
+.sv-max::before,.sv-max::after{width:7px;border-top:1.4px solid}
+.sv-max::after{rotate:90deg}
+.sv-x::before,.sv-x::after{width:8px;border-top:1.4px solid;rotate:45deg}
 .sv-x::after{rotate:-45deg}
-.sv-card:hover .sv-min,.sv-card:hover .sv-max{background:rgb(255 107 53 / .1)}
-.sv-bar i:hover{background:rgb(255 107 53 / .22)}
-.sv-bar .sv-x:hover{background:#e81123}
-.sv-bar .sv-x:hover::before,.sv-bar .sv-x:hover::after{border-color:#fff}
-html.light .sv-bar i::before,html.light .sv-bar i::after{border-color:#d6301d}
 .sv-pic{min-height:0;border-radius:14px;overflow:hidden;background:#161616}
 .sv-pic > *{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){.sv-pic > img[src*="automation"]{object-fit:contain;background:#262626}.sv-pic > img[src*="dashboard"]{object-fit:contain;background:#141211}}
@@ -1251,7 +1217,7 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
   .sv-card{--pad:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:min(560px,calc(100svh - 150px));border-radius:22px}
   .sv-b{padding:20px 12px 14px}
   .sv-bar{height:34px;border-radius:20px 20px 0 0}
-  .sv-bar i{width:38px;height:26px}
+  .sv-bar i{width:12px;height:12px}
   .sv-b h3{margin-bottom:8px}
   .sv-b .sv-go{margin-top:16px}
 }
@@ -1283,7 +1249,6 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
   .reveal{opacity:1;transform:none}
   [data-split] .ch{opacity:1}
   .route .trail{stroke-dashoffset:0}
-  .ring-m{--p:var(--to)}
   .ic path{stroke-dashoffset:0!important}
   .head h2{--f:100%!important}
   .head h2,.head h2::after{animation:none}
@@ -1421,24 +1386,6 @@ html{overflow-x:clip}
 
 
 /* ===== Round 2 picks (js part 8d) ===== */
-/* Service cards: Mac-style window, 3px orange frame, traffic lights on the left (show their signs when you point at the card) */
-.sv-card{border-width:3px}
-.sv-bar{justify-content:flex-start;gap:8px;padding:0 16px}
-.sv-bar i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgb(0 0 0 / .25)}
-.sv-bar .sv-x{order:-1;background:#ff5f57}
-.sv-bar .sv-min{background:#febc2e}
-.sv-bar .sv-max{background:#28c840}
-.sv-bar i::before,.sv-bar i::after{border-color:rgb(0 0 0 / .55)!important;opacity:0;transition:opacity .2s}
-.sv-card:hover .sv-bar i::before,.sv-card:hover .sv-bar i::after{opacity:1}
-.sv-min::before{width:7px;border-top-width:1.4px}
-.sv-max::before,.sv-max::after{width:7px;height:0;border:0;border-top:1.4px solid;border-radius:0}
-.sv-max::after{rotate:90deg}
-.sv-x::before,.sv-x::after{width:8px;border-top-width:1.4px}
-.sv-card:hover .sv-min,.sv-bar i:hover{background:#febc2e}
-.sv-card:hover .sv-max,.sv-bar .sv-max:hover{background:#28c840}
-.sv-bar .sv-x:hover{background:#ff5f57}
-@media (max-width:900px){.sv-bar i{width:12px;height:12px}}
-
 /* N2: a red circle grows from the middle of the screen and fills the "My day job" section */
 .what::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 30%,#ff5a3c,var(--ac) 55%,#c92a17);clip-path:circle(var(--r,0px) at 50% var(--cy,50%));pointer-events:none}
 .what > *{position:relative;z-index:1}

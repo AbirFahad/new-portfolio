@@ -207,7 +207,7 @@ else {
   reveals.forEach(el => io.observe(el));
 }
 
-/* 7. Giant grey words slide sideways as you scroll (the ribbon moves by itself in CSS) */
+/* 7. Giant grey words slide sideways as you scroll (the ribbon follows your scroll speed, part 28a) */
 const ghosts = document.querySelectorAll('.slide');
 function slide() {
   if (calm) return;
@@ -530,7 +530,7 @@ function fillLines() {
 
 /* 14. Filter buttons (Skills tiles, Gallery photos): show only the chosen group */
 document.querySelectorAll('.filters').forEach(group => {
-  const items = document.querySelectorAll('.tile, .g-item, .bpost, .vd');
+  const items = document.querySelectorAll('.g-item, .bpost, .vd');
   group.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;

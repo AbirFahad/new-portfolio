@@ -2,9 +2,6 @@
 .impeccable/
 *.zip
 banner/
-node_modules/
-package.json
-package-lock.json
 components.json
 .mcp.json
 jsconfig.json
