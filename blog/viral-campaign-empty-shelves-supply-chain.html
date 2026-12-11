@@ -35,7 +35,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css?v=68">
-<link rel="stylesheet" href="css/morning-after.css?v=10">
+<link rel="stylesheet" href="css/morning-after.css?v=13">
 <!-- Facts about this post for search engines and AI answers -->
 <script type="application/ld+json">
 {
@@ -157,7 +157,7 @@
         <a class="ma-chip" href="/"><img src="images/headshot-240.webp" alt="" width="30" height="30"><b>Abdullah Al Fahad</b><small>Supply chain</small></a>
         <a class="ma-chip fr" href="https://fardinraafi.com/" target="_blank" rel="noopener"><img src="img/posts/fardin-raafi-240.webp" alt="" width="30" height="30"><b>Fardin Rahman Khan Raafi</b><small>Marketing</small></a>
       </div>
-      <p class="art-meta ma-meta reveal"><span><time datetime="2026-12-11">11 Dec 2026</time></span><span>6 min read</span><span>Marketing &times; Supply chain</span></p>
+      <p class="art-meta ma-meta reveal"><span><time datetime="2026-12-11">11 Dec 2026</time></span><span>6 min read</span><span>Marketing &times; Supply chain</span><button type="button" class="ma-snd" data-snd aria-pressed="true"><i aria-hidden="true"></i><span>Sound on</span></button></p>
     </div>
 
     <!-- The phone at 7 AM: alerts drop in one after another (js at the bottom adds .go) -->
@@ -248,10 +248,25 @@
     </figure>
 
     <h2 id="just-make-more">Why can&rsquo;t we &ldquo;just make more&rdquo;?</h2>
-<figure class="ma-shot reveal"><span class="ma-frame"><img src="img/posts/viral-chat.webp" alt="Team chat at 7 AM: marketing says the reel crossed 2M views, sales says 8,000 orders are waiting, supply chain says we bottle 500 a day, marketing asks can't we just make more" width="1200" height="750" loading="lazy" decoding="async"></span><figcaption>7:06 AM. The question every supply chain person has heard.</figcaption></figure>
+<!-- The 7 AM team chat, played as a live conversation when it comes into view -->
+    <figure class="ma-chat" data-chat>
+      <div class="ma-chat-win" role="img" aria-label="Team chat at 7 AM. Marketing: The reel crossed 2M views overnight. Sales: 8,000 online orders waiting, and the superstore wants 2,000 more by Friday. Supply chain: We bottle 500 a day. Marketing: Can't we just make more?">
+        <div class="ma-chat-top"><i class="ma-chat-av">B</i><div><b>Brewly team</b><small data-status>Marketing, Sales, Supply chain</small></div></div>
+        <div class="ma-chat-body">
+          <p class="ma-chat-day">Today</p>
+          <div class="ma-msg mk"><b>Marketing</b><p>The reel crossed 2M views overnight!!</p><time>6:58 AM</time></div>
+          <div class="ma-msg sl"><b>Sales</b><p>8,000 online orders waiting. And the superstore wants 2,000 more by Friday.</p><time>7:02 AM</time></div>
+          <div class="ma-msg out"><p>We bottle 500 a day.</p><time>7:05 AM <i class="ma-ticks"></i></time></div>
+          <div class="ma-msg mk"><b>Marketing</b><p>Can&rsquo;t we just make more?</p><time>7:06 AM</time></div>
+          <div class="ma-dots" data-dots><i></i><i></i><i></i></div>
+        </div>
+        <div class="ma-chat-input"><span data-draft>Message</span><i class="ma-send"></i></div>
+      </div>
+      <figcaption>7:06 AM. The question every supply chain person has heard. <button type="button" class="ma-chat-again" data-again hidden>Play the chat again</button></figcaption>
+    </figure>
     <p>Every time someone says this, I smile a little. In my day job in SCM, I see why it doesn&rsquo;t work almost every week.</p>
 
-    <div class="ma-walls">
+    <div class="ma-walls" data-sfx="stamp">
       <section class="ma-wall reveal" style="--w:0">
         <p class="ma-wall-k">MOQ</p>
         <p class="ma-wall-big"><s>150 kg</s> 300 kg</p>
@@ -319,33 +334,48 @@
     <p>I already do some version of each of these at work.</p>
     <ol class="ma-fx" data-fixes>
       <li style="--d:1">
-        <div class="ma-fx-t"><span class="ma-fx-n">01</span><h3>Put campaigns on the S&amp;OP table</h3><p>We already plan production and purchasing every month. Marketing&rsquo;s calendar belongs in that same meeting, a month before the push.</p></div>
+        <div class="ma-fx-stub" aria-hidden="true"><small>Fix</small><b>01</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div class="ma-fx-t"><h3>Put campaigns on the S&amp;OP table</h3><p>We already plan production and purchasing every month. Marketing&rsquo;s calendar belongs in that same meeting, a month before the push.</p></div>
         <div class="ma-fx-v" aria-hidden="true"><p class="ma-v-h">S&amp;OP &middot; next month</p>
           <div class="ma-v1"><span>Production</span><i style="--w:70%"></i><span>Purchasing</span><i style="--w:55%"></i><span class="new">Reel campaign</span><i class="new" style="--w:85%"></i></div>
           <p class="ma-v-tag">Added 30 days early</p></div>
       </li>
       <li style="--d:2">
-        <div class="ma-fx-t"><span class="ma-fx-n">02</span><h3>Turn the forecast into materials early</h3><p>Forecast, store check, purchase request, order. If the campaign isn&rsquo;t in the forecast, none of it starts.</p></div>
+        <div class="ma-fx-stub" aria-hidden="true"><small>Fix</small><b>02</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div class="ma-fx-t"><h3>Turn the forecast into materials early</h3><p>Forecast, store check, purchase request, order. If the campaign isn&rsquo;t in the forecast, none of it starts.</p></div>
         <div class="ma-fx-v" aria-hidden="true"><p class="ma-v-h">One chain, four steps</p>
           <ol class="ma-v2"><li>Forecast</li><li>Store check</li><li>Purchase request</li><li>Order placed</li></ol></div>
       </li>
       <li style="--d:3">
-        <div class="ma-fx-t"><span class="ma-fx-n">03</span><h3>Check MOQ and lead time first</h3><p>If the bottles take three weeks to arrive, don&rsquo;t promise delivery next week.</p></div>
+        <div class="ma-fx-stub" aria-hidden="true"><small>Fix</small><b>03</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div class="ma-fx-t"><h3>Check MOQ and lead time first</h3><p>If the bottles take three weeks to arrive, don&rsquo;t promise delivery next week.</p></div>
         <div class="ma-fx-v" aria-hidden="true"><p class="ma-v-h">Before you promise a date</p>
           <div class="ma-v3"><div class="wk"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div><div class="lead"><i></i><em>Bottles arrive</em></div><div class="ma-v3p"><b>Deliver</b></div></div></div>
       </li>
       <li style="--d:4">
-        <div class="ma-fx-t"><span class="ma-fx-n">04</span><h3>Keep a plan B supplier</h3><p>With one supplier, one delay stops the launch. A second one you&rsquo;ve already tested can step in.</p></div>
+        <div class="ma-fx-stub" aria-hidden="true"><small>Fix</small><b>04</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div class="ma-fx-t"><h3>Keep a plan B supplier</h3><p>With one supplier, one delay stops the launch. A second one you&rsquo;ve already tested can step in.</p></div>
         <div class="ma-fx-v" aria-hidden="true"><p class="ma-v-h">Caramel syrup</p>
           <div class="ma-v4"><div class="a"><b>Supplier A</b><span>Delayed 3 weeks</span></div><div class="b"><b>Supplier B</b><span>Ships Monday</span></div></div></div>
       </li>
       <li style="--d:5">
-        <div class="ma-fx-t"><span class="ma-fx-n">05</span><h3>Sell only what you can deliver</h3><p>Pre-orders with dates, weekly drops, and the boost pauses when stock falls below a set line.</p></div>
+        <div class="ma-fx-stub" aria-hidden="true"><small>Fix</small><b>05</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div class="ma-fx-t"><h3>Sell only what you can deliver</h3><p>Pre-orders with dates, weekly drops, and the boost pauses when stock falls below a set line.</p></div>
         <div class="ma-fx-v" aria-hidden="true"><p class="ma-v-h">Stock left</p>
           <div class="ma-v5"><div class="bar"><i></i><u></u></div><p class="boost"><span class="on">Boost: on</span><span class="off">Boost: paused</span></p><p class="pre">Pre-orders open &middot; Batch 2 on Friday</p></div></div>
       </li>
     </ol>
-<figure class="ma-shot reveal"><span class="ma-frame"><img src="img/posts/viral-sop.webp" alt="A monthly S&OP sheet for Brewly with a new reel campaign row, bottling capacity doubled for two weeks, bottles and caramel syrup ordered in week 1, and a gap of 1,100 bottles in week 2 handled with pre-orders" width="1200" height="750" loading="lazy" decoding="async"></span><figcaption>What fix 1 looks like: the reel is a row in the S&amp;OP sheet, a month early.</figcaption></figure>
+<figure class="ma-sop" data-sop>
+      <div class="ma-sop-sheet" role="table" aria-label="Brewly S&amp;OP for next month. Base forecast 2,100 bottles a week. Reel campaign adds 6,000 in week 2, 3,000 in week 3, 1,000 in week 4. Bottling capacity doubles to 7,000 in weeks 2 and 3. Bottles and caps: PR raised week 1, arrive week 2. Caramel syrup: PO placed week 1, in stock week 2. Gap after plan: minus 1,100 in week 2, handled with pre-orders.">
+        <div class="ma-sop-top" aria-hidden="true"><b>Brewly S&amp;OP: next month</b><span>Monthly meeting with Marketing, Sales and Supply chain</span></div>
+        <div class="ma-sop-grid" aria-hidden="true">
+          <div class="r hd"><span>Line</span><span class="n">Normal</span><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+          <div class="r"><span>Base forecast (bottles)</span><span class="n mu">2,100</span><span>2,100</span><span>2,100</span><span>2,100</span><span>2,100</span></div>
+          <div class="r reel"><span>+ Reel campaign</span><span class="n">&ndash;</span><span>&ndash;</span><span data-c>+6,000</span><span data-c>+3,000</span><span data-c>+1,000</span></div>
+          <div class="r cap"><span>Bottling capacity</span><span class="n mu">3,500</span><span>3,500</span><span data-up>7,000</span><span data-up>7,000</span><span>3,500</span></div>
+          <div class="r mat"><span>Bottles + caps (lead time 3 wks)</span><span class="n mu">&ndash;</span><span data-w>PR raised</span><span data-w>Arrives</span><span class="mu">&ndash;</span><span class="mu">&ndash;</span></div>
+          <div class="r mat"><span>Caramel syrup (MOQ 300 kg)</span><span class="n mu">&ndash;</span><span data-w>PO placed</span><span data-w>In stock</span><span class="mu">&ndash;</span><span class="mu">&ndash;</span></div>
+          <div class="r gap"><span>Gap after plan</span><span class="n">&ndash;</span><span>0</span><span class="hole">&minus;1,100<svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M88 9C70 1 22 2 9 14S6 44 40 46s58-4 55-22C93 13 78 6 62 6"/></svg></span><span>0</span><span>0</span></div>
+        </div>
+      </div>
+      <p class="ma-sop-note" aria-hidden="true"><b>Gap in week 2? Open pre-orders with a date.</b>Decided in the room, not the morning after.</p>
+      <figcaption>What fix 1 looks like: the reel is a row in the S&amp;OP sheet, a month early.</figcaption>
+    </figure>
     <p>This is the kind of planning I do every month. If you want to see how I build those reports and plans, it&rsquo;s on my <a href="experience">experience page</a>.</p>
 
     <h2 id="lesson">What&rsquo;s the lesson?</h2>
@@ -378,13 +408,7 @@
       <div class="art-author reveal">
         <img src="images/headshot-240.webp" alt="Abdullah Al Fahad" width="64" height="64" loading="lazy" decoding="async">
         <div><small>Written by</small><b>Abdullah Al Fahad</b>
-          <p>Supply Chain Executive at Rani Food Industries, promoted from Management Trainee in October 2026. BBA from BUBT, PG Diploma in Supply Chain Management from ISCEA.</p>
-          <ul class="ma-wins">
-            <li><b>330+</b> SKUs demand planned</li>
-            <li><b>1 Cr+</b> BDT purchased for promotion</li>
-            <li><b>50+</b> flavours &amp; seasonings imported</li>
-            <li><b>15&rarr;43%</b> hub QR scan rate at Pathao</li>
-          </ul>
+          <p>Supply Chain Executive at Rani Food Industries. He plans materials for <b>330+ SKUs</b>, has bought <b>1 Cr+ BDT</b> of promotion stock and imported <b>50+ flavours and seasonings</b>. At Pathao he took the hub QR scan rate from <b>15% to 43%</b>.</p>
           <span class="art-links"><a href="experience">R&eacute;sum&eacute;</a><a href="projects">Projects</a><a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener">LinkedIn</a></span>
         </div>
       </div>
@@ -463,6 +487,125 @@
    the 12-day run reacts to the plan buttons; Fardin's shared widgets get headings in this page's words (they are built by his script just before DOMContentLoaded) */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Sound effects, made in the browser (no audio files). Each one plays once per visit,
+     only after the reader has tapped, clicked or pressed a key (browsers block sound before that),
+     and never when the reader has turned sound off with the button under the title. */
+  const sfx = (() => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const btn = document.querySelector('[data-snd]');
+    let on = localStorage.getItem('ma-snd') !== 'off', ctx = null, out = null, noise = null;
+    const showBtn = () => { if (!btn) return; btn.setAttribute('aria-pressed', on); btn.lastElementChild.textContent = on ? 'Sound on' : 'Sound off'; };
+    showBtn();
+    if (!AC) { if (btn) btn.hidden = true; return { ready: () => false, play() {}, watch() {} }; }
+    const ready = () => on && ctx && ctx.state === 'running';
+    const init = () => {
+      if (!ctx) {
+        ctx = new AC(); out = ctx.createGain(); out.gain.value = .55; out.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      return ctx.state === 'running' ? Promise.resolve() : ctx.resume();
+    };
+    // building blocks
+    const env = (t, a, peak, dec) => { const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); g.connect(out); return g; };
+    const tone = (t, type, f1, f2, peak, dec) => { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f1, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dec); o.connect(env(t, .005, peak, dec)); o.start(t); o.stop(t + dec + .05); return o; };
+    const hiss = (t, kind, f, q, peak, dec, f2) => { const n = ctx.createBufferSource(); n.buffer = noise; const b = ctx.createBiquadFilter(); b.type = kind; b.frequency.setValueAtTime(f, t); if (f2) b.frequency.exponentialRampToValueAtTime(f2, t + dec); b.Q.value = q; n.connect(b); b.connect(env(t, .003, peak, dec)); n.start(t, Math.random() * .5); n.stop(t + dec + .05); };
+    const S = {
+      // rubber stamp: a thud on the desk, the paper slap, a small wooden clack
+      stamp(t) { tone(t, 'sine', 150, 42, .9, .22); hiss(t, 'lowpass', 1400, .7, .55, .09); hiss(t + .004, 'highpass', 3200, .8, .18, .03); },
+      // one customer: happy ding-ding, then a flat "hmm", then an angry double buzz
+      mood(t, st) {
+        if (st === 0) { tone(t, 'triangle', 784, 0, .35, .18); tone(t + .12, 'triangle', 1175, 0, .32, .3); }
+        else if (st === 1) { tone(t, 'triangle', 494, 0, .3, .2); tone(t + .16, 'triangle', 440, 0, .28, .32); }
+        else { for (const k of [0, .2]) { const o = tone(t + k, 'sawtooth', 98, 0, .22, .16); const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; o.disconnect(); o.connect(lp); lp.connect(env(t + k, .01, .5, .16)); } }
+      },
+      // one key press on a phone keyboard, and a message landing (lower for others, a soft whoosh for your own)
+      key(t) { hiss(t, 'bandpass', 2600 + Math.random() * 1600, 2.5, .16 + Math.random() * .06, .022); },
+      pop(t, mine) { if (mine) { hiss(t, 'bandpass', 900, 1.5, .22, .16, 3200); tone(t + .04, 'sine', 1200, 1700, .12, .08); } else { tone(t, 'sine', 620, 980, .26, .1); tone(t + .07, 'sine', 980, 0, .1, .12); } },
+      // phone notification: a short glass ping; the first one also buzzes on the table
+      ping(t, buzz) { tone(t, 'sine', 1568, 0, .2, .22); tone(t + .08, 'sine', 2093, 0, .14, .28); if (buzz) { const o = tone(t, 'sawtooth', 160, 0, .0001, .5), lp = ctx.createBiquadFilter(), am = ctx.createGain(), lfo = ctx.createOscillator(); lp.type = 'lowpass'; lp.frequency.value = 400; o.disconnect(); o.connect(lp); lp.connect(am); am.connect(env(t, .02, .5, .45)); am.gain.value = 0; lfo.frequency.value = 28; const d = ctx.createGain(); d.gain.value = 1; lfo.connect(d); d.connect(am.gain); lfo.start(t); lfo.stop(t + .55); } },
+      // liquid pouring into a tank, rising as it fills; then a warning beep when it runs over
+      pour(t, dur) { hiss(t, 'bandpass', 380, 3, .3, dur, 1500); for (let k = 0; k < dur; k += .11 + Math.random() * .1) tone(t + k, 'sine', 300 + k * 500 + Math.random() * 120, 0, .06, .05); },
+      alarm(t) { for (const k of [0, .17]) tone(t + k, 'square', 880, 0, .07, .12); },
+      // one calendar square filling: a tiny tick, higher for each day of hype
+      tick(t, row) { tone(t, 'triangle', 900 + row * 260, 0, .07, .03); },
+      // a ticket tearing off the roll, and a pen ticking the box
+      tear(t) { hiss(t, 'bandpass', 1800, 1.4, .22, .55, 5200); for (let k = .05; k < .55; k += .045) hiss(t + k, 'highpass', 3500, 1, .05 + Math.random() * .05, .015); },
+      check(t) { hiss(t, 'bandpass', 3000, 2, .18, .06, 4500); hiss(t + .09, 'bandpass', 3800, 2, .2, .1, 2400); },
+      // the S&OP sheet: paper on the table, a pen writing, a warning on the gap, a sticky note pressed on
+      write(t) { for (let k = 0; k < .32; k += .05) hiss(t + k, 'bandpass', 2600 + Math.random() * 1500, 3, .09, .04); },
+      slap(t) { hiss(t, 'lowpass', 1200, .7, .45, .12); tone(t, 'sine', 220, 90, .3, .12); },
+      // the S&OP sheet: paper slides onto the table, a pen ticks the new row
+      paper(t) { hiss(t, 'bandpass', 700, 1.2, .35, .38, 2600); for (let i = 0; i < 3; i++) hiss(t + .5 + i * .09, 'highpass', 2400, 1, .12, .07); tone(t + .82, 'triangle', 1500, 1300, .14, .06); }
+    };
+    // a section runs its animation the first time it is on screen; its sound plays in that same moment
+    // if sound is allowed by then, and is never saved up for later
+    // things that come into view together take turns, half a second apart
+    let slot = 0;
+    const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach(e => {
+      io.unobserve(e.target); const fn = jobs.get(e.target); jobs.delete(e.target);
+      const now = performance.now() / 1000, d = Math.max(0, slot + .5 - now); slot = now + d;
+      fn(ready() ? ctx.currentTime + .03 + d : null, d);
+    }), { threshold: .5 });
+    const jobs = new Map();
+    const watch = (el, fn) => { if (!el) return; if (!io) return fn(null); jobs.set(el, fn); io.observe(el); };
+    const unlock = () => { if (on) init().catch(() => {}); };
+    ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, unlock, { passive: true }));
+    if (btn) btn.addEventListener('click', () => { on = !on; localStorage.setItem('ma-snd', on ? 'on' : 'off'); showBtn(); if (on) unlock(); });
+    return { ready, watch, play: (k, ...a) => { if (ready()) S[k](ctx.currentTime + .03, ...a); }, S };
+  })();
+  // rubber stamps on the four "just make more" papers: each stamp lands as its paper comes into view
+  const walls = document.querySelector('[data-sfx="stamp"]');
+  if (walls && !calm) {
+    walls.classList.add('js');
+    walls.querySelectorAll('.ma-wall').forEach(w => sfx.watch(w, (t, d) => { setTimeout(() => w.classList.add('stamped'), (d || 0) * 1000); if (t) sfx.S.stamp(t + .42); }));
+  }
+  // a sound at a set moment after an animation starts (only if sound is allowed at that moment)
+  const later = (ms, k, ...a) => setTimeout(() => sfx.play(k, ...a), ms);
+
+  /* The S&OP sheet: the reel row slides in, capacity doubles, materials get ordered, the gap turns red, a note fixes it */
+  const sop = document.querySelector('[data-sop]');
+  if (sop && !calm && 'IntersectionObserver' in window) {
+    sop.classList.add('js');
+    sfx.watch(sop, () => {
+      sop.classList.add('go'); sfx.play('paper');
+      later(1300, 'write'); later(2200, 'write'); later(2900, 'write'); later(3200, 'write');
+      later(3900, 'alarm'); later(4500, 'write'); later(5300, 'slap');
+    });
+  }
+
+  /* The team chat: people type, messages land, each with its sound at the same moment */
+  const chat = document.querySelector('[data-chat]');
+  if (chat) {
+    const msgs = chat.querySelectorAll('.ma-msg'), dots = chat.querySelector('[data-dots]'), status = chat.querySelector('[data-status]'),
+      draft = chat.querySelector('[data-draft]'), again = chat.querySelector('[data-again]'), crew = status.textContent;
+    let timers = [];
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const typing = (who, from, ms, left) => {
+      at(from, () => { status.textContent = who + ' is typing\u2026'; dots.classList.add('on'); });
+      for (let k = from + 60; k < from + ms; k += 90 + Math.random() * 80) at(k, () => sfx.play('key'));
+      at(from + ms, () => { dots.classList.remove('on'); status.textContent = crew; });
+    };
+    const land = (n, ms, mine) => at(ms, () => { msgs[n].classList.add('show'); sfx.play('pop', mine); });
+    const run = () => {
+      timers.forEach(clearTimeout); timers = []; again.hidden = true;
+      msgs.forEach(m => m.classList.remove('show', 'read')); draft.textContent = 'Message'; draft.classList.remove('live', 'caret');
+      typing('Marketing', 300, 900); land(0, 1200);
+      typing('Sales', 2000, 1300); land(1, 3300);
+      const line = 'We bottle 500 a day.';
+      at(4100, () => draft.classList.add('live'));
+      [...line].forEach((_, k) => at(4100 + k * 65, () => { draft.textContent = line.slice(0, k + 1); sfx.play('key'); }));
+      const sent = 4100 + line.length * 65 + 250;
+      at(sent, () => { draft.textContent = 'Message'; draft.classList.remove('live'); });
+      land(2, sent, true); at(sent + 900, () => msgs[2].classList.add('read'));
+      typing('Marketing', sent + 1100, 900); land(3, sent + 2000);
+      at(sent + 2700, () => { status.textContent = 'Supply chain is typing\u2026'; draft.textContent = ''; draft.classList.add('live', 'caret'); again.hidden = false; });
+    };
+    if (calm || !('IntersectionObserver' in window)) msgs.forEach(m => m.classList.add('show', 'read'));
+    else { chat.classList.add('js'); sfx.watch(chat, run); }
+    again.addEventListener('click', run);
+  }
   const phone = document.querySelector('.ma-phone'), cal = document.querySelector('.ma-cal');
   if (!calm && 'IntersectionObserver' in window) {
     const seen = document.documentElement.classList.contains('seen');
@@ -470,7 +613,11 @@
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
-      setTimeout(() => e.target.classList.replace('wait', 'go'), e.target === phone && !seen ? 2300 : 200);
+      setTimeout(() => {
+        e.target.classList.replace('wait', 'go');
+        if (e.target === phone) [0, 1, 2, 3].forEach(n => later(n * 550 + 120, 'ping', n === 0));
+        else for (let k = 0; k < 48; k++) later(k * 30, 'tick', Math.floor(k / 16));
+      }, e.target === phone && !seen ? 2300 : 200);
     }), { threshold: .35 });
     [phone, cal].forEach(el => io.observe(el));
   }
@@ -479,16 +626,20 @@
   if (!calm && 'IntersectionObserver' in window) {
     once.forEach(el => el.classList.add('ma-off'));
     const io2 = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return; io2.unobserve(e.target); e.target.classList.replace('ma-off', 'ma-on');
-    }), { threshold: .3, rootMargin: '0px 0px -8% 0px' });
-    once.forEach(el => io2.observe(el));
+      if (!e.isIntersecting) return; io2.unobserve(e.target);
+      const el = e.target.closest('.ma-fx > li') || e.target; el.classList.replace('ma-off', 'ma-on');
+      if (el.matches('.ma-fx > li')) { sfx.play('tear'); later(2300, 'check'); }
+      if (el.matches('[data-tank]')) { later(500, 'pour', 1.4); later(2000, 'alarm'); }
+    }), { threshold: 0, rootMargin: '0px 0px -22% 0px' });
+    // a fix ticket is clipped to its stub until it unrolls, so watch the stub
+    once.forEach(el => io2.observe(el.querySelector(':scope > .ma-fx-stub') || el));
   }
   /* One customer losing patience: day 1 to 10 plays while the box is on screen; tapping a day jumps there */
   const mood = document.querySelector('[data-mood]');
   if (mood) {
     const ST = [['\u{1F60D}', 'I need this!!', 5], ['\u{1F928}', 'Where\u2019s my order? It\u2019s been 4 days.', 3], ['\u{1F621}', 'scam page. 1 star.', 1]];
     const $ = k => mood.querySelector('[data-' + k + ']');
-    let day = 1, stage = -1, timer = 0, auto = !calm;
+    let day = 1, stage = -1, timer = 0, auto = !calm; const heard = new Set();
     const paint = d => {
       day = d; const st = d >= 10 ? 2 : d >= 4 ? 1 : 0, f = (d - 1) / 9;
       mood.style.setProperty('--f', f); $('day').textContent = Math.floor(d); $('pl').textContent = Math.floor(d) > 1 ? 's' : '';
@@ -497,6 +648,7 @@
         $('face').textContent = ST[st][0]; $('msg').textContent = ST[st][1];
         $('stars').innerHTML = '\u2605'.repeat(ST[st][2]) + '<s>' + '\u2605'.repeat(5 - ST[st][2]) + '</s>';
         mood.classList.remove('bump'); void mood.offsetWidth; mood.classList.add('bump');
+        if (sfx.ready() && !heard.has(st) && heard.size === st) { heard.add(st); sfx.play('mood', st); }
         mood.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === st));
       }
     };
@@ -508,7 +660,7 @@
       }, 70);
     };
     mood.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
-      auto = false; clearInterval(timer); clearTimeout(timer); paint([1, 4, 10][+b.dataset.s]);
+      auto = false; clearInterval(timer); clearTimeout(timer); paint([1, 4, 10][+b.dataset.s]); sfx.play('mood', +b.dataset.s);
     }));
     paint(calm ? 10 : 1);
     if (!calm && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => {
