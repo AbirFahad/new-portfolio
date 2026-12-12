@@ -1507,9 +1507,10 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
   transition:background .3s,color .3s,border-color .3s,transform .35s cubic-bezier(.2,.9,.3,1.4)}
 .wl-chip:hover,.wl-chip:focus-visible{background:var(--tx);color:var(--bg);border-color:var(--tx);transform:translateY(-2px);outline:none}
 .wl-chip[aria-pressed="true"]{background:var(--ac-btn);border-color:var(--ac-btn);color:#fff}
-@media (max-width:1023px){.wl-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"big big" "stat stat" "sch lead" "vol pro"}}
+@media (max-width:1023px){.wl-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;grid-template-areas:"big big" "stat stat" "sch lead" "vol pro"}}
 @media (max-width:639px){
   .wl-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"big" "stat" "pro" "sch" "lead" "vol"}
+  .wl-card{padding:22px 22px 74px;min-height:0}
   .wl-stats{grid-template-columns:1fr 1fr}
   .wl-stat:nth-child(3){border-left:0}
   .wl-stat:nth-child(n+3){border-top:1px solid var(--ln)}
@@ -1521,3 +1522,34 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
   .wl-card.is-wet .wl-tank{display:none}
   .wl-card.is-wet .wl-go{background:var(--accent)}
 }
+
+/* ---------- Service cards: red / dark / light rotation ---------- */
+.sv-item:nth-child(4n+1) .sv-card,.sv-item:nth-child(4n) .sv-card{--frame:#1a1a1a;background:linear-gradient(160deg,#f2553e,var(--ac) 55%,#c92d1b);color:#fff;box-shadow:0 -8px 30px rgb(0 0 0 / .35),0 0 40px -12px rgb(240 68 47 / .6)}
+.sv-item:nth-child(4n+1) .sv-bar i,.sv-item:nth-child(4n) .sv-bar i{color:rgb(255 255 255 / .75)}
+.sv-item:nth-child(4n+1) .sv-b p,.sv-item:nth-child(4n) .sv-b p{color:rgb(255 255 255 / .86)}
+.sv-item:nth-child(4n+1) .sv-see,.sv-item:nth-child(4n) .sv-see{color:#fff}
+.sv-item:nth-child(4n+1) .sv-go .btn,.sv-item:nth-child(4n) .sv-go .btn{background:#141414;color:#fff}
+.sv-item:nth-child(4n+2) .sv-card{--frame:#ff6b35;background:#1a1a1a;color:#f5f5f5}
+.sv-item:nth-child(4n+2) .sv-b p{color:#a3a3a3}
+.sv-item:nth-child(4n+3) .sv-card{--frame:#ff6b35;background:#f5f5f5;color:#111}
+.sv-item:nth-child(4n+3) .sv-b p{color:#555}
+.sv-item:nth-child(4n+3) .sv-see{color:#111}
+
+/* Phones: hide the hero intro line */
+@media (max-width:639px){.hero-text .intro{display:none}}
+
+/* Last service card: white frame */
+.sv-item:nth-child(4n) .sv-card{--frame:#fff;border-color:#fff}
+.sv-item:nth-child(4n) .sv-bar i{color:rgb(26 12 4 / .72)}
+
+/* Footer pills: hover lift, glow, live dot ping, clock hand turn */
+.ft-pill{position:relative;cursor:default;transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s,background .3s}
+.ft-pill:hover{transform:translateY(-3px) scale(1.03);border-color:rgb(255 179 64 / .55);box-shadow:0 8px 22px -10px rgb(240 68 47 / .55)}
+.ft-pill:first-child:hover{border-color:rgb(34 197 94 / .6);box-shadow:0 8px 22px -10px rgb(34 197 94 / .55)}
+.ft-live{position:relative}
+.ft-live::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;opacity:0}
+.ft-pill:hover .ft-live::after{animation:ft-ping 1.1s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ft-ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+.ft-pill .ic{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.ft-pill:hover .ic{transform:rotate(360deg)}
+@media (prefers-reduced-motion:reduce){.ft-pill,.ft-pill .ic{transition:none}.ft-pill:hover{transform:none}.ft-pill:hover .ft-live::after{animation:none}}
