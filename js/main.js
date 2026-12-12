@@ -957,80 +957,181 @@ if (stack) {
   if (vid && !calm && !navigator.connection?.saveData) new IntersectionObserver(es => { es[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe(vid);
 }
 
-/* 26. Wins: the flip board. Each tile runs through a few random letters before it lands, left to right.
-   It moves on by itself; waits while you point at it, tab into it, or it's off screen. The bottom row of tiles shows how far along it is */
-const fb = $('fb');
-if (fb) {
-  const COLS = 16, ROWS = 5, ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  const picks = [...fb.querySelectorAll('.fb-list button')], play = $('fb-play');
-  const tiles = Array.from({ length: COLS * ROWS }, () => { const t = document.createElement('i'); t.append(document.createElement('b')); $('fb-grid').append(t); return t; });
-  let at = 0, seen = false, over = false, auto = !calm, timer, run = 0;
-  function fbTick() { clearTimeout(timer); if (auto && seen && !over && !document.hidden) timer = setTimeout(() => fbShow(at + 1), 3500); }
-  function fbFlip(t, ch, left, mine, done) {
-    if (mine !== run) return;   // a newer line was picked
-    const b = t.firstChild, end = left <= 0;
-    b.textContent = end ? ch : ABC[Math.random() * ABC.length | 0];
-    if (end) done();
-    b.animate([{ transform: 'rotateX(75deg)' }, { transform: 'none' }], { duration: 75 });
-    if (!end) setTimeout(() => fbFlip(t, ch, left - 1, mine, done), 75);
-  }
-  function fbShow(k) {
-    at = (k + picks.length) % picks.length;
-    const mine = ++run, d = picks[at].dataset, white = d.a.split('|'), yellow = d.b.split('|'), lines = [...white, ...yellow], top = (ROWS - 1 - lines.length) >> 1;  // top: centres short messages
-    picks.forEach((p, n) => p.setAttribute('aria-pressed', n === at));
-    tiles.forEach((t, n) => {
-      const x = n % COLS, y = n / COLS | 0;
-      if (y === ROWS - 1) {   // progress: red on the left to yellow on the right
-        t.style.transition = calm ? '' : 'background .3s ' + x * 25 + 'ms';
-        t.style.background = x < (at + 1) / picks.length * COLS ? 'color-mix(in srgb,#ffb340 ' + x / 15 * 100 + '%,#e23a26)' : '';
-        return;
-      }
-      const ch = ((lines[y - top] || '')[x] || '').trim(), y1 = y - top >= white.length;
-      const paint = () => t.classList.toggle('y', y1);
-      if (calm) { t.firstChild.textContent = ch; paint(); }
-      else if (ch || t.firstChild.textContent) setTimeout(() => fbFlip(t, ch, 3 + Math.random() * 5 | 0, mine, paint), x * 28 + y * 60);
-    });
-    fbTick();
-  }
-  picks.forEach((p, n) => { p.onclick = () => { if (n !== at) fbShow(n); }; });
-  // the mouse (or a finger) brushing over the board: the tiles it passes flip and flash red to yellow. Pointing at a name shows it
-  if (!calm) {
-    const brushed = new Map();
-    const brush = e => {
-      const t = e.target.closest && e.target.closest('.fb-grid i'), n = tiles.indexOf(t);
-      if (n < 0 || n === brush.n) return;
-      brush.n = n;
-      tiles.forEach((x, m) => {
-        const far = Math.hypot(m % COLS - n % COLS, (m / COLS | 0) - (n / COLS | 0));
-        if (far > 1.5 || m >= COLS * (ROWS - 1) || performance.now() - (brushed.get(x) || -999) < 650) return;
-        brushed.set(x, performance.now());
-        const hue = `color-mix(in srgb,#ffb340 ${m % COLS / 15 * 100}%,#e23a26)`, delay = far * 70;
-        x.animate([{ boxShadow: 'inset 0 0 0 60px ' + hue }, { boxShadow: 'inset 0 0 0 60px transparent' }], { duration: far ? 420 : 620, delay, easing: 'ease-in' });
-        x.firstChild.animate([{ transform: 'rotateX(0)', color: '#1c120a' }, { transform: 'rotateX(90deg)', offset: .35, color: '#1c120a' }, { transform: 'rotateX(-90deg)', offset: .351 }, { transform: 'rotateX(0)' }], { duration: 380, delay, easing: 'ease-out' });
-      });
+/* 26. Wins: liquid window cards.
+   Scroll: each orange card starts as an empty dark tank and fills with orange as it rises into view
+   (wave on top, bubbles inside, the surface sloshes with scroll speed). Once full it stays full.
+   Hover: white pours in from where the mouse enters and drains out where it leaves; a dark drop trails the
+   mouse and merges with the dark disc under the arrow. The card leans toward the mouse and springs back.
+   The middle card counts up the numbers and filters the others */
+const wl = $('wl');
+if (wl) {
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const mk = (cls, parent) => { const d = document.createElement('div'); d.className = cls; parent.append(d); return d; };
+  const fine = !phone && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cells = [...wl.querySelectorAll('.wl-cell')];
+
+  // count-up
+  const nums = [...wl.querySelectorAll('.wl-num')];
+  const fmt = (n, v) => v.toFixed(+n.dataset.decimals || 0) + (n.dataset.suffix || '');
+  const countUp = () => nums.forEach((n, i) => {
+    const to = +n.dataset.to, t0 = performance.now() + i * 120;
+    const step = now => { const t = clamp((now - t0) / 1500); n.textContent = fmt(n, to * (1 - Math.pow(1 - t, 4))); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+
+  // scroll: the tanks fill
+  const tanks = [...wl.querySelectorAll('.wl-card.liquid')].map(card => {
+    const tank = mk('wl-tank', card); card.prepend(tank);
+    const liquid = mk('wl-liquid', tank);
+    mk('wl-wave back', liquid); mk('wl-wave', liquid);
+    for (let i = 0; i < 5; i++) {
+      const b = mk('wl-bub', liquid), size = 5 + Math.random() * 7;
+      b.style.cssText = `width:${size}px;height:${size}px;left:${12 + Math.random() * 76}%;--t:${2 + Math.random() * 1.6}s;--dl:${-Math.random() * 3}s`;
+    }
+    return { card, cell: card.closest('.wl-cell'), full: false };
+  });
+  const statCell = wl.querySelector('.g-stat');
+  let counted = false;
+  const startCount = () => { if (counted) return; counted = true; wl.classList.add('is-done'); countUp(); };
+
+  if (calm) {
+    wl.classList.add('is-done');
+    tanks.forEach(t => { t.full = true; t.card.classList.add('is-full'); t.card.style.setProperty('--fill', 1); });
+    nums.forEach(n => n.textContent = fmt(n, +n.dataset.to));
+  } else {
+    tanks.forEach(t => t.card.style.setProperty('--fill', 0));
+    let ticking = false, lastY = scrollY, lastT = performance.now(), slosh = 0, sloshV = 0, sloshTo = 0, sloshRaf = 0;
+    const allFull = () => tanks.every(t => t.full);
+    const sloshTick = () => {   // the surface tilts with scroll speed, then wobbles flat
+      sloshTo *= 0.9; sloshV += (sloshTo - slosh) * 0.12; sloshV *= 0.82; slosh += sloshV;
+      wl.style.setProperty('--slosh', slosh.toFixed(2) + 'deg');
+      const still = Math.abs(slosh) < 0.02 && Math.abs(sloshV) < 0.02 && Math.abs(sloshTo) < 0.02;
+      sloshRaf = still || allFull() ? 0 : requestAnimationFrame(sloshTick);
     };
-    $('fb-grid').addEventListener('pointermove', brush);
-    $('fb-grid').addEventListener('pointerdown', brush);
-    $('fb-grid').addEventListener('pointerleave', () => { brush.n = -1; });
-    let peek;
-    picks.forEach((p, n) => {
-      p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') peek = setTimeout(() => { if (n !== at) fbShow(n); }, 140); });
-      p.addEventListener('pointerleave', () => clearTimeout(peek));
-    });
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight, now = performance.now(), v = (scrollY - lastY) / Math.max(16, now - lastT);
+      lastY = scrollY; lastT = now;
+      if (!allFull()) { sloshTo = clamp(-v * 5, -7, 7); if (!sloshRaf) sloshRaf = requestAnimationFrame(sloshTick); }
+      tanks.forEach(t => {
+        if (t.full) return;
+        const raw = clamp((vh * 0.98 - t.cell.getBoundingClientRect().top) / (vh * 0.53));   // empty as it enters, full at 45% up the screen
+        t.card.style.setProperty('--fill', (raw < 1 ? raw * (2 - raw) * 0.97 : 1).toFixed(4));
+        t.cell.style.transform = `translateY(${((1 - easeOut(clamp(raw * 1.4))) * 50).toFixed(1)}px)`;
+        if (raw >= 1) { t.full = true; t.card.classList.add('is-full'); t.cell.style.transform = ''; }
+      });
+      const sr = statCell.getBoundingClientRect();
+      statCell.style.transform = counted ? '' : `translateY(${((1 - easeOut(clamp((vh * 0.98 - sr.top) / (vh * 0.4)))) * 50).toFixed(1)}px)`;
+      if (sr.top < vh * 0.6) startCount();
+      if (allFull() && counted) { removeEventListener('scroll', onWlScroll); removeEventListener('resize', onWlScroll); }
+    };
+    const onWlScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    update();
+    addEventListener('scroll', onWlScroll, { passive: true });
+    addEventListener('resize', onWlScroll);
   }
-  play.hidden = calm;
-  play.onclick = () => { auto = !auto; play.textContent = auto ? 'Pause' : 'Play'; fbTick(); };
-  const hold = v => { over = v; fbTick(); };
-  fb.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
-  fb.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
-  fb.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold(true); });
-  fb.addEventListener('focusout', () => { if (!fb.matches(':hover')) hold(false); });
-  document.addEventListener('visibilitychange', fbTick);
-  let first = true;
-  new IntersectionObserver(es => {
-    seen = es[es.length - 1].isIntersecting;
-    if (seen && first) { first = false; fbShow(0); } else fbTick();
-  }, { threshold: .3 }).observe(fb.querySelector('.fb-case'));
+
+  // hover: the white pour, the dark drop and the magnetic lean
+  const BASE = 100;   // px size of the main blob before scaling
+  wl.querySelectorAll('.wl-card.liquid').forEach(card => {
+    const flood = mk('wl-flood', card), ink = mk('wl-ink', card);
+    card.prepend(ink); card.prepend(flood);
+    const main = mk('wl-blob', flood);
+    main.style.width = main.style.height = BASE + 'px';
+    const trail = [0.2, 0.15, 0.11, 0.08].map((k, i) => {
+      const el = mk('wl-blob', flood), size = 74 - i * 13;
+      el.style.width = el.style.height = size + 'px';
+      return { el, k, size, x: 0, y: 0, s: 0 };
+    });
+    const drop = mk('wl-drop', ink); drop.style.width = drop.style.height = '30px';
+    const disc = mk('wl-disc', ink); disc.style.width = disc.style.height = '48px';
+    const go = card.querySelector('.wl-go'), cell = card.closest('.wl-cell');
+    const waves = [...card.querySelectorAll('.wl-label, .wl-title, .wl-sub, .wl-desc, .wl-list li, .wl-ic')];
+    waves.forEach(w => w.classList.add('wl-w'));
+    const S = { active: false, raf: 0, w: 0, h: 0, mouse: { x: 0, y: 0 }, exit: { x: 0, y: 0 }, m: { x: 0, y: 0, s: 0 }, d: { x: 0, y: 0, s: 0 }, disc: 0,
+      sp: { tx: [0, 0, 0], ty: [0, 0, 0], cx: [0, 0, 0], cy: [0, 0, 0], ax: [0, 0, 0], ay: [0, 0, 0] } };   // springs: [position, speed, target]
+    const local = e => { const r = card.getBoundingClientRect(); S.w = r.width; S.h = r.height; return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const cover = (x, y) => (Math.max(Math.hypot(x, y), Math.hypot(S.w - x, y), Math.hypot(x, S.h - y), Math.hypot(S.w - x, S.h - y)) * 2 + 60) / BASE;
+    // text flips as the white reaches it, and flips back in reverse as it drains
+    const ripple = (pt, draining) => {
+      const r = card.getBoundingClientRect();
+      const ds = waves.map(w => { const b = w.getBoundingClientRect(); return Math.hypot(b.left + b.width / 2 - r.left - pt.x, b.top + b.height / 2 - r.top - pt.y); });
+      const max = Math.max(...ds);
+      waves.forEach((w, i) => w.style.setProperty('--dly', calm ? '0ms' : Math.min(draining ? 220 : 420, draining ? (max - ds[i]) / 2.4 : ds[i] / 1.5).toFixed(0) + 'ms'));
+    };
+    let last = 0;
+    const tick = now => {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;   // same feel at any frame rate
+      const ease = (a, b, k) => calm ? b : a + (b - a) * (1 - Math.pow(1 - k, dt * 60));
+      const tgt = S.active ? S.mouse : S.exit;
+      S.m.x = ease(S.m.x, tgt.x, S.active ? 0.08 : 0.14);
+      S.m.y = ease(S.m.y, tgt.y, S.active ? 0.08 : 0.14);
+      S.m.s = ease(S.m.s, S.active ? cover(S.m.x, S.m.y) : 0, S.active ? 0.13 : 0.12);
+      main.style.transform = `translate3d(${S.m.x - BASE / 2}px,${S.m.y - BASE / 2}px,0) scale(${S.m.s.toFixed(3)})`;
+      let lead = S.active ? S.mouse : S.m;   // droplets chase each other: a stretchy liquid tail
+      trail.forEach(t => {
+        t.x = ease(t.x, lead.x, t.k); t.y = ease(t.y, lead.y, t.k); t.s = ease(t.s, S.active ? 1 : 0, S.active ? 0.12 : 0.2);
+        t.el.style.transform = `translate3d(${t.x - t.size / 2}px,${t.y - t.size / 2}px,0) scale(${t.s.toFixed(3)})`;
+        lead = t;
+      });
+      S.d.x = ease(S.d.x, S.mouse.x, 0.2); S.d.y = ease(S.d.y, S.mouse.y, 0.2);
+      const gx = go.offsetLeft + go.offsetWidth / 2 + S.sp.ax[0], gy = go.offsetTop + go.offsetHeight / 2 + S.sp.ay[0];
+      const near = clamp(1 - Math.hypot(S.d.x - gx, S.d.y - gy) / 160);
+      S.d.s = ease(S.d.s, S.active ? 0.8 + near * 0.5 : 0, 0.15);
+      drop.style.transform = `translate3d(${S.d.x - 15}px,${S.d.y - 15}px,0) scale(${S.d.s.toFixed(3)})`;
+      S.disc = ease(S.disc, S.active ? 1 + near * 0.12 : 0, 0.14);
+      disc.style.transform = `translate3d(${gx - 24}px,${gy - 24}px,0) scale(${S.disc.toFixed(3)})`;
+      let moving = false;
+      const steps = Math.max(1, Math.round(dt * 60));
+      for (const k in S.sp) {
+        const c = S.sp[k];
+        for (let n = 0; n < steps; n++) { c[1] += (c[2] - c[0]) * 0.09; c[1] *= 0.8; c[0] += c[1]; }
+        if (Math.abs(c[2] - c[0]) > 0.02 || Math.abs(c[1]) > 0.02) moving = true;
+        card.style.setProperty('--' + k, c[0].toFixed(2) + 'px');
+      }
+      card.style.setProperty('--rot', clamp(S.sp.tx[1] * 0.6, -3, 3).toFixed(2) + 'deg');   // a little jelly tilt from sideways speed
+      const settled = !S.active && S.m.s < 0.01 && S.d.s < 0.01 && S.disc < 0.01 && trail.every(t => t.s < 0.01) && !moving;
+      if (settled) { S.raf = 0; last = 0; } else S.raf = requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!S.raf) S.raf = requestAnimationFrame(tick); };
+    const enter = pt => {
+      S.active = true; S.mouse = pt;
+      if (S.m.s < 0.05) { S.m.x = S.d.x = pt.x; S.m.y = S.d.y = pt.y; trail.forEach(t => { t.x = pt.x; t.y = pt.y; }); }
+      ripple(pt); card.classList.add('is-wet'); kick();
+    };
+    const leave = pt => {
+      S.active = false;
+      S.exit = { x: pt.x + (pt.x - S.w / 2) * 0.35, y: pt.y + (pt.y - S.h / 2) * 0.35 };   // drains a bit past the edge you left by
+      for (const k in S.sp) S.sp[k][2] = 0;
+      ripple(pt, true); card.classList.remove('is-wet'); kick();
+    };
+    card.addEventListener('pointerenter', e => enter(local(e)));
+    card.addEventListener('pointerleave', e => leave(local(e)));
+    card.addEventListener('pointermove', e => {
+      const pt = local(e); S.mouse = pt;
+      if (fine && !calm) {
+        const cr = cell.getBoundingClientRect();   // measured from the cell, which doesn't move
+        const dx = e.clientX - (cr.left + cr.width / 2), dy = e.clientY - (cr.top + cr.height / 2);
+        S.sp.tx[2] = clamp(dx * 0.09, -28, 28); S.sp.ty[2] = clamp(dy * 0.12, -20, 20);
+        S.sp.cx[2] = clamp(dx * 0.035, -12, 12); S.sp.cy[2] = clamp(dy * 0.05, -9, 9);
+        const adx = pt.x - (go.offsetLeft + go.offsetWidth / 2), ady = pt.y - (go.offsetTop + go.offsetHeight / 2), pull = clamp(1 - Math.hypot(adx, ady) / 200);
+        S.sp.ax[2] = adx * 0.55 * pull; S.sp.ay[2] = ady * 0.55 * pull;
+      }
+      kick();
+    });
+    // keyboard: the same pour, from the middle
+    card.addEventListener('focus', () => { if (card.matches(':focus-visible')) { local({ clientX: 0, clientY: 0 }); enter({ x: S.w / 2, y: S.h / 2 }); } });
+    card.addEventListener('blur', () => { if (card.classList.contains('is-wet')) leave({ x: S.w / 2, y: S.h + 40 }); });
+  });
+
+  // filter chips
+  const chips = [...wl.querySelectorAll('.wl-chip')];
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+    cells.forEach(c => { if (c.dataset.tags) c.classList.toggle('is-dim', f !== 'all' && !c.dataset.tags.split(' ').includes(f)); });
+  }));
 }
 
 /* 27. Who I am: over one circle, the AF badge rolls out of the middle and does that job (hops parcels, joins the network, draws the curve).

@@ -1075,21 +1075,24 @@ html.light .sv-card{background:#fff;border-color:#e2deda;box-shadow:0 -6px 26px 
 @keyframes sv-ring{to{--a:360deg}}
 html.light .sv-card{border-color:rgb(226 83 31 / .35);box-shadow:0 -6px 26px rgb(60 30 10 / .12),0 0 30px -8px rgb(226 83 31 / .35)}
 @media (prefers-reduced-motion:reduce){.sv-card::before{animation:none;--a:200deg}}
-/* Each service card is a little Mac-style app window: a 3px orange frame and a title bar with the red, yellow and green lights (just for looks; their signs show when you point at the card) */
-.sv-card{grid-template-rows:auto minmax(0,1fr);border:3px solid #ff6b35;padding-top:0}
-html.light .sv-card{border-color:#e2531f}
-.sv-bar{grid-column:1/-1;display:flex;justify-content:flex-start;align-items:center;gap:8px;height:40px;margin:0 calc(var(--pad) * -1) var(--pad);padding:0 16px;border-bottom:1px solid rgb(255 107 53 / .45);background:linear-gradient(90deg,rgb(255 107 53 / .04),rgb(255 107 53 / .16));border-radius:24px 24px 0 0}
-.sv-bar i{position:relative;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgb(0 0 0 / .25)}
-.sv-bar .sv-x{order:-1;background:#ff5f57}
-.sv-bar .sv-min{background:#febc2e}
-.sv-bar .sv-max{background:#28c840}
-.sv-bar i::before,.sv-bar i::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;box-sizing:border-box;border-color:rgb(0 0 0 / .55);opacity:0;transition:opacity .2s}
-.sv-card:hover .sv-bar i::before,.sv-card:hover .sv-bar i::after{opacity:1}
-.sv-min::before{width:7px;border-top:1.4px solid}
-.sv-max::before,.sv-max::after{width:7px;border-top:1.4px solid}
-.sv-max::after{rotate:90deg}
-.sv-x::before,.sv-x::after{width:8px;border-top:1.4px solid;rotate:45deg}
+/* Each service card is a little app window: an orange frame with a folder-style tab in the top-right corner.
+   The tab flows out of the frame with curved joins. Its three signs (dot, triangle, close) are dark and quiet,
+   and light up red, yellow and green when you point at the card (just for looks) */
+.sv-card{--frame:#ff6b35;border:5px solid var(--frame);border-radius:28px;box-shadow:0 -8px 30px rgb(0 0 0 / .35),0 0 40px -10px rgb(255 107 53 / .55)}
+.sv-card::before{display:none}
+html.light .sv-card{--frame:#e2531f;border-color:var(--frame)}
+.sv-bar{position:absolute;top:0;right:0;z-index:3;display:flex;align-items:center;gap:11px;padding:6px 14px 9px 16px;background:var(--frame);border-radius:0 23px 0 14px}
+.sv-bar::before,.sv-bar::after{content:"";position:absolute;width:14px;height:14px;background:radial-gradient(circle at 0 100%,transparent 13.5px,var(--frame) 14px)}
+.sv-bar::before{right:100%;top:0}
+.sv-bar::after{right:0;top:100%}
+.sv-bar i{position:relative;display:block;width:12px;height:12px;color:rgb(26 12 4 / .72);transition:color .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.sv-bar .sv-min{border-radius:50%;background:currentColor}
+.sv-bar .sv-max{background:currentColor;clip-path:polygon(50% 6%,100% 94%,0 94%)}
+.sv-x::before,.sv-x::after{content:"";position:absolute;left:50%;top:50%;width:13px;border-top:2.4px solid currentColor;border-radius:2px;translate:-50% -50%;rotate:45deg}
 .sv-x::after{rotate:-45deg}
+.sv-card:hover .sv-min{color:#ff5f57}
+.sv-card:hover .sv-max{color:#febc2e;transform:translateY(-1px)}
+.sv-card:hover .sv-x{color:#28c840;transform:rotate(90deg)}
 .sv-pic{min-height:0;border-radius:14px;overflow:hidden;background:#161616}
 .sv-pic > *{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){.sv-pic > img[src*="automation"]{object-fit:contain;background:#262626}.sv-pic > img[src*="dashboard"]{object-fit:contain;background:#141211}}
@@ -1185,27 +1188,8 @@ html.light .sv-card{border-color:#e2531f}
 .vn-fig .vn-me text{font-size:42px;fill:#fff;letter-spacing:-.05em}
 @media (max-width:900px){.vn{grid-template-columns:minmax(0,1fr);gap:44px}}
 
-/* Wins: a flip board like in an old station, with a list to pick from (js part 26) */
+/* Wins: liquid window cards (js part 26). Styles are in the "Wins: liquid window cards" block at the end */
 .wins{overflow:clip}
-.fb{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:center;max-width:1180px;margin:0 auto}
-.fb-case{padding:clamp(10px,1.6vw,22px);border-radius:16px;background:linear-gradient(#2b2725,#1b1817);border:1px solid #413a36;box-shadow:0 30px 60px rgb(0 0 0 / .45),inset 0 1px rgb(255 255 255 / .07)}
-html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
-.fb-grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(2px,.35vw,4px);min-height:100px}
-.fb-grid i{position:relative;overflow:hidden;aspect-ratio:5/7;display:grid;place-items:center;border-radius:clamp(2px,.35vw,4px);background:linear-gradient(#12100f 50%,#191615 50%);color:#f5efe9;font-style:normal;font-weight:700;font-size:clamp(13px,3.6vw,28px);line-height:1;perspective:120px;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .03)}
-.fb-grid i::after{content:"";position:absolute;inset:calc(50% - .5px) 0 auto;height:1px;background:rgb(0 0 0 / .45)}
-.fb-grid i.y{color:#ffb340}
-.fb-grid b{font-weight:inherit;width:100%;height:100%;display:grid;place-items:center}
-.fb-list{list-style:none;margin:0;padding:0}
-.fb-list button{display:block;width:100%;padding:12px 0 12px 16px;border:0;border-left:3px solid var(--ln);background:none;color:var(--mu);font:inherit;font-size:15.5px;font-weight:600;line-height:1.35;text-align:left;cursor:pointer;transition:color .2s,border-color .2s}
-.fb-list button:hover{color:var(--tx)}
-.fb-list button[aria-pressed="true"]{color:var(--tx);border-color:var(--ac)}
-.fb-r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}  /* on computers the board says it; phones show it */
-.fb-list li{position:relative}
-.fb-play{margin:16px 0 0 19px;padding:8px 0;border:0;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.fb-play:hover{color:var(--tx)}
-@media (min-width:901px) and (max-width:1150px){.fb-grid i{font-size:2.3vw}}
-@media (max-width:900px){.fb{grid-template-columns:minmax(0,1fr)}.fb-grid i{aspect-ratio:5/8}}
-@media (max-width:600px){.fb-grid i{font-size:4vw}.fb-grid i::after{background:rgb(0 0 0 / .25)}}
 /* the hero line about what I make shows on every screen size */
 .hero .intro{display:block;text-wrap:balance;max-width:560px;margin-bottom:22px;font-size:clamp(18px,1.9vw,26px);line-height:1.35;color:var(--mu)}
 .hero .intro b{color:var(--tx)}
@@ -1214,10 +1198,10 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
 /* phones and tablets: picture on top, text under it */
 @media (max-width:900px){
   .sv-deck{max-width:600px}
-  .sv-card{--pad:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:min(560px,calc(100svh - 150px));border-radius:22px}
+  .sv-card{--pad:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding-top:36px;border-width:4px;height:min(560px,calc(100svh - 150px));border-radius:22px}
   .sv-b{padding:20px 12px 14px}
-  .sv-bar{height:34px;border-radius:20px 20px 0 0}
-  .sv-bar i{width:12px;height:12px}
+  .sv-bar{gap:10px;padding:5px 12px 8px 14px;border-radius:0 18px 0 14px}
+  .sv-bar i{width:11px;height:11px}
   .sv-b h3{margin-bottom:8px}
   .sv-b .sv-go{margin-top:16px}
 }
@@ -1293,7 +1277,7 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
   .pj-link{padding:12px 0 8px}
   .art-links a{padding-block:10px}
   .reach a.mail-copy{padding:8px 0}
-  .sv-see,.fb-play{padding:10px 0}
+  .sv-see{padding:10px 0}
   .map a{display:inline-block;padding:8px 0}
   .t-cat,.ct-count,.pill{font-size:12px}
   .field input,.field textarea{font-size:16px}
@@ -1312,17 +1296,6 @@ html.light .fb-case{box-shadow:0 24px 44px rgb(60 30 10 / .25)}
   .fan{--w:80px;left:auto;right:44px;top:40px;margin:0}
   .vn-nums strong{font-size:26px}
   .vn-nums > * > span{margin-top:2px;font-size:14px;text-wrap:balance}
-  /* wins: shorter board, list becomes one swipe row */
-  .fb{gap:14px}
-  .fb-case{padding:8px;border-radius:12px}
-  .fb-grid{min-height:0}
-  .fb-grid i{aspect-ratio:5/6;font-size:3.6vw}
-  /* every win at once, like an airport timetable: name on the left, role on the right; tap one to put it on the board */
-  .fb-list button{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:50px;padding:8px 12px;border:0;border-bottom:1px solid var(--ln);font-size:14px}
-  .fb-list button > span:first-child{flex:1 1 56%}
-  .fb-r{position:static;flex:0 1 44%;width:auto;height:auto;clip-path:none;white-space:normal;text-align:right;font-size:13px;font-weight:500}
-  .fb-list button[aria-pressed="true"]{background:#c42a19;border-color:transparent;border-radius:10px;color:#fff}
-  .fb-play{margin:0 auto}
 }
 
 /* no sideways page scroll on phones (clip keeps the sticky menu working, unlike hidden) */
@@ -1397,6 +1370,7 @@ html{overflow-x:clip}
 /* white number circles on the red */
 .what .disc{background:#fff;border-color:#fff;box-shadow:0 18px 40px rgb(90 10 0 / .28);-webkit-backdrop-filter:none;backdrop-filter:none}
 .what .disc:hover{background:#fff;box-shadow:0 26px 60px rgb(90 10 0 / .4)}
+.what .disc::before{inset:-11px;padding:3px;background:conic-gradient(from var(--a),#1c1412,rgb(28 20 18 / .85) 30%,rgb(28 20 18 / .25) 55%,transparent 70%)}
 .what .disc strong{color:var(--ac)}
 .what .disc > span{color:#3d3d3d}
 html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
@@ -1449,3 +1423,101 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
   .yy-it{min-height:38vh}
 }
 @media (prefers-reduced-motion:reduce){.yy-it{opacity:1}}
+
+/* ---------- Wins: liquid cards (js part 26) ----------
+   Scrolling in fills each card with orange; pointing at it pours white in from the cursor. */
+.wl-grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;position:relative;z-index:2;
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;grid-template-areas:"big big sch" "stat stat lead" "vol vol pro"}
+.g-big{grid-area:big}.g-sch{grid-area:sch}.g-lead{grid-area:lead}.g-stat{grid-area:stat}.g-vol{grid-area:vol}.g-pro{grid-area:pro}
+.wl-cell{position:relative;transition:opacity .5s,filter .5s,scale .5s}
+.wl-cell.is-dim{opacity:.2;filter:grayscale(1);scale:.97}
+.wl-card{--accent:var(--ac);--ink:#141414;position:relative;display:flex;flex-direction:column;height:100%;min-height:230px;
+  padding:26px 26px 84px;border-radius:22px;overflow:hidden;isolation:isolate;background:var(--bg2);color:#fff;text-decoration:none;outline:none;
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .07),0 18px 40px -26px color-mix(in srgb,var(--accent) calc(var(--fill,1) * 100%),transparent);
+  transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--rot,0deg));transition:box-shadow .5s}
+.wl-card.is-wet,.wl-card:focus-visible{box-shadow:inset 0 1px 0 rgb(255 255 255 / .5),0 34px 70px -28px var(--accent)}
+.wl-card:focus-visible{outline:2px solid var(--tx);outline-offset:4px}
+/* film grain + soft top sheen */
+.wl-card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wl-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 70% at 20% 0%,rgb(255 255 255 / .09),transparent 60%)}
+/* liquid layers (the goo filter gives the merging-blob look) */
+.wl-tank,.wl-flood,.wl-ink{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden}
+.wl-tank{z-index:0}
+.wl-flood{z-index:1;filter:url(#goo-big)}
+.wl-ink{z-index:2;filter:url(#goo-small)}
+.wl-blob{position:absolute;left:0;top:0;border-radius:50%;background:#fff;will-change:transform;transform:scale(0)}
+/* the orange drop that trails the cursor and the disc that becomes the arrow button on white */
+.wl-drop,.wl-disc{position:absolute;left:0;top:0;border-radius:50%;background:var(--accent);will-change:transform;transform:scale(0)}
+.wl-card > .wl-label,.wl-card > .wl-head,.wl-card > .wl-desc,.wl-card > .wl-list,.wl-card > .wl-stats,.wl-card > .wl-chips{position:relative;z-index:4;translate:var(--cx,0px) var(--cy,0px)}
+.wl-liquid{position:absolute;left:-10%;right:-10%;bottom:-40px;height:calc(var(--fill,1) * (100% + 34px) + 40px);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 86%,#ffb340),var(--accent) 45%,color-mix(in srgb,var(--accent) 88%,#000));transform:skewY(var(--slosh,0deg));transform-origin:50% 100%}
+.wl-wave{position:absolute;left:0;bottom:calc(100% - 1px);width:calc(100% + 240px);height:22px;background:color-mix(in srgb,var(--accent) 86%,#ffb340);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22'%3E%3Cpath d='M0 11 Q30 0 60 11 T120 11 T180 11 T240 11 V22 H0Z'/%3E%3C/svg%3E") repeat-x 0 0/240px 22px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22'%3E%3Cpath d='M0 11 Q30 0 60 11 T120 11 T180 11 T240 11 V22 H0Z'/%3E%3C/svg%3E") repeat-x 0 0/240px 22px;
+  opacity:min(1,calc(var(--fill,1) * 25));animation:wl-wave 2.4s linear infinite}
+.wl-wave.back{opacity:min(.45,calc(var(--fill,1) * 12));height:26px;animation-duration:3.6s;animation-direction:reverse;bottom:calc(100% + 2px)}
+@keyframes wl-wave{to{transform:translateX(-240px)}}
+.wl-bub{position:absolute;bottom:0;border-radius:50%;border:1.5px solid rgb(255 255 255 / .55);animation:wl-rise var(--t,2.6s) ease-in infinite var(--dl,0s);opacity:0}
+@keyframes wl-rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-240px) translateX(10px) scale(1.1);opacity:0}}
+.wl-card.is-full .wl-bub,.wl-card.is-full .wl-wave{display:none}
+.wl-card.is-full .wl-liquid{transform:none}
+/* text: white on orange, flips to ink as the white reaches it (--dly set per element by js) */
+.wl-w{transition:color .28s ease var(--dly,0ms),background-color .28s ease var(--dly,0ms),border-color .28s ease var(--dly,0ms),transform .5s cubic-bezier(.2,.9,.3,1.4) var(--dly,0ms)}
+.wl-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgb(255 255 255 / .8)}
+.wl-head{display:flex;align-items:center;gap:16px;margin-top:16px}
+.wl-ic{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background-color:rgb(255 255 255 / .16);border:1px solid rgb(255 255 255 / .35);color:#fff}
+.wl-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wl-title{margin:0;font-weight:800;font-size:clamp(22px,2vw,28px);line-height:1.1;letter-spacing:-.025em;color:#fff}
+.wl-sub{display:block;margin-top:4px;font-size:15px;color:rgb(255 255 255 / .88)}
+.wl-desc{margin:18px 0 0;max-width:48ch;color:rgb(255 255 255 / .88);font-size:15px;line-height:1.6}
+.wl-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:15px}
+.wl-list li{position:relative;padding-left:18px;line-height:1.45;color:#fff}
+.wl-list li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.wl-card.is-wet .wl-label,.wl-card.is-wet .wl-sub{color:var(--accent)}
+.wl-card.is-wet .wl-title{color:var(--ink)}
+.wl-card.is-wet .wl-desc{color:#4d4d4d}
+.wl-card.is-wet .wl-list li{color:#262626}
+.wl-card.is-wet .wl-list li::before{background:var(--accent);border-color:var(--accent)}
+.wl-card.is-wet .wl-ic{background-color:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(-10deg) scale(1.08)}
+.wl-go{position:absolute;right:20px;bottom:20px;z-index:5;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgb(255 255 255 / .5);
+  transform:translate3d(var(--ax,0px),var(--ay,0px),0);transition:border-color .3s}
+.wl-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wl-card.is-wet .wl-go{border-color:transparent}
+.wl-card.is-wet .wl-go svg{transform:rotate(-45deg)}
+.wl-mark{position:absolute;z-index:4;right:-40px;bottom:-50px;width:260px;height:260px;pointer-events:none;fill:none;stroke:currentColor;stroke-width:.6;color:rgb(255 255 255 / .16);
+  transform:rotate(14deg);transition:transform .9s cubic-bezier(.2,.8,.2,1),color .4s}
+.wl-card.is-wet .wl-mark{color:color-mix(in srgb,var(--accent) 16%,transparent);transform:rotate(0) translate(-16px,-10px)}
+/* scoreboard: stays dark, the anchor in the middle */
+.wl-score{background:var(--bg2);border:1px solid var(--ln);padding:22px;gap:18px;justify-content:space-between;cursor:default;min-height:0;box-shadow:none}
+.wl-score::before,.wl-score::after{display:none}
+.wl-ring{position:absolute;inset:-1px;border-radius:inherit;padding:0 3px 3px 0;pointer-events:none;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.6,0,.2,1)}
+.wl-grid.is-done .wl-ring{clip-path:inset(0)}
+.wl-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border:1px solid var(--ln);border-radius:14px}
+.wl-stat{padding:16px 18px;min-width:0}
+.wl-stat + .wl-stat{border-left:1px solid var(--ln)}
+.wl-num{display:block;font-weight:800;font-size:clamp(24px,2.4vw,34px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(var(--tx),var(--tx)) 0 0/0% 100% no-repeat,var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-size .7s cubic-bezier(.6,0,.2,1)}
+.wl-score:hover .wl-num{background-size:100% 100%,auto}
+.wl-sl{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:var(--mu)}
+.wl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wl-chip{font:inherit;font-size:14px;font-weight:500;color:var(--tx);background:transparent;cursor:pointer;border:1px solid var(--ln);border-radius:99px;padding:8px 15px;
+  transition:background .3s,color .3s,border-color .3s,transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.wl-chip:hover,.wl-chip:focus-visible{background:var(--tx);color:var(--bg);border-color:var(--tx);transform:translateY(-2px);outline:none}
+.wl-chip[aria-pressed="true"]{background:var(--ac-btn);border-color:var(--ac-btn);color:#fff}
+@media (max-width:1023px){.wl-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"big big" "stat stat" "sch lead" "vol pro"}}
+@media (max-width:639px){
+  .wl-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"big" "stat" "pro" "sch" "lead" "vol"}
+  .wl-stats{grid-template-columns:1fr 1fr}
+  .wl-stat:nth-child(3){border-left:0}
+  .wl-stat:nth-child(n+3){border-top:1px solid var(--ln)}
+}
+@media (prefers-reduced-motion:reduce){
+  .wl-grid *{transition-duration:.01ms !important;transition-delay:0s !important;animation:none !important}
+  .wl-ring{clip-path:none}
+  .wl-card.is-wet{background:#fff}
+  .wl-card.is-wet .wl-tank{display:none}
+  .wl-card.is-wet .wl-go{background:var(--accent)}
+}
