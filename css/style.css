@@ -1538,9 +1538,9 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
 /* Phones: hide the hero intro line */
 @media (max-width:639px){.hero-text .intro{display:none}}
 
-/* Last service card: white frame */
-.sv-item:nth-child(4n) .sv-card{--frame:#fff;border-color:#fff}
-.sv-item:nth-child(4n) .sv-bar i{color:rgb(26 12 4 / .72)}
+/* Red service cards: white frame */
+.sv-item:nth-child(4n+1) .sv-card,.sv-item:nth-child(4n) .sv-card{--frame:#fff;border-color:#fff}
+.sv-item:nth-child(4n+1) .sv-bar i,.sv-item:nth-child(4n) .sv-bar i{color:rgb(26 12 4 / .72)}
 
 /* Footer pills: hover lift, glow, live dot ping, clock hand turn */
 .ft-pill{position:relative;cursor:default;transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s,background .3s}
