@@ -951,7 +951,7 @@ if (stack) {
   const side = document.createElement('div');
   side.className = 'sv-side';
   side.setAttribute('aria-hidden', 'true');
-  side.innerHTML = '<p class="sv-count"><b class="sv-n">01</b><span>/ ' + two(items.length) + '</span></p><ol class="sv-list">' + names.map(n => '<li>' + n + '</li>').join('') + '</ol>';
+  side.innerHTML = '<p class="sv-count"><b class="sv-n">01</b><span>/ ' + two(items.length) + '</span></p><ol class="sv-list">' + names.map(n => '<li><span>' + [...n].map((c, k) => c === ' ' ? ' ' : '<i style="--k:' + k + '">' + c.replace('&', '&amp;') + '</i>').join('') + '</span></li>').join('') + '</ol>';
   sv.querySelector('.sv-hd').append(side);
   const now = document.createElement('div');
   now.className = 'sv-now';
@@ -964,7 +964,7 @@ if (stack) {
   function setOn(k) {
     if (k === on) return;
     on = k;
-    lis.forEach((li, i) => li.classList.toggle('on', i === k));
+    lis.forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('past', i < k); });
     list.style.setProperty('--p', items.length > 1 ? k / (items.length - 1) : 1);
     num.textContent = two(k + 1);
     num.classList.remove('flip'); void num.offsetWidth; num.classList.add('flip');
