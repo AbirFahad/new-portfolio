@@ -1626,7 +1626,7 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
 }
 
 /* ---------- The short version: liquid boxes like the Wins cards, in their own colours (js part 26b) ---------- */
-.rbento .box{--pour:var(--ac);isolation:isolate;translate:var(--tx,0px) var(--ty,0px);rotate:var(--rot,0deg)}
+.rbento .box{--pour:var(--ac);isolation:isolate;translate:var(--bx,0px) var(--by,0px);rotate:var(--brot,0deg)}
 .rbento .box.redpill{--pour:#fff}
 .bx-tank,.bx-pour{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;overflow:hidden}
 .bx-liquid{position:absolute;left:-10%;right:-10%;bottom:-40px;height:calc(var(--fill,0) * (100% + 34px) + 40px);background:linear-gradient(color-mix(in srgb,var(--pour) 16%,transparent),color-mix(in srgb,var(--pour) 6%,transparent));transition:opacity 1.2s ease}

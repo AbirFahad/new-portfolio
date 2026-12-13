@@ -1224,7 +1224,7 @@ document.querySelectorAll('.rbento .box').forEach(box => {
   });
   const words = [...box.querySelectorAll('h3, .tline strong, .tline span, p > *, :scope > span, :scope > strong, .bx-ic, .tools-k')];
   words.forEach(w => w.classList.add('bx-w'));
-  const S = { active: false, raf: 0, w: 0, h: 0, mouse: { x: 0, y: 0 }, exit: { x: 0, y: 0 }, m: { x: 0, y: 0, s: 0 }, sp: { tx: [0, 0, 0], ty: [0, 0, 0] } };
+  const S = { active: false, raf: 0, w: 0, h: 0, mouse: { x: 0, y: 0 }, exit: { x: 0, y: 0 }, m: { x: 0, y: 0, s: 0 }, sp: { bx: [0, 0, 0], by: [0, 0, 0] } };
   const local = e => { const r = box.getBoundingClientRect(); S.w = r.width; S.h = r.height; return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const cover = (x, y) => (Math.max(Math.hypot(x, y), Math.hypot(S.w - x, y), Math.hypot(x, S.h - y), Math.hypot(S.w - x, S.h - y)) * 2 + 60) / BASE;
   const ripple = (pt, draining) => {
@@ -1256,7 +1256,7 @@ document.querySelectorAll('.rbento .box').forEach(box => {
       if (Math.abs(c[2] - c[0]) > .02 || Math.abs(c[1]) > .02) moving = true;
       box.style.setProperty('--' + k, c[0].toFixed(2) + 'px');
     }
-    box.style.setProperty('--rot', clamp(S.sp.tx[1] * .5, -2.5, 2.5).toFixed(2) + 'deg');
+    box.style.setProperty('--brot', clamp(S.sp.bx[1] * .5, -2.5, 2.5).toFixed(2) + 'deg');
     if (!S.active && S.m.s < .01 && trail.every(t => t.s < .01) && !moving) { S.raf = 0; last = 0; } else S.raf = requestAnimationFrame(tick);
   };
   const kick = () => { if (!S.raf) S.raf = requestAnimationFrame(tick); };
@@ -1268,13 +1268,13 @@ document.querySelectorAll('.rbento .box').forEach(box => {
   box.addEventListener('pointerleave', e => {
     const pt = local(e); S.active = false;
     S.exit = { x: pt.x + (pt.x - S.w / 2) * .35, y: pt.y + (pt.y - S.h / 2) * .35 };
-    S.sp.tx[2] = S.sp.ty[2] = 0;
+    S.sp.bx[2] = S.sp.by[2] = 0;
     ripple(pt, true); box.classList.remove('is-wet'); kick();
   });
   box.addEventListener('pointermove', e => {
     S.mouse = local(e);
     const dx = S.mouse.x - S.w / 2, dy = S.mouse.y - S.h / 2;
-    S.sp.tx[2] = clamp(dx * .05, -14, 14); S.sp.ty[2] = clamp(dy * .07, -10, 10);
+    S.sp.bx[2] = clamp(dx * .05, -14, 14); S.sp.by[2] = clamp(dy * .07, -10, 10);
     kick();
   });
 });
