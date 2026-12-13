@@ -387,8 +387,8 @@ if (yyItems.length) {
 if (!calm) document.querySelectorAll('.disc [data-count]').forEach(b => {
   const n = b.dataset.count;
   b.removeAttribute('data-count');  // part 19's count-up skips it
-  b.setAttribute('aria-label', n);
-  b.innerHTML = [...n].map((d, k) => '<span class="odo" aria-hidden="true"><i style="transition-delay:' + (k * .15 + .2) + 's">'
+  // a plain <b> may not carry aria-label, so the real number sits in hidden text for screen readers and AI agents
+  b.innerHTML = '<span class="vh">' + n + '</span>' + [...n].map((d, k) => '<span class="odo" aria-hidden="true"><i style="transition-delay:' + (k * .15 + .2) + 's">'
     + '<span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>' + d + '</span></i></span>').join('');
 });
 
@@ -939,6 +939,37 @@ if (stack) {
       items[k].style.setProperty('--d', over);
       over += 1 - tilt[k];
     }
+    // which card sits on top of the pile now, for the side list (desktop) and the title bar (phones)
+    setOn(Math.max(0, tilt.filter((t, k) => !k || t < .5).length - 1));
+    if (now) now.classList.toggle('show', svHead.getBoundingClientRect().bottom < 90 && box.bottom > innerHeight * .75);
+  }
+  /* The title stays with the cards while they pile up: on desktop it sits on the left
+     with a list of the four services that follows the top card; on phones a small
+     pill floats at the bottom of the screen with the title, dots and a 1/4 counter. */
+  const sv = stack.closest('.sv'), svHead = sv.querySelector('.head'), names = items.map(el => el.querySelector('h3').textContent);
+  const two = n => String(n).padStart(2, '0');
+  const side = document.createElement('div');
+  side.className = 'sv-side';
+  side.setAttribute('aria-hidden', 'true');
+  side.innerHTML = '<p class="sv-count"><b class="sv-n">01</b><span>/ ' + two(items.length) + '</span></p><ol class="sv-list">' + names.map(n => '<li>' + n + '</li>').join('') + '</ol>';
+  sv.querySelector('.sv-hd').append(side);
+  const now = document.createElement('div');
+  now.className = 'sv-now';
+  now.setAttribute('aria-hidden', 'true');
+  now.innerHTML = '<span>' + sv.querySelector('#sv-h').textContent + '</span><i>' + items.map(() => '<u></u>').join('') + '</i><b>1/' + items.length + '</b>';
+  stack.after(now);
+  const dots = [...now.querySelectorAll('u')];
+  const lis = [...side.querySelectorAll('li')], num = side.querySelector('.sv-n'), list = side.querySelector('.sv-list');
+  let on = -1;
+  function setOn(k) {
+    if (k === on) return;
+    on = k;
+    lis.forEach((li, i) => li.classList.toggle('on', i === k));
+    list.style.setProperty('--p', items.length > 1 ? k / (items.length - 1) : 1);
+    num.textContent = two(k + 1);
+    num.classList.remove('flip'); void num.offsetWidth; num.classList.add('flip');
+    now.lastChild.textContent = (k + 1) + '/' + items.length;
+    dots.forEach((d, i) => d.classList.toggle('on', i <= k));
   }
   const later = () => { if (!wait) { wait = true; requestAnimationFrame(pileCards); } };
   addEventListener('scroll', later, { passive: true });
