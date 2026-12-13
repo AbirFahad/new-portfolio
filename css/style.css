@@ -1624,3 +1624,34 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
   .sv-b p{flex:1;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .sv-b .sv-go{flex:none;flex-wrap:nowrap;margin:0;gap:16px}
 }
+
+/* ---------- The short version: liquid boxes like the Wins cards, in their own colours (js part 26b) ---------- */
+.rbento .box{--pour:var(--ac);isolation:isolate;translate:var(--tx,0px) var(--ty,0px);rotate:var(--rot,0deg)}
+.rbento .box.redpill{--pour:#fff}
+.bx-tank,.bx-pour{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;overflow:hidden}
+.bx-liquid{position:absolute;left:-10%;right:-10%;bottom:-40px;height:calc(var(--fill,0) * (100% + 34px) + 40px);background:linear-gradient(color-mix(in srgb,var(--pour) 16%,transparent),color-mix(in srgb,var(--pour) 6%,transparent));transition:opacity 1.2s ease}
+.bx-wave{position:absolute;left:0;bottom:calc(100% - 1px);width:calc(100% + 240px);height:18px;background:color-mix(in srgb,var(--pour) 16%,transparent);
+  -webkit-mask:radial-gradient(14px 10px at 30px 100%,#000 98%,transparent) 0 0/60px 100% repeat-x;mask:radial-gradient(14px 10px at 30px 100%,#000 98%,transparent) 0 0/60px 100% repeat-x;animation:wl-wave 2.4s linear infinite}
+.bx-wave.back{opacity:.5;height:22px;animation-duration:3.6s;animation-direction:reverse}
+.bx-bub{position:absolute;bottom:0;width:7px;height:7px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--pour) 55%,transparent);animation:wl-rise var(--t,2.6s) ease-in infinite var(--dl,0s);opacity:0}
+.box.bx-full .bx-liquid{opacity:0}
+.box.bx-full .bx-tank{animation:bx-gone 0s 1.3s forwards}
+@keyframes bx-gone{to{visibility:hidden}}
+.bx-pour{filter:url(#goo-big);opacity:.16}
+.bx-pour .wl-blob{background:var(--pour)}
+.bx-w{transition:color .28s ease var(--dly,0ms),transform .5s cubic-bezier(.2,.9,.3,1.4) var(--dly,0ms)}
+.box.is-wet .bx-w{transform:translateY(-3px)}
+.box.is-wet{box-shadow:0 30px 60px -26px color-mix(in srgb,var(--pour) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){.rbento .box{translate:none;rotate:none}.bx-w{transition:none}}
+
+/* ---------- Timelines everywhere: one clean line through the middle of every dot (js part 13 measures it) ---------- */
+.tl::before,.tl::after,.tline::before,.tline::after{content:"";position:absolute;left:calc(var(--lx,10px) - 1px);top:var(--lt,20px);width:2px;border-radius:2px;pointer-events:none}
+.tl::before,.tline::before{bottom:var(--lb,20px);background:var(--ln)}
+.tl::after,.tline::after{bottom:auto;height:calc(var(--fill,0) * (100% - var(--lt,20px) - var(--lb,20px)));background:linear-gradient(var(--ac),var(--ac2));box-shadow:0 0 10px rgb(240 68 47 / .45);transition:height .25s linear}
+.tl > li::before,.tline > li::before{z-index:1;box-sizing:border-box;background:var(--bg2);border:2px solid var(--ln);transition:background .4s,border-color .4s,box-shadow .4s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.tl > li.tl-on::before,.tline > li.tl-on::before{border-color:var(--ac);box-shadow:0 0 0 4px rgb(240 68 47 / .14)}
+.tl > li:first-child::before,.tline > li:first-child::before{background:var(--ac);border-color:var(--ac);animation:beat-r 2s infinite}
+.tline li:hover::before,.tl-item:hover::before{background:var(--ac);border-color:var(--ac);transform:scale(1.25)}
+.tl-item:hover .tl-when span{translate:4px 0}
+.tl-when span{transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.tl::after,.tline::after{transition:none}.tl > li:first-child::before,.tline > li:first-child::before{animation:none}}

@@ -521,12 +521,36 @@ document.querySelectorAll('[data-split]').forEach(el => {
 });
 setTimeout(() => document.querySelectorAll('[data-split], .route').forEach(el => el.classList.add('go')), calm || !loader ? 0 : 1100);
 
+/* Timelines (.tl on Experience, .tline in the short version): the line is measured so it starts at
+   the middle of the first dot and stops at the middle of the last one, right through every dot,
+   however the text wraps. It fills red as you scroll, and each dot lights up as the red reaches it. */
+const tlines = [...document.querySelectorAll('.tl, .tline')];
+function placeLines() {
+  tlines.forEach(l => {
+    const lis = [...l.children];
+    if (!lis.length) return;
+    const mid = li => { const d = getComputedStyle(li, '::before'); return { x: li.offsetLeft + parseFloat(d.left) + parseFloat(d.width) / 2, y: li.offsetTop + parseFloat(d.top) + parseFloat(d.height) / 2 }; };
+    const a = mid(lis[0]), b = mid(lis[lis.length - 1]);
+    l.style.setProperty('--lx', a.x + 'px');
+    l.style.setProperty('--lt', a.y + 'px');
+    l.style.setProperty('--lb', (l.clientHeight - b.y) + 'px');
+    l._dots = lis.map(li => mid(li).y);
+  });
+  fillLines();
+}
 function fillLines() {
-  document.querySelectorAll('.tl').forEach(l => {
-    const r = l.getBoundingClientRect();
-    l.style.setProperty('--fill', Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)));
+  tlines.forEach(l => {
+    if (!l._dots) return;
+    const r = l.getBoundingClientRect(), top = l._dots[0], len = l._dots[l._dots.length - 1] - top;
+    const f = len > 0 ? Math.min(1, Math.max(0, (innerHeight * .65 - r.top - top) / len)) : 1;
+    l.style.setProperty('--fill', f);
+    [...l.children].forEach((li, i) => li.classList.toggle('tl-on', l._dots[i] - top <= f * len + 1));
   });
 }
+placeLines();
+onWidth(placeLines);
+addEventListener('load', placeLines);
+if (document.fonts) document.fonts.ready.then(placeLines);
 
 /* 14. Filter buttons (Skills tiles, Gallery photos): show only the chosen group */
 document.querySelectorAll('.filters').forEach(group => {
@@ -1164,6 +1188,96 @@ if (wl) {
     cells.forEach(c => { if (c.dataset.tags) c.classList.toggle('is-dim', f !== 'all' && !c.dataset.tags.split(' ').includes(f)); });
   }));
 }
+
+/* 26b. The short version: the boxes get the same liquid feel as the Wins cards, in their own colours.
+   Scroll: an orange wave rises through each box as it comes into view, then fades away.
+   Hover: orange pours in from where the mouse enters and drains where it leaves, the words lift
+   one by one as it reaches them, and the box leans toward the mouse and springs back. */
+document.querySelectorAll('.rbento .box').forEach(box => {
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const mk = (cls, parent) => { const d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); parent.prepend(d); return d; };
+  // scroll: the rising wave
+  if (!calm) {
+    const tank = mk('bx-tank', box), liquid = document.createElement('div');
+    liquid.className = 'bx-liquid'; tank.append(liquid);
+    liquid.innerHTML = '<i class="bx-wave back"></i><i class="bx-wave"></i>' + Array.from({ length: 4 }, () => '<i class="bx-bub" style="left:' + (12 + Math.random() * 76).toFixed(0) + '%;--t:' + (2 + Math.random() * 1.6).toFixed(2) + 's;--dl:' + (-Math.random() * 3).toFixed(2) + 's"></i>').join('');
+    box.style.setProperty('--fill', 0);
+    let wait = false;
+    const fill = () => {
+      wait = false;
+      const raw = clamp((innerHeight * .98 - box.getBoundingClientRect().top) / (innerHeight * .55));
+      box.style.setProperty('--fill', (raw * (2 - raw)).toFixed(4));
+      if (raw >= 1) { box.classList.add('bx-full'); removeEventListener('scroll', onFill); }
+    };
+    const onFill = () => { if (!wait) { wait = true; requestAnimationFrame(fill); } };
+    addEventListener('scroll', onFill, { passive: true });
+    fill();
+  }
+  // hover: the pour and the lean (mouse only)
+  if (calm || phone || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const flood = mk('bx-pour', box), BASE = 100;
+  const main = document.createElement('div'); main.className = 'wl-blob'; main.style.width = main.style.height = BASE + 'px'; flood.append(main);
+  const trail = [0.2, 0.15, 0.11, 0.08].map((k, i) => {
+    const el = document.createElement('div'), size = 74 - i * 13;
+    el.className = 'wl-blob'; el.style.width = el.style.height = size + 'px'; flood.append(el);
+    return { el, k, size, x: 0, y: 0, s: 0 };
+  });
+  const words = [...box.querySelectorAll('h3, .tline strong, .tline span, p > *, :scope > span, :scope > strong, .bx-ic, .tools-k')];
+  words.forEach(w => w.classList.add('bx-w'));
+  const S = { active: false, raf: 0, w: 0, h: 0, mouse: { x: 0, y: 0 }, exit: { x: 0, y: 0 }, m: { x: 0, y: 0, s: 0 }, sp: { tx: [0, 0, 0], ty: [0, 0, 0] } };
+  const local = e => { const r = box.getBoundingClientRect(); S.w = r.width; S.h = r.height; return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const cover = (x, y) => (Math.max(Math.hypot(x, y), Math.hypot(S.w - x, y), Math.hypot(x, S.h - y), Math.hypot(S.w - x, S.h - y)) * 2 + 60) / BASE;
+  const ripple = (pt, draining) => {
+    const r = box.getBoundingClientRect();
+    const ds = words.map(w => { const b = w.getBoundingClientRect(); return Math.hypot(b.left + b.width / 2 - r.left - pt.x, b.top + b.height / 2 - r.top - pt.y); });
+    const max = Math.max(0, ...ds);
+    words.forEach((w, i) => w.style.setProperty('--dly', Math.min(draining ? 220 : 420, draining ? (max - ds[i]) / 2.4 : ds[i] / 1.5).toFixed(0) + 'ms'));
+  };
+  let last = 0;
+  const tick = now => {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+    const ease = (a, b, k) => a + (b - a) * (1 - Math.pow(1 - k, dt * 60));
+    const tgt = S.active ? S.mouse : S.exit;
+    S.m.x = ease(S.m.x, tgt.x, S.active ? .08 : .14);
+    S.m.y = ease(S.m.y, tgt.y, S.active ? .08 : .14);
+    S.m.s = ease(S.m.s, S.active ? cover(S.m.x, S.m.y) : 0, S.active ? .13 : .12);
+    main.style.transform = `translate3d(${S.m.x - BASE / 2}px,${S.m.y - BASE / 2}px,0) scale(${S.m.s.toFixed(3)})`;
+    let lead = S.active ? S.mouse : S.m;
+    trail.forEach(t => {
+      t.x = ease(t.x, lead.x, t.k); t.y = ease(t.y, lead.y, t.k); t.s = ease(t.s, S.active ? 1 : 0, S.active ? .12 : .2);
+      t.el.style.transform = `translate3d(${t.x - t.size / 2}px,${t.y - t.size / 2}px,0) scale(${t.s.toFixed(3)})`;
+      lead = t;
+    });
+    let moving = false;
+    const steps = Math.max(1, Math.round(dt * 60));
+    for (const k in S.sp) {
+      const c = S.sp[k];
+      for (let n = 0; n < steps; n++) { c[1] += (c[2] - c[0]) * .09; c[1] *= .8; c[0] += c[1]; }
+      if (Math.abs(c[2] - c[0]) > .02 || Math.abs(c[1]) > .02) moving = true;
+      box.style.setProperty('--' + k, c[0].toFixed(2) + 'px');
+    }
+    box.style.setProperty('--rot', clamp(S.sp.tx[1] * .5, -2.5, 2.5).toFixed(2) + 'deg');
+    if (!S.active && S.m.s < .01 && trail.every(t => t.s < .01) && !moving) { S.raf = 0; last = 0; } else S.raf = requestAnimationFrame(tick);
+  };
+  const kick = () => { if (!S.raf) S.raf = requestAnimationFrame(tick); };
+  box.addEventListener('pointerenter', e => {
+    const pt = local(e); S.active = true; S.mouse = pt;
+    if (S.m.s < .05) { S.m.x = pt.x; S.m.y = pt.y; trail.forEach(t => { t.x = pt.x; t.y = pt.y; }); }
+    ripple(pt); box.classList.add('is-wet'); kick();
+  });
+  box.addEventListener('pointerleave', e => {
+    const pt = local(e); S.active = false;
+    S.exit = { x: pt.x + (pt.x - S.w / 2) * .35, y: pt.y + (pt.y - S.h / 2) * .35 };
+    S.sp.tx[2] = S.sp.ty[2] = 0;
+    ripple(pt, true); box.classList.remove('is-wet'); kick();
+  });
+  box.addEventListener('pointermove', e => {
+    S.mouse = local(e);
+    const dx = S.mouse.x - S.w / 2, dy = S.mouse.y - S.h / 2;
+    S.sp.tx[2] = clamp(dx * .05, -14, 14); S.sp.ty[2] = clamp(dy * .07, -10, 10);
+    kick();
+  });
+});
 
 /* 27. Who I am: over one circle, the AF badge rolls out of the middle and does that job (hops parcels, joins the network, draws the curve).
    Where two overlap both zoom a little and play; in the middle all three do.
