@@ -8,7 +8,8 @@
   3. Fill canonical, og:url, og:image (a 1200x675 jpg in img/posts), og:image:alt and the article: tags.
   4. Fill the facts box (ld+json): BlogPosting (dates, wordCount), FAQPage (same questions as the visible Quick answers), BreadcrumbList.
   5. In the post: "In short" box first, question-style headings, 3-4 Quick answers, sources linked, 2+ links to your own pages, alt text on every picture.
-  6. Add the post to js/posts.js, sitemap.xml (with lastmod) and llms.txt. -->
+  6. Add the post to js/posts.js, sitemap.xml (with lastmod) and llms.txt.
+  7. Fill the "Related reading" box at the bottom: 2 related posts and its topic page (blog/supply-chain or blog/ai-tools). Then add the new post to the "Related reading" box of 1-2 older posts too. -->
 <meta name="robots" content="noindex">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="Describe the cover picture">
-<meta property="og:url" content="https://abdullahalfahad.me/posts/POST-NAME">
+<meta property="og:url" content="https://abdullahalfahad.me/blog/POST-NAME">
 <meta property="og:site_name" content="Abdullah Al Fahad">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Abdullah Al Fahad">
@@ -32,7 +33,7 @@
 <meta property="article:section" content="AI &amp; tools">
 <meta property="article:tag" content="Topic one">
 <meta property="article:tag" content="Topic two">
-<link rel="canonical" href="https://abdullahalfahad.me/posts/POST-NAME">
+<link rel="canonical" href="https://abdullahalfahad.me/blog/POST-NAME">
 <!-- the opening counter shows once per visit -->
 <script>try{sessionStorage.seen&&document.documentElement.classList.add("seen")}catch(e){}</script>
 <link rel="icon" href="../favicon.ico?v=2">
@@ -41,26 +42,26 @@
 <!-- font loads in the background so the page shows straight away (it swaps in when ready) -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="../css/style.css?v=84">
+<link rel="stylesheet" href="../css/style.css?v=85">
 <!-- Facts about this post for search engines and AI answers -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
-  {"@type": "BlogPosting", "@id": "https://abdullahalfahad.me/posts/POST-NAME#post",
+  {"@type": "BlogPosting", "@id": "https://abdullahalfahad.me/blog/POST-NAME#post",
    "headline": "Full post title", "description": "Same as the description above",
    "image": {"@type": "ImageObject", "url": "https://abdullahalfahad.me/img/posts/POST-NAME-cover.jpg", "width": 1200, "height": 675},
-   "url": "https://abdullahalfahad.me/posts/POST-NAME", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://abdullahalfahad.me/posts/POST-NAME"},
+   "url": "https://abdullahalfahad.me/blog/POST-NAME", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://abdullahalfahad.me/blog/POST-NAME"},
    "datePublished": "YYYY-MM-DDT10:00:00+06:00", "dateModified": "YYYY-MM-DDT10:00:00+06:00", "inLanguage": "en", "articleSection": "AI & tools", "wordCount": 0,
    "keywords": ["topic one", "topic two"],
    "author": {"@type": "Person", "@id": "https://abdullahalfahad.me/#person", "name": "Abdullah Al Fahad", "url": "https://abdullahalfahad.me/", "jobTitle": "Supply Chain Executive"},
    "publisher": {"@type": "Person", "@id": "https://abdullahalfahad.me/#person", "name": "Abdullah Al Fahad", "url": "https://abdullahalfahad.me/"}, "isPartOf": {"@type": "WebSite", "@id": "https://abdullahalfahad.me/#website", "name": "Abdullah Al Fahad", "url": "https://abdullahalfahad.me/"}},
-  {"@type": "FAQPage", "@id": "https://abdullahalfahad.me/posts/POST-NAME#faq", "mainEntity": [
+  {"@type": "FAQPage", "@id": "https://abdullahalfahad.me/blog/POST-NAME#faq", "mainEntity": [
    {"@type": "Question", "name": "Question one?", "acceptedAnswer": {"@type": "Answer", "text": "Answer one, same words as on the page."}}]},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abdullahalfahad.me/"},
    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://abdullahalfahad.me/blog"},
-   {"@type": "ListItem", "position": 3, "name": "Short post title", "item": "https://abdullahalfahad.me/posts/POST-NAME"}]}
+   {"@type": "ListItem", "position": 3, "name": "Short post title", "item": "https://abdullahalfahad.me/blog/POST-NAME"}]}
  ]
 }
 </script>
@@ -94,8 +95,8 @@
 </header>
 
 <main>
-<!-- One blog post. To publish: copy this file to posts/your-post-name.html, change the words below,
-     follow the checklist at the top, then add the post to js/posts.js with link: 'posts/your-post-name' -->
+<!-- One blog post. To publish: copy this file to blog/your-post-name.html, change the words below,
+     follow the checklist at the top, then add the post to js/posts.js with link: 'blog/your-post-name' -->
 <article class="article">
   <header class="phead">
     <span class="tag reveal">AI &amp; tools</span>
@@ -130,6 +131,15 @@
 <section class="posts art-more" aria-labelledby="more-h">
   <div class="head reveal"><h2 id="more-h">Keep reading.</h2></div>
   <div class="post-grid"></div>
+  <!-- Related reading: plain links between posts and to the topic pages, for readers and Google -->
+  <nav class="start-here reveal" aria-label="Related reading">
+    <h3>Related reading</h3>
+    <ol>
+    <li><a href="blog/RELATED-POST-1">Related post 1 title</a></li>
+    <li><a href="blog/RELATED-POST-2">Related post 2 title</a></li>
+    </ol>
+    <p>More in <a href="blog/supply-chain">Supply chain</a> · <a href="blog/ai-tools">AI &amp; tools</a></p>
+  </nav>
   <a class="pj-link more" href="blog">All posts &rarr;</a>
 </section>
 </main>
@@ -182,8 +192,8 @@
   </div>
   <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
 </footer>
-<script src="../js/posts.js?v=59"></script>
+<script src="../js/posts.js?v=60"></script>
 <script src="../js/vendor/lenis.min.js?v=1.3.30"></script>
-<script src="../js/main.js?v=84"></script>
+<script src="../js/main.js?v=85"></script>
 </body>
 </html>

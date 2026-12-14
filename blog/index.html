@@ -5,21 +5,22 @@
 <!-- Copy of blog.html: the blog/ folder holds the collab post, so /blog may open this folder. Keep the two files the same (cp blog.html blog/index.html, then re-add this base line). -->
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog · Supply Chain Notes by Abdullah Al Fahad</title>
-<meta name="description" content="Weekly posts by Abdullah Al Fahad on supply chain, imports, factory visits and building with AI, written in plain words for beginners.">
+<title>Supply Chain &amp; AI Blog, Plain-English Guides · Abdullah Al Fahad</title>
+<meta name="description" content="Weekly plain-English guides on supply chain in Bangladesh, imports, S&amp;OP and using AI tools at work. By a working Supply Chain Executive.">
 <meta name="theme-color" content="#141414">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Blog · Supply Chain Notes by Abdullah Al Fahad">
-<meta property="og:description" content="Weekly posts by Abdullah Al Fahad on supply chain, imports, factory visits and building with AI, written in plain words for beginners.">
-<meta property="og:image" content="https://abdullahalfahad.me/images/link-preview-2.jpg">
+<meta property="og:title" content="Supply Chain &amp; AI Blog, Plain-English Guides · Abdullah Al Fahad">
+<meta property="og:description" content="Weekly plain-English guides on supply chain in Bangladesh, imports, S&amp;OP and using AI tools at work. By a working Supply Chain Executive.">
+<meta property="og:image" content="https://abdullahalfahad.me/images/og/og-blog.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Abdullah Al Fahad">
 <link rel="canonical" href="https://abdullahalfahad.me/blog">
 <meta property="og:url" content="https://abdullahalfahad.me/blog">
 <meta property="og:site_name" content="Abdullah Al Fahad">
 <meta property="og:locale" content="en_US">
-<meta property="og:image:alt" content="Abdullah Al Fahad in a dark suit and blue tie. Websites, motion videos and AI automations.">
+<meta property="og:image:alt" content="Supply chain and AI blog by Abdullah Al Fahad: plain-English guides.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abdullahalfahad.me/images/og/og-blog.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <!-- the opening counter shows once per visit -->
@@ -30,18 +31,19 @@
 <!-- font loads in the background so the page shows straight away (it swaps in when ready) -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=84">
+<link rel="stylesheet" href="css/style.css?v=85">
 <!-- Facts about me for search engines and AI answers (facts only, all from this site) -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
+  {"@type": "ItemList", "@id": "https://abdullahalfahad.me/blog#posts", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain", "name": "The morning after a viral campaign"}, {"@type": "ListItem", "position": 2, "url": "https://abdullahalfahad.me/blog/claude-code-theme", "name": "How to change your Claude Code theme"}, {"@type": "ListItem", "position": 3, "url": "https://abdullahalfahad.me/blog/n8n-hermes-openclaw", "name": "n8n vs Hermes vs OpenClaw: which is best for beginners?"}, {"@type": "ListItem", "position": 4, "url": "https://abdullahalfahad.me/blog/import-101", "name": "Import 101: from first email to factory floor"}, {"@type": "ListItem", "position": 5, "url": "https://abdullahalfahad.me/blog/vibe-coding-money", "name": "Will vibe coding make you money?"}, {"@type": "ListItem", "position": 6, "url": "https://abdullahalfahad.me/blog/portfolio-with-claude-code", "name": "Do you still need a portfolio in the AI era?"}]},
   {
    "@type": "CollectionPage",
    "@id": "https://abdullahalfahad.me/blog#webpage",
    "url": "https://abdullahalfahad.me/blog",
-   "name": "Blog · Supply Chain Notes by Abdullah Al Fahad",
-   "description": "Weekly posts by Abdullah Al Fahad on supply chain, imports, factory visits and building with AI, written in plain words for beginners.",
+   "name": "Supply Chain & AI Blog, Plain-English Guides · Abdullah Al Fahad",
+   "description": "Weekly plain-English guides on supply chain in Bangladesh, imports, S&OP and using AI tools at work. By a working Supply Chain Executive.",
    "inLanguage": "en",
    "isPartOf": {"@type": "WebSite", "@id": "https://abdullahalfahad.me/#website", "name": "Abdullah Al Fahad", "url": "https://abdullahalfahad.me/"},
    "dateModified": "2026-12-06T10:00:00+06:00",
@@ -100,9 +102,9 @@
 <!-- Page header: giant sliding word behind, red pill, title that drops in letter by letter -->
 <header class="phead">
   <span class="ghost-word slide" aria-hidden="true" data-w="Journal"></span>
-  <span class="tag reveal">Blog</span>
-  <h1 class="ptitle" data-split>From the blog.</h1>
-  <p class="sub reveal">A new post every week: supply chain, factory visits, and building with AI.</p>
+  <span class="tag reveal">Supply chain &amp; AI blog</span>
+  <h1 class="ptitle" data-split>From the blog.<span class="vh"> Supply chain and AI, explained simply</span></h1>
+  <p class="sub reveal">Plain-English notes on supply chain in Bangladesh and using AI at work, from a working Supply Chain Executive. A new post every week: imports, planning, factory visits and building with AI.</p>
   <!-- Filter buttons are made from the post groups in js/posts.js (js part 9b) -->
   <div class="filters reveal" id="blog-filters" role="group" aria-label="Show posts"></div>
 </header>
@@ -110,6 +112,17 @@
 <!-- Post cards: made from the list in js/posts.js (js part 9b) -->
 <section class="blog-sec">
   <div class="blog-grid" id="blog-list"></div>
+
+<!-- Start here: real links Google can follow (the cards above are drawn by js/posts.js) -->
+<section class="start-here reveal" aria-labelledby="start-h">
+  <h2 id="start-h">New here? Start with these</h2>
+  <ol>
+    <li><a href="blog/import-101">Import 101: the import process step by step</a></li>
+    <li><a href="blog/viral-campaign-empty-shelves-supply-chain">Stockout after a viral campaign: what supply chain sees</a></li>
+    <li><a href="blog/portfolio-with-claude-code">How I built my portfolio with Claude Code</a></li>
+  </ol>
+  <p>Browse by topic: <a href="blog/supply-chain">Supply chain</a> · <a href="blog/ai-tools">AI &amp; tools</a></p>
+</section>
   <p class="blog-note reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> New posts land every week. Get them in your inbox with SCM Daily Drop below.</p>
 </section>
 </main>
@@ -162,8 +175,8 @@
   </div>
   <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
 </footer>
-<script src="js/posts.js?v=59"></script>
+<script src="js/posts.js?v=60"></script>
 <script src="js/vendor/lenis.min.js?v=1.3.30"></script>
-<script src="js/main.js?v=84"></script>
+<script src="js/main.js?v=85"></script>
 </body>
 </html>

@@ -5,26 +5,26 @@
    - cat:   the group shown on the card and in the filter buttons
    - img:   a picture in the images or img folder
    - text:  one short line about the post
-   - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from posts/post-template.html */
+   - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from blog/post-template.html */
 const POSTS = [
   { title: 'The morning after a viral campaign', date: 'Dec 2026', cat: 'Supply chain',
     img: 'img/posts/viral-empty-shelves-cover-600.webp', text: 'Marketing gets the screenshot. Supply chain gets the phone call. Co-written with Fardin Raafi.',
     link: 'blog/viral-campaign-empty-shelves-supply-chain' },
   { title: 'How to change your Claude Code theme', date: 'Dec 2026', cat: 'AI & tools',
     img: 'img/posts/claude-code-theme-cover-600.webp', text: 'Three easy ways, with prompts to copy. No coding.',
-    link: 'posts/claude-code-theme' },
+    link: 'blog/claude-code-theme' },
   { title: 'n8n vs Hermes vs OpenClaw: which is best for beginners?', date: 'Dec 2026', cat: 'AI & tools',
     img: 'img/posts/n8n-hermes-openclaw-cover-600.webp', text: 'A conveyor belt, a trainee and a dispatcher: pick the one your job needs.',
-    link: 'posts/n8n-hermes-openclaw' },
+    link: 'blog/n8n-hermes-openclaw' },
   { title: 'Import 101: from first email to factory floor', date: 'Dec 2026', cat: 'Supply chain',
     img: 'img/posts/import-101-cover-600.webp', text: 'How an import starts and ends: two journeys, 9 steps, explained simply.',
-    link: 'posts/import-101' },
+    link: 'blog/import-101' },
   { title: 'Will vibe coding make you money?', date: 'Dec 2026', cat: 'AI & tools',
     img: 'img/posts/vibe-coding-money-cover-600.webp', text: 'Not the way you think. What you know × AI building = value.',
-    link: 'posts/vibe-coding-money' },
+    link: 'blog/vibe-coding-money' },
   { title: 'Do you still need a portfolio in the AI era?', date: 'Dec 2026', cat: 'AI & tools',
     img: 'img/posts/portfolio-ai-cover2-600.webp', text: 'How I built mine with Claude Code: $15 and one week.',
-    link: 'posts/portfolio-with-claude-code' },
+    link: 'blog/portfolio-with-claude-code' },
   { title: 'Claude Design is coming', date: 'Nov 2026', cat: 'AI & tools',
     img: 'img/posts/post-claude-600.jpg', text: 'From a text tool to a full creative workspace.',
     link: 'https://www.linkedin.com/in/abdullah-al-fahad1/recent-activity/all/' },

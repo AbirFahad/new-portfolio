@@ -1,6 +1,10 @@
 /* Home page features. Each numbered part does one job. */
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
+/* The scroll position, kept up to date by the first scroll listener. Effects read this instead of window.scrollY:
+   reading scrollY right after a style change makes the browser redo its styles and layout on the spot,
+   and the scroll effects did that many times a frame. */
+let SY = scrollY;
 /* "calm" = the device asks for less motion, so animations are skipped */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -8,6 +12,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
    It drives itself each frame (autoRaf). Links to #parts glide too and stop below the menu bar (scroll-margin-top in CSS).
    Boxes that scroll on their own (lists, pop-ups) still scroll. With "less motion" on, Lenis turns its smoothing off. */
 const lenis = window.Lenis ? new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true }) : null;
+// registered after Lenis's own listener, so Lenis already knows the new position and nothing is read from the page
+addEventListener('scroll', () => { SY = lenis ? lenis.animatedScroll : scrollY; }, { passive: true });
 // one way to glide the page: to a number (px from the top) or an element
 function glide(to, offset = 0) {
   if (lenis) return lenis.scrollTo(to, { offset, immediate: calm });
@@ -53,10 +59,15 @@ if (burger) {
 
 /* 3. Red top bar grows as you scroll */
 const bar = $('topbar');
+// the page height is stored when it changes, not read on every scroll frame (that forced a layout each time),
+// and the bar grows with a transform, which needs no layout at all
+let barMax = 0;
+const barSize = () => { barMax = document.body.scrollHeight - innerHeight; topbar(); };
 function topbar() {
-  const max = document.body.scrollHeight - innerHeight;
-  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  if (bar) bar.style.transform = 'scaleX(' + (barMax > 0 ? Math.min(1, SY / barMax) : 0).toFixed(4) + ')';
 }
+if ('ResizeObserver' in window) new ResizeObserver(barSize).observe(document.body);   // also used by the section titles
+addEventListener('resize', barSize); barSize();
 
 /* 4. Loader: red counter 0 → 100, then the cover slides away */
 // once per visit: on later pages (or coming back) it is skipped (the "seen" class, set in each page's head, hides it at once)
@@ -182,12 +193,17 @@ if (typeof POSTS !== 'undefined') {
   const own = POSTS.filter(p => !/^https?:/.test(p.link));  // only posts on this site, LinkedIn links stay hidden
   const list = $('blog-list');
   if (list) {
-    list.innerHTML = own.map(p => '<a class="bpost reveal" data-cat="' + slug(p.cat) + '" href="' + esc(p.link) + '"' + out(p.link) + '>'
+    const topic = list.dataset.cat;   // topic pages (blog/supply-chain, blog/ai-tools) show one group only
+    const shown = topic ? own.filter(p => slug(p.cat) === topic) : own;
+    list.innerHTML = shown.map(p => '<a class="bpost reveal" data-cat="' + slug(p.cat) + '" href="' + esc(p.link) + '"' + out(p.link) + '>'
       + '<span class="bp-img"><img src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async"></span>'
       + '<span class="bp-meta"><span>' + "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\"/><path pathLength=\"1\" d=\"M16 2v4\"/><path pathLength=\"1\" d=\"M8 2v4\"/><path pathLength=\"1\" d=\"M3 10h18\"/></svg>" + esc(p.date) + '</span><span>' + "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z\"/><path pathLength=\"1\" d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path pathLength=\"1\" d=\"M12 11h4M12 16h4M8 11h.01M8 16h.01\"/></svg>" + esc(p.cat) + '</span></span>'
       + '<h2>' + esc(p.title) + '</h2><p>' + esc(p.text) + '</p><span class="bp-more">Keep reading <i>→</i></span></a>').join('');
     const cats = [...new Set(own.map(p => p.cat))];
-    $('blog-filters').innerHTML = '<button class="on" data-f="all" aria-pressed="true">All</button>'
+    // on a topic page the buttons are links to the other topic pages
+    if (topic) $('blog-filters').innerHTML = '<a class="flt" href="blog">All</a>'
+      + cats.map(c => '<a class="flt' + (slug(c) === topic ? ' on" aria-current="page' : '') + '" href="blog/' + slug(c) + '">' + esc(c) + '</a>').join('');
+    else $('blog-filters').innerHTML = '<button class="on" data-f="all" aria-pressed="true">All</button>'
       + cats.map(c => '<button data-f="' + slug(c) + '" aria-pressed="false">' + esc(c) + '</button>').join('');
   }
   const home = document.querySelector('.posts .post-grid');
@@ -211,10 +227,11 @@ else {
 const ghosts = document.querySelectorAll('.slide');
 function slide() {
   if (calm) return;
-  ghosts.forEach(g => {
-    const r = g.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    g.style.transform = 'translateX(' + ((r.top - innerHeight / 2) * .4) + 'px)';
+  const vh = innerHeight, rs = [...ghosts].map(g => g.getBoundingClientRect());   // measure all, then move all
+  ghosts.forEach((g, k) => {
+    const r = rs[k];
+    if (r.bottom < 0 || r.top > vh) return;
+    g.style.transform = 'translateX(' + ((r.top - vh / 2) * .4) + 'px)';
   });
 }
 
@@ -259,24 +276,39 @@ const REACH = 190;          // how far from the cursor dots light up
 let aim = null, litDots = new Map(), running = false;  // litDots: how lit each dot is, 0 to 1
 // a phone's address bar sliding away counts as a resize: only react when the width really changes
 function onWidth(fn) { let w = innerWidth; addEventListener('resize', () => { if (!phone || innerWidth !== w) { w = innerWidth; fn(); } }); }
+let netW = innerWidth, netH = innerHeight;   // stored: reading the window size every frame can force a layout
 function buildNet() {
   const dpr = Math.min(1.5, devicePixelRatio || 1);
-  net.width = innerWidth * dpr; net.height = innerHeight * dpr; nc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  netW = innerWidth; netH = innerHeight;
+  net.width = netW * dpr; net.height = netH * dpr; nc.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawNet();
 }
+// the dot colour is read once (reading styles every frame forced the browser to restyle the page every frame)
+let netInk = '', netLight = root.classList.contains('light');
+new MutationObserver(() => {   // the page's own classes change while scrolling too: only a theme switch matters here
+  const l = root.classList.contains('light'); if (l === netLight) return;
+  netLight = l; netInk = ''; if (net.width) drawNet();
+}).observe(root, { attributes: true, attributeFilter: ['class'] });
 function drawNet() {
-  const W = innerWidth, Hh = innerHeight, gap = W < 700 ? 26 : 30, sy = scrollY * PAR, next = new Map();
+  const W = netW, Hh = netH, gap = W < 700 ? 26 : 30, sy = SY * PAR, next = new Map(), lit = [];
   nc.clearRect(0, 0, W, Hh);
-  nc.fillStyle = getComputedStyle(root).getPropertyValue('--ac').trim();
+  nc.fillStyle = netInk || (netInk = getComputedStyle(root).getPropertyValue('--ac').trim());
+  // all the resting dots go in one path and one fill; only the lit ones are drawn one by one
+  nc.globalAlpha = .05; nc.beginPath();
   for (let r = Math.floor(sy / gap), y = r * gap - sy; y < Hh + gap; r++, y += gap) {
     for (let c = 0, x = gap / 2; x < W; c++, x += gap) {
       const id = r * 1000 + c, q = aim ? Math.hypot(x - aim.x, y - aim.y) / REACH : 1;
       const near = q < 1 ? Math.sin(Math.PI * q ** 1.4) : 0;  // nothing in the middle, strongest on the circle, nothing at the edge
       const old = litDots.get(id) || 0, k = Math.max(old * .95, old + (near - old) * .2);
-      if (k > .01) next.set(id, k);
-      nc.globalAlpha = .05 + .6 * k;
-      nc.beginPath(); nc.arc(x, y, 1.2 + 1.3 * k, 0, 7); nc.fill();
+      if (k > .01) { next.set(id, k); lit.push(x, y, k); }
+      else { nc.moveTo(x + 1.2, y); nc.arc(x, y, 1.2, 0, 7); }
     }
+  }
+  nc.fill();
+  for (let i = 0; i < lit.length; i += 3) {
+    const k = lit[i + 2];
+    nc.globalAlpha = .05 + .6 * k;
+    nc.beginPath(); nc.arc(lit[i], lit[i + 1], 1.2 + 1.3 * k, 0, 7); nc.fill();
   }
   nc.globalAlpha = 1;
   litDots = next;
@@ -320,9 +352,11 @@ if (document.fonts) document.fonts.ready.then(fitTitles);
 
 function draw() {
   if (!running && !phone) drawNet();
-  const end = scrollY + innerHeight > root.scrollHeight - 4;  // at the very bottom every title is full
-  heads.forEach(h => {
-    const r = h.getBoundingClientRect();
+  const end = SY >= barMax - 4;  // at the very bottom every title is full
+  // measure every title first, then write: alternating the two made the browser re-lay out the page per title
+  const rs = [...heads].map(h => h.getBoundingClientRect());
+  heads.forEach((h, k) => {
+    const r = rs[k];
     if (r.bottom < -innerHeight || r.top > innerHeight * 1.2) return;
     h.style.setProperty('--f', (calm || end ? 100 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .45))) * 100) + '%');
   });
@@ -397,7 +431,7 @@ let ticking = false;
 function onScroll() {
   if (ticking) return;
   ticking = true;
-  requestAnimationFrame(() => { topbar(); slide(); light(); fillLines(); draw(); footerLift(); wipe(); ride(); ticking = false; });
+  requestAnimationFrame(() => { slide(); light(); fillLines(); draw(); footerLift(); wipe(); ride(); topbar(); ticking = false; });   // topbar only writes, so it goes last
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
@@ -513,11 +547,14 @@ if (back) back.onclick = e => {
 /* 13. Page titles drop in letter by letter after the loader; the Experience
    route line draws itself; timelines fill red as you scroll (fillLines() runs in part 8) */
 document.querySelectorAll('[data-split]').forEach(el => {
-  el.setAttribute('aria-label', el.textContent);
+  el.setAttribute('aria-label', el.textContent.trim());
+  const hid = el.querySelector('.vh');   // words for search engines and screen readers only: kept whole, not dropped in
+  if (hid) hid.remove();
   let n = 0;
   // each word stays in one piece (class "w"), so a long title wraps between words, never mid-word
   el.innerHTML = el.textContent.split(' ').map(w => '<span class="w">' + [...w].map(c =>
     '<span class="ch" aria-hidden="true" style="--i:' + n + ';--r:' + (n++ % 2 ? -12 : 10) + 'deg">' + c + '</span>').join('') + '</span>').join(' ');
+  if (hid) el.append(hid);
 });
 setTimeout(() => document.querySelectorAll('[data-split], .route').forEach(el => el.classList.add('go')), calm || !loader ? 0 : 1100);
 
@@ -777,10 +814,14 @@ document.querySelectorAll('form.mailbox').forEach(f => f.addEventListener('submi
 /* 21. Hover extras on computers with a mouse: a soft red light follows the
    cursor inside cards, and round buttons lean towards the cursor (magnet) */
 if (!calm && matchMedia('(hover: hover)').matches) {
+  let spotR = new WeakMap();
+  const spotReset = () => { spotR = new WeakMap(); };
+  addEventListener('scroll', spotReset, { passive: true }); addEventListener('resize', spotReset);
   addEventListener('pointermove', e => {
     const c = e.target.closest && e.target.closest('.box, .post, .card');
     if (!c) return;
-    const r = c.getBoundingClientRect();
+    let r = spotR.get(c);   // measured once per hover, not on every move
+    if (!r) { r = c.getBoundingClientRect(); spotR.set(c, r); }
     c.style.setProperty('--mx', e.clientX - r.left + 'px');
     c.style.setProperty('--my', e.clientY - r.top + 'px');
   }, { passive: true });
@@ -1066,8 +1107,8 @@ if (wl) {
     };
     const update = () => {
       ticking = false;
-      const vh = innerHeight, now = performance.now(), v = (scrollY - lastY) / Math.max(16, now - lastT);
-      lastY = scrollY; lastT = now;
+      const vh = innerHeight, now = performance.now(), v = (SY - lastY) / Math.max(16, now - lastT);
+      lastY = SY; lastT = now;
       if (!allFull()) { sloshTo = clamp(-v * 5, -7, 7); if (!sloshRaf) sloshRaf = requestAnimationFrame(sloshTick); }
       tanks.forEach(t => {
         if (t.full) return;
@@ -1105,8 +1146,19 @@ if (wl) {
     const waves = [...card.querySelectorAll('.wl-label, .wl-title, .wl-sub, .wl-desc, .wl-list li, .wl-ic')];
     waves.forEach(w => w.classList.add('wl-w'));
     const S = { active: false, raf: 0, w: 0, h: 0, mouse: { x: 0, y: 0 }, exit: { x: 0, y: 0 }, m: { x: 0, y: 0, s: 0 }, d: { x: 0, y: 0, s: 0 }, disc: 0,
-      sp: { tx: [0, 0, 0], ty: [0, 0, 0], cx: [0, 0, 0], cy: [0, 0, 0], ax: [0, 0, 0], ay: [0, 0, 0] } };   // springs: [position, speed, target]
-    const local = e => { const r = card.getBoundingClientRect(); S.w = r.width; S.h = r.height; return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      sp: { wx: [0, 0, 0], wy: [0, 0, 0], cx: [0, 0, 0], cy: [0, 0, 0], ax: [0, 0, 0], ay: [0, 0, 0] } };   // springs: [position, speed, target]
+    // measured once per hover (and again after a scroll or resize), not on every mouse move: reading layout
+    // right after the springs write styles made the browser restyle the page several times a frame
+    let R = null;
+    const measure = () => {
+      const r = card.getBoundingClientRect(), c = cell.getBoundingClientRect();
+      R = { l: r.left - S.sp.wx[0], t: r.top - S.sp.wy[0], cx: c.left + c.width / 2, cy: c.top + c.height / 2,
+        gx: go.offsetLeft + go.offsetWidth / 2, gy: go.offsetTop + go.offsetHeight / 2 };
+      S.w = r.width; S.h = r.height;
+    };
+    addEventListener('scroll', () => { R = null; }, { passive: true });
+    addEventListener('resize', () => { R = null; }, { passive: true });
+    const local = e => { if (!R) measure(); return { x: e.clientX - R.l - S.sp.wx[0], y: e.clientY - R.t - S.sp.wy[0] }; };
     const cover = (x, y) => (Math.max(Math.hypot(x, y), Math.hypot(S.w - x, y), Math.hypot(x, S.h - y), Math.hypot(S.w - x, S.h - y)) * 2 + 60) / BASE;
     // text flips as the white reaches it, and flips back in reverse as it drains
     const ripple = (pt, draining) => {
@@ -1123,20 +1175,21 @@ if (wl) {
       S.m.x = ease(S.m.x, tgt.x, S.active ? 0.08 : 0.14);
       S.m.y = ease(S.m.y, tgt.y, S.active ? 0.08 : 0.14);
       S.m.s = ease(S.m.s, S.active ? cover(S.m.x, S.m.y) : 0, S.active ? 0.13 : 0.12);
-      main.style.transform = `translate3d(${S.m.x - BASE / 2}px,${S.m.y - BASE / 2}px,0) scale(${S.m.s.toFixed(3)})`;
+      main.style.transform = `translate(${S.m.x - BASE / 2}px,${S.m.y - BASE / 2}px) scale(${S.m.s.toFixed(3)})`;
       let lead = S.active ? S.mouse : S.m;   // droplets chase each other: a stretchy liquid tail
       trail.forEach(t => {
         t.x = ease(t.x, lead.x, t.k); t.y = ease(t.y, lead.y, t.k); t.s = ease(t.s, S.active ? 1 : 0, S.active ? 0.12 : 0.2);
-        t.el.style.transform = `translate3d(${t.x - t.size / 2}px,${t.y - t.size / 2}px,0) scale(${t.s.toFixed(3)})`;
+        t.el.style.transform = `translate(${t.x - t.size / 2}px,${t.y - t.size / 2}px) scale(${t.s.toFixed(3)})`;
         lead = t;
       });
       S.d.x = ease(S.d.x, S.mouse.x, 0.2); S.d.y = ease(S.d.y, S.mouse.y, 0.2);
-      const gx = go.offsetLeft + go.offsetWidth / 2 + S.sp.ax[0], gy = go.offsetTop + go.offsetHeight / 2 + S.sp.ay[0];
+      if (!R) measure();
+      const gx = R.gx + S.sp.ax[0], gy = R.gy + S.sp.ay[0];
       const near = clamp(1 - Math.hypot(S.d.x - gx, S.d.y - gy) / 160);
       S.d.s = ease(S.d.s, S.active ? 0.8 + near * 0.5 : 0, 0.15);
-      drop.style.transform = `translate3d(${S.d.x - 15}px,${S.d.y - 15}px,0) scale(${S.d.s.toFixed(3)})`;
+      drop.style.transform = `translate(${S.d.x - 15}px,${S.d.y - 15}px) scale(${S.d.s.toFixed(3)})`;
       S.disc = ease(S.disc, S.active ? 1 + near * 0.12 : 0, 0.14);
-      disc.style.transform = `translate3d(${gx - 24}px,${gy - 24}px,0) scale(${S.disc.toFixed(3)})`;
+      disc.style.transform = `translate(${gx - 24}px,${gy - 24}px) scale(${S.disc.toFixed(3)})`;
       let moving = false;
       const steps = Math.max(1, Math.round(dt * 60));
       for (const k in S.sp) {
@@ -1145,11 +1198,12 @@ if (wl) {
         if (Math.abs(c[2] - c[0]) > 0.02 || Math.abs(c[1]) > 0.02) moving = true;
         card.style.setProperty('--' + k, c[0].toFixed(2) + 'px');
       }
-      card.style.setProperty('--rot', clamp(S.sp.tx[1] * 0.6, -3, 3).toFixed(2) + 'deg');   // a little jelly tilt from sideways speed
+      card.style.setProperty('--wrot', clamp(S.sp.wx[1] * 0.6, -3, 3).toFixed(2) + 'deg');   // a little jelly tilt from sideways speed
       const settled = !S.active && S.m.s < 0.01 && S.d.s < 0.01 && S.disc < 0.01 && trail.every(t => t.s < 0.01) && !moving;
-      if (settled) { S.raf = 0; last = 0; } else S.raf = requestAnimationFrame(tick);
+      if (settled) { S.raf = 0; last = 0; card.classList.remove('pouring'); [main, drop, disc, ...trail.map(t => t.el)].forEach(el => { el.style.transform = ''; }); }   // at rest: back to the stylesheet's scale(0), no GPU layers kept
+      else S.raf = requestAnimationFrame(tick);
     };
-    const kick = () => { if (!S.raf) S.raf = requestAnimationFrame(tick); };
+    const kick = () => { if (!S.raf) { card.classList.add('pouring'); S.raf = requestAnimationFrame(tick); } };
     const enter = pt => {
       S.active = true; S.mouse = pt;
       if (S.m.s < 0.05) { S.m.x = S.d.x = pt.x; S.m.y = S.d.y = pt.y; trail.forEach(t => { t.x = pt.x; t.y = pt.y; }); }
@@ -1161,22 +1215,21 @@ if (wl) {
       for (const k in S.sp) S.sp[k][2] = 0;
       ripple(pt, true); card.classList.remove('is-wet'); kick();
     };
-    card.addEventListener('pointerenter', e => enter(local(e)));
+    card.addEventListener('pointerenter', e => { R = null; enter(local(e)); });
     card.addEventListener('pointerleave', e => leave(local(e)));
     card.addEventListener('pointermove', e => {
       const pt = local(e); S.mouse = pt;
       if (fine && !calm) {
-        const cr = cell.getBoundingClientRect();   // measured from the cell, which doesn't move
-        const dx = e.clientX - (cr.left + cr.width / 2), dy = e.clientY - (cr.top + cr.height / 2);
-        S.sp.tx[2] = clamp(dx * 0.09, -28, 28); S.sp.ty[2] = clamp(dy * 0.12, -20, 20);
+        const dx = e.clientX - R.cx, dy = e.clientY - R.cy;   // from the cell's middle, which doesn't move
+        S.sp.wx[2] = clamp(dx * 0.09, -28, 28); S.sp.wy[2] = clamp(dy * 0.12, -20, 20);
         S.sp.cx[2] = clamp(dx * 0.035, -12, 12); S.sp.cy[2] = clamp(dy * 0.05, -9, 9);
-        const adx = pt.x - (go.offsetLeft + go.offsetWidth / 2), ady = pt.y - (go.offsetTop + go.offsetHeight / 2), pull = clamp(1 - Math.hypot(adx, ady) / 200);
+        const adx = pt.x - R.gx, ady = pt.y - R.gy, pull = clamp(1 - Math.hypot(adx, ady) / 200);
         S.sp.ax[2] = adx * 0.55 * pull; S.sp.ay[2] = ady * 0.55 * pull;
       }
       kick();
     });
     // keyboard: the same pour, from the middle
-    card.addEventListener('focus', () => { if (card.matches(':focus-visible')) { local({ clientX: 0, clientY: 0 }); enter({ x: S.w / 2, y: S.h / 2 }); } });
+    card.addEventListener('focus', () => { if (card.matches(':focus-visible')) { R = null; local({ clientX: 0, clientY: 0 }); enter({ x: S.w / 2, y: S.h / 2 }); } });
     card.addEventListener('blur', () => { if (card.classList.contains('is-wet')) leave({ x: S.w / 2, y: S.h + 40 }); });
   });
 
@@ -1207,7 +1260,7 @@ document.querySelectorAll('.rbento .box').forEach(box => {
       wait = false;
       const raw = clamp((innerHeight * .98 - box.getBoundingClientRect().top) / (innerHeight * .55));
       box.style.setProperty('--fill', (raw * (2 - raw)).toFixed(4));
-      if (raw >= 1) { box.classList.add('bx-full'); removeEventListener('scroll', onFill); }
+      if (raw >= 1) { box.classList.add('bx-full'); removeEventListener('scroll', onFill); setTimeout(() => tank.remove(), 1500); }   // gone for good: its bubbles stop running
     };
     const onFill = () => { if (!wait) { wait = true; requestAnimationFrame(fill); } };
     addEventListener('scroll', onFill, { passive: true });
@@ -1225,7 +1278,12 @@ document.querySelectorAll('.rbento .box').forEach(box => {
   const words = [...box.querySelectorAll('h3, .tline strong, .tline span, p > *, :scope > span, :scope > strong, .bx-ic, .tools-k')];
   words.forEach(w => w.classList.add('bx-w'));
   const S = { active: false, raf: 0, w: 0, h: 0, mouse: { x: 0, y: 0 }, exit: { x: 0, y: 0 }, m: { x: 0, y: 0, s: 0 }, sp: { bx: [0, 0, 0], by: [0, 0, 0] } };
-  const local = e => { const r = box.getBoundingClientRect(); S.w = r.width; S.h = r.height; return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  // measured once per hover (and again after a scroll or resize), not on every mouse move (see the Wins cards)
+  let R = null;
+  const measure = () => { const r = box.getBoundingClientRect(); R = { l: r.left - S.sp.bx[0], t: r.top - S.sp.by[0] }; S.w = r.width; S.h = r.height; };
+  addEventListener('scroll', () => { R = null; }, { passive: true });
+  addEventListener('resize', () => { R = null; }, { passive: true });
+  const local = e => { if (!R) measure(); return { x: e.clientX - R.l - S.sp.bx[0], y: e.clientY - R.t - S.sp.by[0] }; };
   const cover = (x, y) => (Math.max(Math.hypot(x, y), Math.hypot(S.w - x, y), Math.hypot(x, S.h - y), Math.hypot(S.w - x, S.h - y)) * 2 + 60) / BASE;
   const ripple = (pt, draining) => {
     const r = box.getBoundingClientRect();
@@ -1241,11 +1299,11 @@ document.querySelectorAll('.rbento .box').forEach(box => {
     S.m.x = ease(S.m.x, tgt.x, S.active ? .08 : .14);
     S.m.y = ease(S.m.y, tgt.y, S.active ? .08 : .14);
     S.m.s = ease(S.m.s, S.active ? cover(S.m.x, S.m.y) : 0, S.active ? .13 : .12);
-    main.style.transform = `translate3d(${S.m.x - BASE / 2}px,${S.m.y - BASE / 2}px,0) scale(${S.m.s.toFixed(3)})`;
+    main.style.transform = `translate(${S.m.x - BASE / 2}px,${S.m.y - BASE / 2}px) scale(${S.m.s.toFixed(3)})`;
     let lead = S.active ? S.mouse : S.m;
     trail.forEach(t => {
       t.x = ease(t.x, lead.x, t.k); t.y = ease(t.y, lead.y, t.k); t.s = ease(t.s, S.active ? 1 : 0, S.active ? .12 : .2);
-      t.el.style.transform = `translate3d(${t.x - t.size / 2}px,${t.y - t.size / 2}px,0) scale(${t.s.toFixed(3)})`;
+      t.el.style.transform = `translate(${t.x - t.size / 2}px,${t.y - t.size / 2}px) scale(${t.s.toFixed(3)})`;
       lead = t;
     });
     let moving = false;
@@ -1257,11 +1315,12 @@ document.querySelectorAll('.rbento .box').forEach(box => {
       box.style.setProperty('--' + k, c[0].toFixed(2) + 'px');
     }
     box.style.setProperty('--brot', clamp(S.sp.bx[1] * .5, -2.5, 2.5).toFixed(2) + 'deg');
-    if (!S.active && S.m.s < .01 && trail.every(t => t.s < .01) && !moving) { S.raf = 0; last = 0; } else S.raf = requestAnimationFrame(tick);
+    if (!S.active && S.m.s < .01 && trail.every(t => t.s < .01) && !moving) { S.raf = 0; last = 0; box.classList.remove('pouring'); [main, ...trail.map(t => t.el)].forEach(el => { el.style.transform = ''; }); }
+    else S.raf = requestAnimationFrame(tick);
   };
-  const kick = () => { if (!S.raf) S.raf = requestAnimationFrame(tick); };
+  const kick = () => { if (!S.raf) { box.classList.add('pouring'); S.raf = requestAnimationFrame(tick); } };
   box.addEventListener('pointerenter', e => {
-    const pt = local(e); S.active = true; S.mouse = pt;
+    R = null; const pt = local(e); S.active = true; S.mouse = pt;
     if (S.m.s < .05) { S.m.x = pt.x; S.m.y = pt.y; trail.forEach(t => { t.x = pt.x; t.y = pt.y; }); }
     ripple(pt); box.classList.add('is-wet'); kick();
   });
@@ -1389,7 +1448,7 @@ const rib = document.querySelector('.ribbon'), ribAnim = rib && rib.querySelecto
 if (rib && ribAnim && !calm) {
   let lastY = scrollY, speed = 0, dir = 1, inView = false, looping = false;
   const step = () => {
-    const d = scrollY - lastY; lastY = scrollY;
+    const d = SY - lastY; lastY = SY;
     speed += (d - speed) * .12;              // smoothed px per frame
     if (Math.abs(d) > .5) dir = d > 0 ? 1 : -1;
     ribAnim.playbackRate = dir * (1 + Math.min(Math.abs(speed), 60) / 4);
@@ -1433,3 +1492,10 @@ document.querySelectorAll('.posts .post-grid .post').forEach((c, k) => {
   c.style.setProperty('--dx', (1 - k % 3) * 120 + 'px');
   c.style.setProperty('--dr', ((k % 2 ? 1 : -1) * (7 + k * 3)) + 'deg');
 });
+
+/* 30. Sections that are off screen pause their looping animations (bubbles, waves, pulses, marquees),
+   so the browser only works on what you can see. They pick up where they left off on the way back. */
+if ('IntersectionObserver' in window) {
+  const away = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-away', !e.isIntersecting)), { rootMargin: '200px 0px' });
+  document.querySelectorAll('main > section, main > .ribbon-wrap, footer').forEach(s => away.observe(s));
+}

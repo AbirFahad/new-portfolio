@@ -50,7 +50,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 .loader.hide{pointer-events:none}
 
 /* Red reading bar along the top */
-.topbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:30}
+.topbar{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 0;background:var(--grad);z-index:30}
 
 /* Menu bar */
 .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:16px 4vw;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
@@ -76,7 +76,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 /* Shared: section heads, red pill tag, giant faint word behind */
 section{position:relative;padding:110px 5vw}
 /* film grain over everything (like the reference), jumps a few times a second */
-html::after{content:"";position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(5) infinite}
+html::after{content:"";position:fixed;inset:-12%;z-index:70;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(5) infinite}
 html.light::after{opacity:.05}
 @keyframes grain{20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}}
 /* one long red line from the top of the page to the bottom, behind everything; it draws itself as you scroll (js part 8b) */
@@ -622,10 +622,10 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}
 
 /* Filter buttons (Skills and Gallery) */
 .filters{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-.filters button{font:inherit;font-weight:700;font-size:14px;padding:10px 20px;border-radius:99px;border:1px solid var(--ln);background:var(--bg2);color:var(--tx);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.34,1.56,.64,1)}
-.filters button:active{transform:scale(.92)}
-@media (hover:hover) and (pointer:fine){.filters button:hover{border-color:var(--ac)}}
-.filters button.on{background:#c42a19;border-color:#c42a19;color:#fff}
+.filters :is(button,a.flt){font:inherit;font-weight:700;font-size:14px;padding:10px 20px;border-radius:99px;border:1px solid var(--ln);background:var(--bg2);color:var(--tx);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.34,1.56,.64,1)}
+.filters :is(button,a.flt):active{transform:scale(.92)}
+@media (hover:hover) and (pointer:fine){.filters :is(button,a.flt):hover{border-color:var(--ac)}}
+.filters :is(button,a.flt).on{background:#c42a19;border-color:#c42a19;color:#fff}
 [data-cat]:not([hidden]){animation:pop .45s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes pop{from{transform:scale(.9)}}
 
@@ -1434,7 +1434,7 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
 .wl-card{--accent:var(--ac);--ink:#141414;position:relative;display:flex;flex-direction:column;height:100%;min-height:230px;
   padding:26px 26px 84px;border-radius:22px;overflow:hidden;isolation:isolate;background:var(--bg2);color:#fff;text-decoration:none;outline:none;
   box-shadow:inset 0 0 0 1px rgb(255 255 255 / .07),0 18px 40px -26px color-mix(in srgb,var(--accent) calc(var(--fill,1) * 100%),transparent);
-  transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--rot,0deg));transition:box-shadow .5s}
+  transform:translate3d(var(--wx,0px),var(--wy,0px),0) rotate(var(--wrot,0deg));transition:box-shadow .5s}
 .wl-card.is-wet,.wl-card:focus-visible{box-shadow:inset 0 1px 0 rgb(255 255 255 / .5),0 34px 70px -28px var(--accent)}
 .wl-card:focus-visible{outline:2px solid var(--tx);outline-offset:4px}
 /* film grain + soft top sheen */
@@ -1446,9 +1446,9 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
 .wl-tank{z-index:0}
 .wl-flood{z-index:1;filter:url(#goo-big)}
 .wl-ink{z-index:2;filter:url(#goo-small)}
-.wl-blob{position:absolute;left:0;top:0;border-radius:50%;background:#fff;will-change:transform;transform:scale(0)}
+.wl-blob{position:absolute;left:0;top:0;border-radius:50%;background:#fff;transform:scale(0)}
 /* the orange drop that trails the cursor and the disc that becomes the arrow button on white */
-.wl-drop,.wl-disc{position:absolute;left:0;top:0;border-radius:50%;background:var(--accent);will-change:transform;transform:scale(0)}
+.wl-drop,.wl-disc{position:absolute;left:0;top:0;border-radius:50%;background:var(--accent);transform:scale(0)}
 .wl-card > .wl-label,.wl-card > .wl-head,.wl-card > .wl-desc,.wl-card > .wl-list,.wl-card > .wl-stats,.wl-card > .wl-chips{position:relative;z-index:4;translate:var(--cx,0px) var(--cy,0px)}
 .wl-liquid{position:absolute;left:-10%;right:-10%;bottom:-40px;height:calc(var(--fill,1) * (100% + 34px) + 40px);
   background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 86%,#ffb340),var(--accent) 45%,color-mix(in srgb,var(--accent) 88%,#000));transform:skewY(var(--slosh,0deg));transform-origin:50% 100%}
@@ -1684,3 +1684,21 @@ html.light .what .lit .lw{color:rgb(255 255 255 / .35)}
 /* Small finishing details from the same review */
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media (max-width:600px){ .rb small{font-size:12.5px} }
+
+/* Off-screen sections pause their looping animations (main.js part 30) */
+.is-away,.is-away *,.is-away *::before,.is-away *::after{animation-play-state:paused!important}
+/* GPU hints only while the liquid is moving (permanent ones kept 60 idle layers alive) */
+.pouring :is(.wl-blob,.wl-drop,.wl-disc){will-change:transform}
+/* off-screen sections drop their bubbles and waves completely, so they hold no layers either */
+.is-away :is(.bx-bub,.wl-bub,.bx-wave,.wl-wave){display:none}
+/* Blog topic links (topic pages) look like the filter buttons */
+.filters a.flt{display:inline-block;text-decoration:none}
+/* Blog "Start here" list: plain links Google can follow, under the cards */
+.start-here{max-width:720px;margin:56px auto 0;padding:28px 30px;border:1px solid var(--ln);border-radius:22px;background:var(--bg2)}
+.start-here :is(h2,h3){font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em;margin:0 0 14px}
+.start-here ol{margin:0 0 16px;padding-left:22px;display:grid;gap:10px}
+.start-here a{color:var(--tx);text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:4px;text-decoration-thickness:2px}
+.start-here li::marker{color:var(--ac);font-weight:800}
+.start-here p{margin:0;color:var(--mu)}
+@media (hover:hover) and (pointer:fine){.start-here a:hover{color:var(--ac)}}
+@media (max-width:600px){.start-here{margin-top:40px;padding:22px 20px}.start-here li{padding-block:4px}}
