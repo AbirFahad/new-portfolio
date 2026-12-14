@@ -193,17 +193,12 @@ if (typeof POSTS !== 'undefined') {
   const own = POSTS.filter(p => !/^https?:/.test(p.link));  // only posts on this site, LinkedIn links stay hidden
   const list = $('blog-list');
   if (list) {
-    const topic = list.dataset.cat;   // topic pages (blog/supply-chain, blog/ai-tools) show one group only
-    const shown = topic ? own.filter(p => slug(p.cat) === topic) : own;
-    list.innerHTML = shown.map(p => '<a class="bpost reveal" data-cat="' + slug(p.cat) + '" href="' + esc(p.link) + '"' + out(p.link) + '>'
+    list.innerHTML = own.map(p => '<a class="bpost reveal" data-cat="' + slug(p.cat) + '" href="' + esc(p.link) + '"' + out(p.link) + '>'
       + '<span class="bp-img"><img src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async"></span>'
       + '<span class="bp-meta"><span>' + "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\"/><path pathLength=\"1\" d=\"M16 2v4\"/><path pathLength=\"1\" d=\"M8 2v4\"/><path pathLength=\"1\" d=\"M3 10h18\"/></svg>" + esc(p.date) + '</span><span>' + "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z\"/><path pathLength=\"1\" d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path pathLength=\"1\" d=\"M12 11h4M12 16h4M8 11h.01M8 16h.01\"/></svg>" + esc(p.cat) + '</span></span>'
       + '<h2>' + esc(p.title) + '</h2><p>' + esc(p.text) + '</p><span class="bp-more">Keep reading <i>→</i></span></a>').join('');
     const cats = [...new Set(own.map(p => p.cat))];
-    // on a topic page the buttons are links to the other topic pages
-    if (topic) $('blog-filters').innerHTML = '<a class="flt" href="blog">All</a>'
-      + cats.map(c => '<a class="flt' + (slug(c) === topic ? ' on" aria-current="page' : '') + '" href="blog/' + slug(c) + '">' + esc(c) + '</a>').join('');
-    else $('blog-filters').innerHTML = '<button class="on" data-f="all" aria-pressed="true">All</button>'
+    $('blog-filters').innerHTML = '<button class="on" data-f="all" aria-pressed="true">All</button>'
       + cats.map(c => '<button data-f="' + slug(c) + '" aria-pressed="false">' + esc(c) + '</button>').join('');
   }
   const home = document.querySelector('.posts .post-grid');

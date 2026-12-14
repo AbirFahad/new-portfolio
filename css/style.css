@@ -622,10 +622,10 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;border:0}
 
 /* Filter buttons (Skills and Gallery) */
 .filters{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-.filters :is(button,a.flt){font:inherit;font-weight:700;font-size:14px;padding:10px 20px;border-radius:99px;border:1px solid var(--ln);background:var(--bg2);color:var(--tx);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.34,1.56,.64,1)}
-.filters :is(button,a.flt):active{transform:scale(.92)}
-@media (hover:hover) and (pointer:fine){.filters :is(button,a.flt):hover{border-color:var(--ac)}}
-.filters :is(button,a.flt).on{background:#c42a19;border-color:#c42a19;color:#fff}
+.filters button{font:inherit;font-weight:700;font-size:14px;padding:10px 20px;border-radius:99px;border:1px solid var(--ln);background:var(--bg2);color:var(--tx);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.34,1.56,.64,1)}
+.filters button:active{transform:scale(.92)}
+@media (hover:hover) and (pointer:fine){.filters button:hover{border-color:var(--ac)}}
+.filters button.on{background:#c42a19;border-color:#c42a19;color:#fff}
 [data-cat]:not([hidden]){animation:pop .45s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes pop{from{transform:scale(.9)}}
 
@@ -1691,8 +1691,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .pouring :is(.wl-blob,.wl-drop,.wl-disc){will-change:transform}
 /* off-screen sections drop their bubbles and waves completely, so they hold no layers either */
 .is-away :is(.bx-bub,.wl-bub,.bx-wave,.wl-wave){display:none}
-/* Blog topic links (topic pages) look like the filter buttons */
-.filters a.flt{display:inline-block;text-decoration:none}
 /* Blog "Start here" list: plain links Google can follow, under the cards */
 .start-here{max-width:720px;margin:56px auto 0;padding:28px 30px;border:1px solid var(--ln);border-radius:22px;background:var(--bg2)}
 .start-here :is(h2,h3){font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em;margin:0 0 14px}
@@ -1702,3 +1700,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .start-here p{margin:0;color:var(--mu)}
 @media (hover:hover) and (pointer:fine){.start-here a:hover{color:var(--ac)}}
 @media (max-width:600px){.start-here{margin-top:40px;padding:22px 20px}.start-here li{padding-block:4px}}
+/* screen-reader / search-only words stay hidden even inside styled spans */
+.vh{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important;display:inline-block!important}
+/* Services: once the last card has landed, the pile holds still for a moment before the page scrolls on */
+@media (min-height:601px){.sv-stack::after{content:"";flex:none;height:28vh}}
