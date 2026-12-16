@@ -7,6 +7,9 @@
    - text:  one short line about the post
    - link:  where "Keep reading" goes: a LinkedIn post, or a page you made from blog/post-template.html */
 const POSTS = [
+  { title: 'The Semantic Tree Method: learn anything trunk first', date: 'Dec 2026', cat: 'Learning',
+    img: 'img/posts/semantic-tree-cover-600.webp', text: 'Trunk, then branches, then leaves. Four facts and a tree you can grow yourself.',
+    link: 'blog/semantic-tree-method' },
   { title: 'The morning after a viral campaign', date: 'Dec 2026', cat: 'Supply chain',
     img: 'img/posts/viral-empty-shelves-cover-600.webp', text: 'Marketing gets the screenshot. Supply chain gets the phone call. Co-written with Fardin Raafi.',
     link: 'blog/viral-campaign-empty-shelves-supply-chain' },

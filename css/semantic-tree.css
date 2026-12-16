@@ -1,0 +1,150 @@
+/* "The Semantic Tree Method" (blog/semantic-tree-method): this post's own look.
+   Four flip cards, a vague tea paragraph that clears up, the canary climbing a tree,
+   chess recall bars, a supply chain tree that grows (or drops its leaves), and three mistake cards.
+   Leaves are amber, the trunk is the page's text colour, the accent red marks what you press. */
+
+.st{--leaf:var(--ac2);--leaf-bg:color-mix(in srgb,var(--ac2) 16%,var(--bg2));--ease-out:cubic-bezier(.32,.72,0,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+
+/* shared: small segmented buttons */
+.st-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--bg3);border:1px solid var(--ln)}
+.st-seg button,.st-btn,.st-copy{font:inherit;font-size:14px;font-weight:700;color:var(--mu);background:none;border:0;border-radius:10px;padding:9px 14px;min-height:40px;cursor:pointer;transition:background-color .15s ease,color .15s ease,scale .15s var(--ease-out)}
+.st-seg button[aria-pressed="true"]{background:var(--ac-btn);color:#fff}
+.st-seg button:active,.st-btn:active,.st-copy:active{scale:.97}
+@media (hover:hover) and (pointer:fine){.st-seg button:not([aria-pressed="true"]):hover{color:var(--tx);background:var(--bg2)}}
+.st-btn{background:var(--ac-btn);color:#fff;padding:10px 18px}
+.st button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+
+/* ---------- 1. Four facts that flip ---------- */
+.st-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 10px}
+.st-fact{position:relative;display:grid;min-height:196px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;perspective:900px}
+.st-f-front,.st-f-back{grid-area:1/1;display:flex;flex-direction:column;padding:20px 22px;border-radius:20px;border:1px solid var(--ln);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:rotate .5s var(--ease-io),border-color .15s ease}
+.st-f-front{background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--ac) 16%,transparent),transparent 60%),var(--bg2)}
+.st-f-back{rotate:y 180deg;background:color-mix(in srgb,var(--ac2) 10%,var(--bg2));border-color:color-mix(in srgb,var(--ac2) 45%,var(--ln));font-size:16px;line-height:1.55;justify-content:center}
+.st-fact[aria-pressed="true"] .st-f-front{rotate:y -180deg}
+.st-fact[aria-pressed="true"] .st-f-back{rotate:y 0deg}
+.st-fact small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.st-f-back small{color:var(--ac2);margin-bottom:6px}
+.st-f-front b{margin:6px 0 2px;font-size:clamp(44px,6vw,60px);line-height:1;letter-spacing:-.03em;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+.st-f-front em{font-style:normal;font-size:16px;line-height:1.4;font-weight:600;max-width:24ch}
+.st-f-front i{margin-top:auto;padding-top:12px;font-style:normal;font-size:13px;color:var(--mu)}
+.st-f-front i::after{content:" \21BB"}
+@media (hover:hover) and (pointer:fine){.st-fact:hover .st-f-front{border-color:var(--ac)}}
+
+/* ---------- 2. The vague tea paragraph ---------- */
+.st-fog{margin:26px 0}
+.st-fog-card{padding:22px 24px;border-radius:20px;background:var(--bg2);border:1px dashed color-mix(in srgb,var(--mu) 55%,var(--ln))}
+.st-fog-card small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.st-fog-card p{margin:10px 0 16px;font-size:17px;line-height:1.85;filter:blur(.4px);transition:filter .3s ease}
+.st-fog.clear .st-fog-card{border-style:solid;border-color:color-mix(in srgb,var(--ac2) 50%,var(--ln))}
+.st-fog.clear .st-fog-card p{filter:none}
+.st-v{border-radius:6px;transition:background-color .3s ease,color .3s ease}
+.st-v::after{content:attr(data-m);display:inline-block;max-width:0;overflow:hidden;vertical-align:bottom;white-space:nowrap;opacity:0;margin-left:0;padding:0;border-radius:99px;font-size:12.5px;font-weight:700;line-height:1.7;color:#161616;background:var(--leaf);transition:max-width .4s var(--ease-io),opacity .3s ease,margin .4s var(--ease-io),padding .4s var(--ease-io)}
+.st-fog.clear .st-v{background:color-mix(in srgb,var(--ac2) 18%,transparent);color:var(--tx);padding:1px 3px}
+.st-fog.clear .st-v::after{max-width:24ch;opacity:1;margin-left:6px;padding:0 9px}
+.st-fog-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.st-topic{font-weight:800;color:var(--ac2)}
+.st-fog figcaption{margin-top:10px;color:var(--mu);font-size:14px;text-align:center}
+
+/* ---------- 3. The canary climbs ---------- */
+
+/* ---------- 4. Chess recall bars ---------- */
+.st-chess{margin:26px 0;padding:22px;border-radius:20px;background:var(--bg2);border:1px solid var(--ln)}
+.st-chess-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.st-chess-head b{font-size:17px}
+.st-bars{position:relative;display:grid;gap:12px}
+.st-bar{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;align-items:center;gap:12px;font-size:15px}
+.st-bar span{color:var(--mu);font-weight:600}
+.st-bar i{display:block;height:26px;border-radius:8px;background:linear-gradient(90deg,var(--ac),var(--ac2));transform-origin:left;scale:calc(var(--n) / 18) 1;transition:scale .6s var(--ease-io)}
+.st-bar b{font-size:20px;font-variant-numeric:tabular-nums;transition:opacity .2s ease}
+.st-rand-note{position:absolute;left:108px;right:46px;top:calc(100% + 8px);margin:0;font-size:14px;font-weight:700;color:var(--tx);opacity:0;transition:opacity .25s ease}
+.st-chess.rand .st-bar i{scale:.14 1;background:var(--mu)}
+.st-chess.rand .st-bar b{opacity:0}
+.st-chess.rand .st-rand-note{opacity:1}
+.st-chess figcaption{margin-top:42px;color:var(--mu);font-size:14px;text-align:center}
+
+/* ---------- 5. The supply chain tree ---------- */
+.st-tree{margin:26px 0;padding:22px;border-radius:20px;background:var(--bg2);border:1px solid var(--ln);overflow:hidden}
+.st-tree-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.st-tree-head b{font-size:17px}
+.st-stage{position:relative}
+.st-boughs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-bottom:26px}
+/* the bar every branch joins, and the trunk's own stem */
+.st-boughs::after{content:"";position:absolute;left:12.5%;right:12.5%;bottom:0;height:4px;border-radius:4px;background:var(--tx)}
+.st-bough{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.st-bough::after{content:"";width:4px;height:16px;margin-bottom:-26px;background:var(--tx);border-radius:4px 4px 0 0}
+.st-leaves{list-style:none;margin:0;padding:0;display:grid;gap:6px;justify-items:center}
+.st-leaves li{padding:5px 12px;border-radius:14px 3px 14px 3px;background:var(--leaf-bg);border:1px solid color-mix(in srgb,var(--leaf) 55%,var(--ln));font-size:13.5px;font-weight:700;line-height:1.4;text-align:center;color:var(--tx)}
+.st-branch{padding:7px 14px;border-radius:99px;background:var(--bg3);border:1.5px solid var(--tx);font-size:15px}
+.st-trunk{position:relative;max-width:470px;margin:26px auto 0;padding:14px 20px;border-radius:16px;text-align:center;background:color-mix(in srgb,var(--tx) 7%,var(--bg3));border:2px solid var(--tx)}
+.st-trunk::before{content:"";position:absolute;left:50%;top:-28px;width:14px;height:28px;translate:-50% 0;background:var(--tx);border-radius:3px 3px 0 0}
+.st-trunk small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+.st-trunk b{font-size:15.5px;line-height:1.5}
+.st-tree-msg{min-height:1.6em;margin:16px 0 0;text-align:center;font-weight:800;color:var(--ac)}
+.st-tree figcaption{margin-top:6px;color:var(--mu);font-size:14px;text-align:center}
+
+/* growth states: ghost (waiting) > t (trunk) > b (branches) > l (leaves); lf = leaves alone; fall = they drop */
+.st-trunk,.st-boughs::after,.st-bough::after,.st-branch,.st-leaves li{transition:opacity .45s ease,translate .5s var(--ease-out),rotate .5s var(--ease-out),scale .45s var(--ease-out)}
+.st-tree:not(.t) .st-trunk,.st-tree:not(.b) .st-boughs::after,.st-tree:not(.b) .st-bough::after,.st-tree:not(.b) .st-branch{opacity:.12}
+.st-tree:not(.t) .st-trunk{translate:0 8px}
+.st-tree:not(.b) .st-branch{scale:.92}
+.st-tree.b .st-branch{transition-delay:calc(var(--i) * 70ms)}
+.st-tree:not(.l):not(.lf) .st-leaves li{opacity:.1;scale:.85}
+.st-tree.l .st-leaves li,.st-tree.lf .st-leaves li{transition-delay:calc(var(--i) * 60ms + var(--j) * 90ms)}
+.st-tree.fall .st-leaves li{opacity:0;translate:calc((var(--j) - 1) * 18px) 190px;rotate:calc(var(--i) * 25deg - 50deg);transition:opacity .9s ease .35s,translate 1.1s cubic-bezier(.5,0,.75,0),rotate 1.1s ease;transition-delay:calc(var(--i) * 80ms + var(--j) * 120ms)}
+
+/* ---------- 6. Mistake cards ---------- */
+.st-mis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.st-mi{padding:18px 18px 16px;border-radius:18px;background:var(--bg2);border:1px solid var(--ln)}
+.st-mi-k{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--ac) 18%,var(--bg3));color:var(--ac);font-weight:800;font-size:14px}
+.art-body .st-mi h3{margin:12px 0 6px;font-size:18px;line-height:1.3}
+.st-mi p{margin:0;font-size:15px;line-height:1.6;color:var(--mu)}
+
+/* ---------- 7. Prompt with a copy button ---------- */
+.st-prompt{position:relative;padding-right:92px}
+.st-prompt p{margin:0}
+.st-copy{position:absolute;top:10px;right:10px;min-height:36px;padding:6px 14px;background:var(--bg2);border:1px solid var(--ln);color:var(--tx);font-family:"Plus Jakarta Sans",sans-serif}
+.st-copy.ok{border-color:var(--ac2);color:var(--ac2)}
+
+/* ---------- phones ---------- */
+@media (max-width:640px){
+  .st-facts{grid-template-columns:1fr}
+  .st-fact{min-height:170px}
+  .st-bar{grid-template-columns:84px minmax(0,1fr) 28px;font-size:14px}
+  .st-rand-note{left:0;right:0}
+  .st-mis{grid-template-columns:1fr}
+  .st-prompt{padding-right:18px;padding-bottom:58px}.st-copy{top:auto;bottom:12px}
+  /* the tree turns sideways: trunk on top, each branch a row with its leaves */
+  .st-tree{padding:18px}
+  .st-stage{display:flex;flex-direction:column-reverse}
+  .st-trunk{margin:0 0 18px}.st-trunk::before{top:auto;bottom:-20px;width:4px;height:20px;left:22px;translate:0;border-radius:0}
+  .st-boughs{grid-template-columns:1fr;gap:12px;padding:0 0 0 22px}
+  .st-boughs::after{left:22px;right:auto;top:-18px;bottom:22px;width:4px;height:auto}
+  .st-bough{flex-direction:row;align-items:center;flex-wrap:wrap;padding-left:20px;gap:8px}
+  .st-bough::after{position:absolute;left:0;top:50%;width:18px;height:4px;margin:-2px 0 0;border-radius:0 4px 4px 0}
+  .st-bough .st-branch{order:-1;flex:none;min-width:84px;text-align:center}
+  .st-leaves{display:flex;flex-wrap:wrap;gap:6px}
+  .st-tree.fall .st-leaves li{translate:calc((var(--j) - 1) * 12px) 120px}
+}
+
+/* fewer moves: same information, no flips, no falling, no blur */
+@media (prefers-reduced-motion:reduce){
+  .st *,.st *::before,.st *::after{transition-duration:.01ms!important;transition-delay:0s!important}
+  .st-fact[aria-pressed="true"] .st-f-front{rotate:none;opacity:0}
+  .st-fact[aria-pressed="true"] .st-f-back{rotate:none}
+  .st-f-back{rotate:none;opacity:0}.st-fact[aria-pressed="true"] .st-f-back{opacity:1}
+  .st-tree.fall .st-leaves li{translate:none;rotate:none}
+  .st-fog-card p{filter:none}
+}
+
+/* Musk story: a short timeline with one big number */
+.st-story{margin:26px 0;padding:22px 22px 18px;border-radius:20px;background:var(--bg2);border:1px solid var(--ln)}
+.st-story ol{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:16px}
+.st-story ol::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--ln)}
+.st-story li{position:relative}
+.st-story li::before{content:"";position:absolute;left:-25px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg2);border:3px solid var(--ac)}
+.st-story li small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.st-story li p{margin:2px 0 0}
+.st-story .st-big{display:flex;align-items:baseline;gap:12px;margin:2px 0 4px}
+.st-story .st-big b{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--ac);font-variant-numeric:tabular-nums}
+.st-story figcaption{margin-top:14px;color:var(--mu);font-size:14px}
+.st-note{font-size:14.5px;color:var(--mu);border-left:3px solid var(--ln);padding-left:12px}
