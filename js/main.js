@@ -361,7 +361,8 @@ function draw() {
    N2 a red circle grows from the middle of the screen and fills the "My day job" section
    N6 big word rows in that section slide against each other as you scroll
    N3 projects page (computers): the cards ride sideways while you scroll down
-   N8 experience page: the big year rolls to the year of the story in the middle of the screen
+   N8 experience page: the big year rolls to the year of the story in the middle of the screen;
+      on computers the stories turn on a 3D wheel while the section stays pinned
    N5 the 4 numbers under "My day job" roll once like a car meter */
 const what = document.querySelector('.what'), wrows = [...document.querySelectorAll('.wrow')];
 function wipe() {
@@ -400,17 +401,43 @@ function ride() {
   pjBar.firstChild.style.width = p * 100 + '%';
 }
 
-const yyItems = document.querySelectorAll('.yy-it');
+const yy = document.querySelector('.yy'), yyItems = document.querySelectorAll('.yy-it');
+let yyPick = null, yyOn = null;
 if (yyItems.length) {
   const roll = document.querySelector('.yy-yr div'), now = document.querySelector('.yy-now');
-  const pick = it => {
+  const pick = yyPick = it => {
+    if (it === yyOn) return;
+    yyOn = it;
     yyItems.forEach(x => x.classList.toggle('on', x === it));
     roll.style.translate = '0 ' + (-it.dataset.y) + 'em';
     now.textContent = it.querySelector('time').textContent + ' · ' + it.dataset.t;
   };
   pick(yyItems[0]);
-  const yyIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && pick(e.target)), { rootMargin: '-45% 0px -50% 0px' });
+  const yyIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !yy.classList.contains('wheel') && pick(e.target)), { rootMargin: '-45% 0px -50% 0px' });
   yyItems.forEach(x => yyIO.observe(x));
+  yy.style.setProperty('--n', yyItems.length - 1);
+  const fit = () => {
+    yy.classList.toggle('wheel', !calm && innerWidth > 900 && innerHeight > 520);
+    yyItems.forEach(x => x.style.cssText = '');
+  };
+  fit(); addEventListener('resize', fit);
+}
+function wheel() {
+  if (!yy || !yy.classList.contains('wheel')) return;
+  const r = yy.getBoundingClientRect();
+  if (r.bottom < -200 || r.top > innerHeight + 200) return;
+  const last = yyItems.length - 1, p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  const raw = p * last, k = Math.floor(raw), t = raw - k;
+  const at = k + t * t * t * (t * (t * 6 - 15) + 10);   // lingers on each story, then rolls to the next
+  yyItems.forEach((x, i) => {
+    const d = i - at, far = Math.abs(d);
+    x.style.visibility = far > 3.4 ? 'hidden' : '';
+    if (far > 3.4) return;
+    x.style.opacity = Math.max(0, far < 1 ? 1 - far * .68 : .32 - (far - 1) * .135);
+    x.style.transform = far < .004 ? 'translateY(-50%)' : 'translateY(-50%) translateZ(-400px) rotateX(' + (-d * 23) + 'deg) translateZ(400px)';
+  });
+  yy.style.setProperty('--p', p);
+  yyPick(yyItems[Math.round(at)]);
 }
 
 if (!calm) document.querySelectorAll('.disc [data-count]').forEach(b => {
@@ -426,7 +453,7 @@ let ticking = false;
 function onScroll() {
   if (ticking) return;
   ticking = true;
-  requestAnimationFrame(() => { slide(); light(); fillLines(); draw(); footerLift(); wipe(); ride(); topbar(); ticking = false; });   // topbar only writes, so it goes last
+  requestAnimationFrame(() => { slide(); light(); fillLines(); draw(); footerLift(); wipe(); ride(); wheel(); topbar(); ticking = false; });   // topbar only writes, so it goes last
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
