@@ -5,16 +5,17 @@
 <!-- Copy of blog.html: the blog/ folder holds the collab post, so /blog may open this folder. Keep the two files the same (cp blog.html blog/index.html, then re-add this base line). -->
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supply Chain &amp; AI Blog, Plain-English Guides · Abdullah Al Fahad</title>
-<meta name="description" content="Weekly plain-English guides on supply chain in Bangladesh, imports, S&amp;OP and using AI tools at work. By a working Supply Chain Executive.">
+<title>Supply Chain &amp; AI Blog in Plain English · Abdullah Al Fahad</title>
+<meta name="description" content="Weekly plain-English guides on supply chain in Bangladesh, imports, LCs, S&amp;OP and using AI tools at work. Written by a Supply Chain Executive in Dhaka.">
 <meta name="theme-color" content="#141414">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Supply Chain &amp; AI Blog, Plain-English Guides · Abdullah Al Fahad">
-<meta property="og:description" content="Weekly plain-English guides on supply chain in Bangladesh, imports, S&amp;OP and using AI tools at work. By a working Supply Chain Executive.">
+<meta property="og:title" content="Supply Chain &amp; AI Blog in Plain English · Abdullah Al Fahad">
+<meta property="og:description" content="Weekly plain-English guides on supply chain in Bangladesh, imports, LCs, S&amp;OP and using AI tools at work. Written by a Supply Chain Executive in Dhaka.">
 <meta property="og:image" content="https://abdullahalfahad.me/images/og/og-blog.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Abdullah Al Fahad">
 <link rel="canonical" href="https://abdullahalfahad.me/blog">
+<link rel="alternate" type="application/rss+xml" title="Abdullah Al Fahad: supply chain and AI blog" href="https://abdullahalfahad.me/feed.xml">
 <meta property="og:url" content="https://abdullahalfahad.me/blog">
 <meta property="og:site_name" content="Abdullah Al Fahad">
 <meta property="og:locale" content="en_US">
@@ -37,16 +38,16 @@
 {
  "@context": "https://schema.org",
  "@graph": [
-  {"@type": "ItemList", "@id": "https://abdullahalfahad.me/blog#posts", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://abdullahalfahad.me/blog/semantic-tree-method", "name": "The Semantic Tree Method: learn anything trunk first"}, {"@type": "ListItem", "position": 2, "url": "https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain", "name": "The morning after a viral campaign"}, {"@type": "ListItem", "position": 3, "url": "https://abdullahalfahad.me/blog/claude-code-theme", "name": "How to change your Claude Code theme"}, {"@type": "ListItem", "position": 4, "url": "https://abdullahalfahad.me/blog/n8n-hermes-openclaw", "name": "n8n vs Hermes vs OpenClaw: which is best for beginners?"}, {"@type": "ListItem", "position": 5, "url": "https://abdullahalfahad.me/blog/import-101", "name": "Import 101: from first email to factory floor"}, {"@type": "ListItem", "position": 6, "url": "https://abdullahalfahad.me/blog/vibe-coding-money", "name": "Will vibe coding make you money?"}, {"@type": "ListItem", "position": 7, "url": "https://abdullahalfahad.me/blog/portfolio-with-claude-code", "name": "Do you still need a portfolio in the AI era?"}]},
+  {"@type": "ItemList", "@id": "https://abdullahalfahad.me/blog#posts", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://abdullahalfahad.me/blog/semantic-tree-method", "name": "The Semantic Tree Method: learn anything trunk first"}, {"@type": "ListItem", "position": 2, "url": "https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain", "name": "The morning after a viral campaign"}, {"@type": "ListItem", "position": 3, "url": "https://abdullahalfahad.me/blog/claude-code-theme", "name": "How to change your Claude Code theme"}, {"@type": "ListItem", "position": 4, "url": "https://abdullahalfahad.me/blog/n8n-hermes-openclaw", "name": "n8n vs Hermes vs OpenClaw: which is best for beginners?"}, {"@type": "ListItem", "position": 5, "url": "https://abdullahalfahad.me/blog/import-101", "name": "Import 101: the import process in Bangladesh, step by step"}, {"@type": "ListItem", "position": 6, "url": "https://abdullahalfahad.me/blog/vibe-coding-money", "name": "Will vibe coding make you money?"}, {"@type": "ListItem", "position": 7, "url": "https://abdullahalfahad.me/blog/portfolio-with-claude-code", "name": "Do you still need a portfolio in the AI era?"}]},
   {
    "@type": "CollectionPage",
    "@id": "https://abdullahalfahad.me/blog#webpage",
    "url": "https://abdullahalfahad.me/blog",
-   "name": "Supply Chain & AI Blog, Plain-English Guides · Abdullah Al Fahad",
-   "description": "Weekly plain-English guides on supply chain in Bangladesh, imports, S&OP and using AI tools at work. By a working Supply Chain Executive.",
+   "name": "Supply Chain & AI Blog in Plain English · Abdullah Al Fahad",
+   "description": "Weekly plain-English guides on supply chain in Bangladesh, imports, LCs, S&OP and using AI tools at work. Written by a Supply Chain Executive in Dhaka.",
    "inLanguage": "en",
    "isPartOf": {"@type": "WebSite", "@id": "https://abdullahalfahad.me/#website", "name": "Abdullah Al Fahad", "url": "https://abdullahalfahad.me/"},
-   "dateModified": "2026-12-06T10:00:00+06:00",
+   "dateModified": "2026-12-18T10:00:00+06:00",
    "about": {"@type": "Person", "@id": "https://abdullahalfahad.me/#person", "name": "Abdullah Al Fahad", "url": "https://abdullahalfahad.me/"}
   },
   {
@@ -111,13 +112,21 @@
 
 <!-- Post cards: made from the list in js/posts.js (js part 9b) -->
 <section class="blog-sec">
-  <div class="blog-grid" id="blog-list"></div>
+  <div class="blog-grid" id="blog-list">
+    <a class="bpost reveal" href="blog/semantic-tree-method"><h2>The Semantic Tree Method: learn anything trunk first</h2><p>Trunk, then branches, then leaves. Four facts and a tree you can grow yourself.</p></a>
+    <a class="bpost reveal" href="blog/viral-campaign-empty-shelves-supply-chain"><h2>The morning after a viral campaign</h2><p>Marketing gets the screenshot. Supply chain gets the phone call. Co-written with Fardin Raafi.</p></a>
+    <a class="bpost reveal" href="blog/claude-code-theme"><h2>How to change your Claude Code theme</h2><p>Three easy ways, with prompts to copy. No coding.</p></a>
+    <a class="bpost reveal" href="blog/n8n-hermes-openclaw"><h2>n8n vs Hermes vs OpenClaw: which is best for beginners?</h2><p>A conveyor belt, a trainee and a dispatcher: pick the one your job needs.</p></a>
+    <a class="bpost reveal" href="blog/import-101"><h2>Import 101: the import process in Bangladesh, step by step</h2><p>LC or contract, a document checklist, customs, and how long each stage takes.</p></a>
+    <a class="bpost reveal" href="blog/vibe-coding-money"><h2>Will vibe coding make you money?</h2><p>Not the way you think. What you know × AI building = value.</p></a>
+    <a class="bpost reveal" href="blog/portfolio-with-claude-code"><h2>Do you still need a portfolio in the AI era?</h2><p>How I built mine with Claude Code: $15 and one week.</p></a>
+  </div>
 
 <!-- Start here: real links Google can follow (the cards above are drawn by js/posts.js) -->
 <section class="start-here reveal" aria-labelledby="start-h">
   <h2 id="start-h">New here? Start with these</h2>
   <ol>
-    <li><a href="blog/import-101">Import 101: the import process step by step</a></li>
+    <li><a href="blog/import-101">Import 101: the import process in Bangladesh, step by step</a></li>
     <li><a href="blog/viral-campaign-empty-shelves-supply-chain">Stockout after a viral campaign: what supply chain sees</a></li>
     <li><a href="blog/portfolio-with-claude-code">How I built my portfolio with Claude Code</a></li>
   </ol>
@@ -163,7 +172,7 @@
       <div class="ft-icons">
         <a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path pathLength="1" d="M8 11v5"/><path pathLength="1" d="M8 8v.01"/><path pathLength="1" d="M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg></a>
         <a href="https://www.instagram.com/abirfahad_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path pathLength="1" d="M17.5 6.5v.01"/></svg></a>
-        <a href="https://www.facebook.com/AbdullahAlFahad03" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+        <a href="https://www.facebook.com/abdullahalfahad0110" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
         <a href="https://github.com/AbirFahad" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path pathLength="1" d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
         <a href="mailto:abirfahad2003@gmail.com" aria-label="Email (Gmail)" title="Email me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M22 6 12 13 2 6"/></svg></a>
       </div>
@@ -174,7 +183,7 @@
   </div>
   <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
 </footer>
-<script src="js/posts.js?v=61"></script>
+<script src="js/posts.js?v=62"></script>
 <script src="js/vendor/lenis.min.js?v=1.3.30"></script>
 <script src="js/main.js?v=86"></script>
 </body>

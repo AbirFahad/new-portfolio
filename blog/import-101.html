@@ -5,12 +5,12 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Import 101: The Import Process Step by Step</title>
-<meta name="description" content="The import process step by step, from first email to delivery: supplier, proforma invoice, LC, shipment, bank documents and customs. A beginner’s guide.">
+<title>Import Process in Bangladesh: LC to Customs, Step by Step</title>
+<meta name="description" content="How to import into Bangladesh, step by step: the LC or sales contract, a document checklist, customs clearance and how long each stage takes.">
 <meta name="theme-color" content="#141414">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Import 101: The Import Process Step by Step">
-<meta property="og:description" content="The import process step by step, from first email to delivery: supplier, proforma invoice, LC, shipment, bank documents and customs. A beginner’s guide.">
+<meta property="og:title" content="Import Process in Bangladesh: LC to Customs, Step by Step">
+<meta property="og:description" content="How to import into Bangladesh, step by step: the LC or sales contract, a document checklist, customs clearance and how long each stage takes.">
 <meta property="og:image" content="https://abdullahalfahad.me/img/posts/import-101-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Abdullah Al Fahad">
 <meta property="article:published_time" content="2026-12-05T10:00:00+06:00">
-<meta property="article:modified_time" content="2026-12-05T10:00:00+06:00">
+<meta property="article:modified_time" content="2026-12-18T10:00:00+06:00">
 <meta property="article:author" content="https://abdullahalfahad.me/">
 <meta property="article:section" content="Supply chain">
 <meta property="article:tag" content="Import">
@@ -29,6 +29,7 @@
 <meta property="article:tag" content="Supply chain">
 <meta property="article:tag" content="Bangladesh">
 <link rel="canonical" href="https://abdullahalfahad.me/blog/import-101">
+<link rel="alternate" type="application/rss+xml" title="Abdullah Al Fahad: supply chain and AI blog" href="https://abdullahalfahad.me/feed.xml">
 <!-- the opening counter shows once per visit -->
 <script>try{sessionStorage.seen&&document.documentElement.classList.add("seen")}catch(e){}</script>
 <link rel="icon" href="../favicon.ico?v=2">
@@ -38,6 +39,20 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="../css/style.css?v=86">
+<!-- the two tables in this post: rows with lines on computers, stacked cards on phones -->
+<style>
+.im-t{width:100%;margin:18px 0;border-collapse:collapse;font-size:16px;line-height:1.5}
+.im-t th,.im-t td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}
+.im-t thead th{color:var(--mu);font-size:13px}
+.im-t tbody th{width:30%;font-weight:700}
+@media (max-width:600px){
+  .im-t,.im-t tbody,.im-t tr,.im-t th,.im-t td{display:block}
+  .im-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .im-t tr{margin:0 0 12px;padding:14px 16px;border:1px solid var(--ln);border-radius:14px;background:var(--bg2)}
+  .im-t tbody th,.im-t td{width:auto;padding:2px 0;border:0}
+  .im-t td::before{content:attr(data-l) ": ";color:var(--mu)}
+}
+</style>
 <!-- Facts about this post for search engines and AI answers -->
 <script type="application/ld+json">
 {
@@ -46,8 +61,8 @@
   {
    "@type": "BlogPosting",
    "@id": "https://abdullahalfahad.me/blog/import-101#post",
-   "headline": "Import 101: The Import Process Step by Step",
-   "description": "The import process step by step, from first email to delivery: supplier, proforma invoice, LC, shipment, bank documents and customs. A beginner’s guide.",
+   "headline": "Import Process in Bangladesh: LC to Customs, Step by Step",
+   "description": "How to import into Bangladesh, step by step: the LC or sales contract, a document checklist, customs clearance and how long each stage takes.",
    "image": {
     "@type": "ImageObject",
     "url": "https://abdullahalfahad.me/img/posts/import-101-cover.jpg",
@@ -60,16 +75,16 @@
     "@id": "https://abdullahalfahad.me/blog/import-101"
    },
    "datePublished": "2026-12-05T10:00:00+06:00",
-   "dateModified": "2026-12-05T10:00:00+06:00",
+   "dateModified": "2026-12-18T10:00:00+06:00",
    "inLanguage": "en",
    "articleSection": "Supply chain",
-   "wordCount": 1162,
-   "timeRequired": "PT6M",
+   "wordCount": 1815,
+   "timeRequired": "PT9M",
    "keywords": [
-    "import process",
-    "import procedure Bangladesh",
-    "letter of credit",
-    "LCA form",
+    "import process in Bangladesh",
+    "import documents Bangladesh",
+    "letter of credit (LC)",
+    "Import Policy Order 2026-2029",
     "Incoterms FOB CFR EXW",
     "bill of entry",
     "C&F agent"
@@ -101,7 +116,9 @@
     "https://library.iccwbo.org/content/tfb/RULES/tfb-ucp600-rules.htm",
     "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
     "https://www.trade.gov/country-commercial-guides/bangladesh-import-requirements-and-documentation",
-    "https://bangladeshtradeportal.gov.bd/kcfinder/upload/files/Import%20Procedure.pdf",
+    "https://www.taxvatpoint.com/bangladesh-import-policy-2026-29-chapter-2/",
+    "https://nbr.gov.bd/uploads/acts/Customs_Act_23_English.pdf",
+    "http://brcp-1.gov.bd/wp-content/uploads/2022/11/Final_Report_Study_1_26_10_2022.pdf",
     "https://bangladeshcustoms.gov.bd/procedures/agroProducts_plant/123"
    ]
   },
@@ -109,6 +126,22 @@
    "@type": "FAQPage",
    "@id": "https://abdullahalfahad.me/blog/import-101#faq",
    "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What documents do you need to import into Bangladesh?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A renewed IRC, a proforma invoice or signed contract, the LC application form, an insurance cover note, the commercial invoice, packing list, Bill of Lading or airway bill, certificate of origin and the Bill of Entry. Some goods need extra permits."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you import into Bangladesh without an LC?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Under the Import Policy Order 2026–2029, industrial and commercial importers can also import on a signed sales or purchase contract, without opening an LC. Ask your bank which route it accepts for your goods."
+     }
+    },
     {
      "@type": "Question",
      "name": "What is a Letter of Credit (LC)?",
@@ -122,7 +155,7 @@
      "name": "What is an LCA form in Bangladesh?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The form an importer gives their bank to make an import payment, such as opening an LC. Banks ask for it on import transactions and check that the importer holds a valid IRC (import registration)."
+      "text": "The LC Authorisation form, which importers have given their bank to open an LC or make an import payment. The Import Policy Order 2026–2029 lists an LC application form in its document rules and doesn’t name the LCA form there, so ask your bank which one it needs."
      }
     },
     {
@@ -135,10 +168,10 @@
     },
     {
      "@type": "Question",
-     "name": "How long does an import take?",
+     "name": "How long does an import take in Bangladesh?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It depends on the supplier, the distance and the paperwork. In my experience, opening the LC takes about 1 to 3 working days after the proforma invoice arrives. Production and the voyage take the rest."
+      "text": "It depends on the supplier, the distance and the paperwork. In my experience, opening the LC takes about 1 to 3 working days after the proforma invoice arrives. Each bank then gets up to 5 banking days to check the papers. Production and the voyage take most of the rest."
      }
     }
    ]
@@ -146,7 +179,7 @@
   {
    "@type": "HowTo",
    "@id": "https://abdullahalfahad.me/blog/import-101#steps",
-   "name": "How an import works, step by step",
+   "name": "How the import process works in Bangladesh, step by step",
    "step": [
     {
      "@type": "HowToStep",
@@ -255,13 +288,13 @@
 <article class="article">
   <header class="phead">
     <span class="tag reveal">Supply chain</span>
-    <h1 class="ptitle art-title" data-split>Import 101: from first email to factory floor</h1>
-    <p class="art-meta reveal"><span>By Abdullah Al Fahad</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> <time datetime="2026-12-05">Dec 2026</time></span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path pathLength="1" d="M14 2v4a2 2 0 0 0 2 2h4"/><path pathLength="1" d="M8 13h8M8 17h8"/></svg> 6 min read</span></p>
+    <h1 class="ptitle art-title" data-split>Import 101: the import process in Bangladesh, step by step</h1>
+    <p class="art-meta reveal"><span>By Abdullah Al Fahad</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M16 2v4"/><path pathLength="1" d="M8 2v4"/><path pathLength="1" d="M3 10h18"/></svg> <time datetime="2026-12-18">Updated 18 Dec 2026</time></span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path pathLength="1" d="M14 2v4a2 2 0 0 0 2 2h4"/><path pathLength="1" d="M8 13h8M8 17h8"/></svg> 9 min read</span></p>
   </header>
   <img class="art-img reveal" src="img/posts/import-101-cover.webp" srcset="img/posts/import-101-cover-600.webp 600w, img/posts/import-101-cover.webp 1200w" sizes="(max-width:860px) 92vw, 820px" alt="Cover: Import 101, from first email to factory floor. Hand-drawn steps (first email and LC, the sea journey, factory floor; goods by sea, papers through banks) beside a photo of the author, with doodles of money, a ship, a factory, a bank, a truck, an anchor, a box, a stamped Letter of Credit and a container: two journeys, one finish line." width="1200" height="675" fetchpriority="high">
   <div class="art-body">
     <div class="tldr"><b>In short</b>
-      <p>Every import is two journeys at once. The goods travel by sea, and the papers travel through banks. The import only ends when both arrive and match. Here is the whole thing in 9 steps, from the first email to the factory floor.</p>
+      <p>To import into Bangladesh, you register as an importer, agree a price, open an LC (or sign a sales contract), ship, then clear customs. The goods travel by sea and the papers travel through banks, and both must arrive and match. Below: all 9 steps, a document checklist and how long each part takes.</p>
     </div>
 
     <p>Here&rsquo;s something most people don&rsquo;t know: the bank that pays for an import never sees the goods. Not a box, not a gram. Under the rules most Letters of Credit follow (<a href="https://library.iccwbo.org/content/tfb/RULES/tfb-ucp600-rules.htm" target="_blank" rel="noopener">the ICC&rsquo;s UCP 600</a>), banks deal only with documents.</p>
@@ -284,15 +317,15 @@
       <li><b>The C&amp;F agent.</b> A licensed agent who handles customs clearance for you.</li>
     </ul>
 
-    <h2>What do you need before your first import?</h2>
-    <p>In Bangladesh, a business needs a few registrations before it can import: a trade licence, a TIN for tax, a BIN for VAT, and an <b>IRC</b> (Import Registration Certificate). The IRC comes from the Office of the Chief Controller of Imports and Exports, according to the <a href="https://www.trade.gov/country-commercial-guides/bangladesh-import-requirements-and-documentation" target="_blank" rel="noopener">U.S. trade guide on Bangladesh</a>. Your bank will check for it before it opens an LC.</p>
+    <h2>What do you need before your first import in Bangladesh?</h2>
+    <p>In Bangladesh, a business needs a few registrations before it can import: a trade licence, a TIN for tax, a BIN for VAT, and an <b>IRC</b> (Import Registration Certificate). The IRC comes from the Office of the Chief Controller of Imports and Exports, according to the <a href="https://www.trade.gov/country-commercial-guides/bangladesh-import-requirements-and-documentation" target="_blank" rel="noopener">U.S. trade guide on Bangladesh</a>. The same guide says it generally takes about three working days once they have your application. Your bank will check for it before it opens an LC.</p>
 
-    <h2>How does an import work, step by step?</h2>
+    <h2>How does the import process work in Bangladesh, step by step?</h2>
     <ol class="art-steps">
       <li><b>The first email.</b> You send an RFQ (a request for quotation) to suppliers, compare offers, and agree on price, quantity, delivery date and the Incoterm.</li>
       <li><b>The proforma invoice (PI).</b> The supplier sends a written offer with every detail. Read it carefully: the LC will be built on it.</li>
       <li><b>Insurance cover note.</b> If you are buying FOB or CFR, the goods are your risk at sea, so you arrange the insurance and get a cover note.</li>
-      <li><b>Open the LC.</b> You give your bank an LCA form, the PI and your papers. Banks need the LCA form for import payments (<a href="https://bangladeshtradeportal.gov.bd/kcfinder/upload/files/Import%20Procedure.pdf" target="_blank" rel="noopener">Bangladesh Trade Portal</a>). Your bank then sends the LC to the supplier&rsquo;s bank. In my experience, this takes about 1 to 3 working days after the PI arrives.</li>
+      <li><b>Open the LC.</b> You give your bank the LC application form, the PI, the insurance cover note and your renewed IRC. Your bank then sends the LC to the supplier&rsquo;s bank. In my experience, this takes about 1 to 3 working days after the PI arrives.</li>
       <li><b>Production and shipment.</b> The supplier makes the goods, loads them on a ship and gets the Bill of Lading.</li>
       <li><b>Papers go bank to bank.</b> The supplier sends the commercial invoice, packing list, B/L and certificate of origin through the banks. Each bank gets up to 5 banking days to check them.</li>
       <li><b>Pay and collect the papers.</b> If the papers match the LC, you pay, and the bank gives you the endorsed documents you need to claim the goods.</li>
@@ -300,6 +333,42 @@
       <li><b>Factory floor.</b> Trucks bring the goods to your warehouse. They are checked, received into stock, and handed to production. Now the import is finished.</li>
     </ol>
     <blockquote>The goods can arrive first, but they can&rsquo;t leave the port without the papers.</blockquote>
+
+    <h2>Do you still need an LC to import into Bangladesh?</h2>
+    <p>Not always. An LC is still the classic route, and it&rsquo;s the one in the steps above. But the <a href="https://www.taxvatpoint.com/bangladesh-import-policy-2026-29-chapter-2/" target="_blank" rel="noopener">Import Policy Order 2026&ndash;2029</a>, published in August 2026, also lets industrial and commercial importers buy on a signed sales or purchase contract, without opening an LC. The old yearly value limit for commercial importers is gone.</p>
+    <p>What do you give up? The LC&rsquo;s safety net. With an LC, a bank promises to pay only against matching papers. With a contract, you and the supplier rely much more on each other. For a new supplier, I&rsquo;d still want the LC. Ask your bank which route it will accept for your goods.</p>
+
+    <h2 id="documents">Which documents do you need to import into Bangladesh?</h2>
+    <p>Here&rsquo;s a checklist you can save. It follows the <a href="https://www.taxvatpoint.com/bangladesh-import-policy-2026-29-chapter-2/" target="_blank" rel="noopener">Import Policy Order</a> and the papers <a href="https://bangladeshcustoms.gov.bd/procedures/agroProducts_plant/123" target="_blank" rel="noopener">Bangladesh Customs</a> asks for.</p>
+    <table class="im-t">
+      <thead><tr><th scope="col">Document</th><th scope="col">Who gives it</th><th scope="col">When you need it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">IRC, renewed for the year</th><td data-l="From">Chief Controller of Imports and Exports</td><td data-l="When">Before you go to the bank</td></tr>
+        <tr><th scope="row">Proforma invoice or signed contract</th><td data-l="From">The supplier</td><td data-l="When">To open the LC</td></tr>
+        <tr><th scope="row">LC application form</th><td data-l="From">You, on the bank&rsquo;s form</td><td data-l="When">To open the LC</td></tr>
+        <tr><th scope="row">Insurance cover note</th><td data-l="From">An insurance company</td><td data-l="When">To open the LC, and again at customs</td></tr>
+        <tr><th scope="row">Commercial invoice and packing list</th><td data-l="From">The supplier</td><td data-l="When">For payment and customs</td></tr>
+        <tr><th scope="row">Bill of Lading or airway bill</th><td data-l="From">The shipping line or airline</td><td data-l="When">For payment and to claim the goods</td></tr>
+        <tr><th scope="row">Certificate of origin</th><td data-l="From">An authority in the supplier&rsquo;s country</td><td data-l="When">At customs, and a must for lower duty under a trade deal</td></tr>
+        <tr><th scope="row">Bill of Entry</th><td data-l="From">Your C&amp;F agent files it</td><td data-l="When">At customs</td></tr>
+      </tbody>
+    </table>
+    <p>Some goods need more. Plants and plant products, for example, also need a phytosanitary certificate and an import permit. Check your product&rsquo;s HS code before you order, not when the ship is already here.</p>
+
+    <h2 id="timeline">How long does an import take in Bangladesh?</h2>
+    <p>There&rsquo;s no single number, because your supplier and the distance decide most of it. But some parts do have a known time:</p>
+    <table class="im-t">
+      <thead><tr><th scope="col">Stage</th><th scope="col">How long</th><th scope="col">Where the number comes from</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Getting the IRC (first time only)</th><td data-l="Time">About 3 working days after you apply</td><td data-l="Source"><a href="https://www.trade.gov/country-commercial-guides/bangladesh-import-requirements-and-documentation" target="_blank" rel="noopener">U.S. trade guide</a></td></tr>
+        <tr><th scope="row">Opening the LC</th><td data-l="Time">About 1 to 3 working days after the PI</td><td data-l="Source">My own experience</td></tr>
+        <tr><th scope="row">Production and the voyage</th><td data-l="Time">Different every time. Ask for both dates in writing</td><td data-l="Source">Your supplier</td></tr>
+        <tr><th scope="row">Bank check of the papers</th><td data-l="Time">Up to 5 banking days for each bank</td><td data-l="Source"><a href="https://library.iccwbo.org/content/tfb/RULES/tfb-ucp600-rules.htm" target="_blank" rel="noopener">UCP 600</a></td></tr>
+        <tr><th scope="row">Filing the Bill of Entry</th><td data-l="Time">Within 5 working days of unloading. You can also file up to 30 days before the ship arrives</td><td data-l="Source"><a href="https://nbr.gov.bd/uploads/acts/Customs_Act_23_English.pdf" target="_blank" rel="noopener">Customs Act 2023, section 84</a></td></tr>
+        <tr><th scope="row">Customs clearance</th><td data-l="Time">Half within 72 hours, the slowest 12% in 150 to 275 hours</td><td data-l="Source">2021 press figures in a <a href="http://brcp-1.gov.bd/wp-content/uploads/2022/11/Final_Report_Study_1_26_10_2022.pdf" target="_blank" rel="noopener">Ministry of Commerce study</a></td></tr>
+      </tbody>
+    </table>
+    <p>The clearance figures are a few years old, so use them as a rough guide. The easiest days to save are at the end: get the papers to your C&amp;F agent early, and file before the ship lands.</p>
 
     <h2>What do FOB, CFR and EXW mean?</h2>
     <p>These are <a href="https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/" target="_blank" rel="noopener">Incoterms</a>, short codes from the ICC that say who pays for each part of the trip and where the risk moves from the seller to you. There are 11 of them. These are the three I meet most often at work:</p>
@@ -323,10 +392,12 @@
 
     <h2>Quick answers</h2>
     <div class="faq">
+      <details><summary>What documents do you need to import into Bangladesh?</summary><p>A renewed IRC, a proforma invoice or signed contract, the LC application form, an insurance cover note, the commercial invoice, packing list, Bill of Lading or airway bill, certificate of origin and the Bill of Entry. Some goods need extra permits.</p></details>
+      <details><summary>Can you import into Bangladesh without an LC?</summary><p>Yes. Under the Import Policy Order 2026–2029, industrial and commercial importers can also import on a signed sales or purchase contract, without opening an LC. Ask your bank which route it accepts for your goods.</p></details>
       <details><summary>What is a Letter of Credit (LC)?</summary><p>A bank’s promise to pay the supplier, as long as the supplier presents documents that match the LC’s terms. The banks check the papers, never the goods themselves.</p></details>
-      <details><summary>What is an LCA form in Bangladesh?</summary><p>The form an importer gives their bank to make an import payment, such as opening an LC. Banks ask for it on import transactions and check that the importer holds a valid IRC (import registration).</p></details>
+      <details><summary>What is an LCA form in Bangladesh?</summary><p>The LC Authorisation form, which importers have given their bank to open an LC or make an import payment. The Import Policy Order 2026–2029 lists an LC application form in its document rules and doesn’t name the LCA form there, so ask your bank which one it needs.</p></details>
       <details><summary>What does a C&amp;F agent do?</summary><p>A customs-licensed agent who clears your goods for you. They file the Bill of Entry in the ASYCUDA World system, hand in the supporting papers, and help get duty paid and the goods released.</p></details>
-      <details><summary>How long does an import take?</summary><p>It depends on the supplier, the distance and the paperwork. In my experience, opening the LC takes about 1 to 3 working days after the proforma invoice arrives. Production and the voyage take the rest.</p></details>
+      <details><summary>How long does an import take in Bangladesh?</summary><p>It depends on the supplier, the distance and the paperwork. In my experience, opening the LC takes about 1 to 3 working days after the proforma invoice arrives. Each bank then gets up to 5 banking days to check the papers. Production and the voyage take most of the rest.</p></details>
     </div>
 
     <h2>The bottom line</h2>
@@ -401,7 +472,7 @@
       <div class="ft-icons">
         <a href="https://www.linkedin.com/in/abdullah-al-fahad1" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path pathLength="1" d="M8 11v5"/><path pathLength="1" d="M8 8v.01"/><path pathLength="1" d="M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg></a>
         <a href="https://www.instagram.com/abirfahad_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path pathLength="1" d="M17.5 6.5v.01"/></svg></a>
-        <a href="https://www.facebook.com/AbdullahAlFahad03" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+        <a href="https://www.facebook.com/abdullahalfahad0110" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
         <a href="https://github.com/AbirFahad" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path pathLength="1" d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
         <a href="mailto:abirfahad2003@gmail.com" aria-label="Email (Gmail)" title="Email me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M22 6 12 13 2 6"/></svg></a>
       </div>
@@ -412,7 +483,7 @@
   </div>
   <p class="copy">© 2026 Abdullah Al Fahad. All rights reserved.</p>
 </footer>
-<script src="../js/posts.js?v=61"></script>
+<script src="../js/posts.js?v=62"></script>
 <script src="../js/vendor/lenis.min.js?v=1.3.30"></script>
 <script src="../js/main.js?v=86"></script>
 </body>

@@ -9,7 +9,7 @@
 - To ask for one: https://abdullahalfahad.me/contact
 
 ## About
-- Current role: Executive, Supply Chain at Rani Food Industries Ltd. (Oct 2026 – present), promoted from Management Trainee Officer (Apr 2026 – Oct 2026).
+- Current role: Supply Chain Executive at Rani Food Industries Ltd. (Oct 2026 – present), promoted from Management Trainee Officer (Apr 2026 – Oct 2026).
 - Before that: ISD Operations Intern at Pathao Ltd. (Dec 2025 – Apr 2026). Led a hub QR scan project across 6 hubs that lifted the scan rate from about 15% to 43%.
 - Education: Post Graduate Diploma in Supply Chain Management, ISCEA Bangladesh (passed 2026; 70% scholarship from the ISCEA Global Case Competition 2025). BBA in Marketing, Bangladesh University of Business and Technology (BUBT), 2022 – 2026.
 - Works on: S&OP, demand planning, raw material and packaging planning, imports (LC, Incoterms, B/L), suppliers (RFQs, PIs, POs), Excel, Power BI, ERP.
@@ -28,8 +28,8 @@
 - [How to change your Claude Code theme](https://abdullahalfahad.me/blog/claude-code-theme): /theme in the terminal, Settings > Appearance for light or dark in the desktop app, or a theme mod Claude builds from a description; copy-paste prompts, the official theme-examples pack, and fixes when a theme does not show
 - [The Semantic Tree Method: learn anything trunk first](https://abdullahalfahad.me/blog/semantic-tree-method): learn a subject's core idea (trunk) first, then its main parts (branches), then details (leaves); how Elon Musk used it to learn rocket science in 2001 (raw materials were about 2% of a rocket's price), the research behind it (Bransford & Johnson 1972, Chase & Simon 1973), four steps, a cooking example (salt, fat, acid, heat) and an AI prompt
 - [n8n vs Hermes vs OpenClaw: which is best for beginners?](https://abdullahalfahad.me/blog/n8n-hermes-openclaw): n8n runs fixed workflow steps every time, Hermes Agent (Nous Research) learns skills and remembers your work, OpenClaw puts one assistant in your chat apps through a Gateway; which a beginner should start with, using them together, and what they cost to run
-- [The morning after a viral campaign: what supply chain sees](https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain): a viral reel takes a small Dhaka cold coffee brand (Brewly, fictional) from 300 to 8,000 orders a day against 500 bottles of capacity; why MOQ, import lead times, short quotation windows and the cold chain stop you from "just making more", and 5 fixes (campaigns on the S&OP table, early material orders, MOQ and lead-time checks, a plan B supplier, selling only what you can deliver). Part 2 of a collab with marketer Fardin Raafi, whose marketing side is at https://fardinraafi.com/blog/viral-campaign-empty-shelves-marketing
-- [Import 101: from first email to factory floor](https://abdullahalfahad.me/blog/import-101): a beginner's guide to how an import works in Bangladesh, from RFQ and proforma invoice to LC, shipping documents, customs (Bill of Entry, C&F agent) and delivery; FOB, CFR and EXW explained
+- [The morning after a viral campaign: what supply chain sees](https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain): what a stockout is, and how a viral reel takes a small Dhaka cold coffee brand (Brewly, fictional) from 300 to 8,000 orders a day against 500 bottles of capacity; why MOQ, import lead times, short quotation windows and the cold chain stop you from "just making more", and 5 fixes (campaigns on the S&OP table, early material orders, MOQ and lead-time checks, a plan B supplier, selling only what you can deliver). Part 2 of a collab with marketer Fardin Raafi, whose marketing side is at https://fardinraafi.com/blog/viral-campaign-empty-shelves-marketing
+- [Import 101: the import process in Bangladesh, step by step](https://abdullahalfahad.me/blog/import-101): a beginner's guide to how an import works in Bangladesh, from RFQ and proforma invoice to LC, shipping documents, customs (Bill of Entry, C&F agent) and delivery; importing on a sales contract instead of an LC under the Import Policy Order 2026-2029; a document checklist; how long each stage takes; FOB, CFR and EXW explained
 - [Will vibe coding make you money?](https://abdullahalfahad.me/blog/vibe-coding-money): why vibe coding alone rarely pays, the "what you know x AI building" formula, a 4-step money ladder, and my honest numbers
 - [Do you still need a portfolio in the AI era?](https://abdullahalfahad.me/blog/portfolio-with-claude-code): how I built my portfolio with Claude Code, free GitHub Pages hosting and my own domain ($15, one week)
 - [Gallery](https://abdullahalfahad.me/gallery): photos from factory visits, events and work
@@ -38,4 +38,5 @@
 ## Contact
 - Email: abirfahad2003@gmail.com or info@abdullahalfahad.me
 - LinkedIn: https://www.linkedin.com/in/abdullah-al-fahad1
+- Facebook page (services and supply chain posts): https://www.facebook.com/abdullahalfahad0110
 - GitHub: https://github.com/AbirFahad

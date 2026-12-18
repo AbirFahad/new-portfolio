@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Abdullah Al Fahad: supply chain and AI blog</title>
+  <link>https://abdullahalfahad.me/blog</link>
+  <atom:link href="https://abdullahalfahad.me/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Plain-English guides on supply chain in Bangladesh, imports, S&amp;OP and using AI tools at work.</description>
+  <language>en</language>
+  <item>
+    <title>The Semantic Tree Method: learn anything trunk first</title>
+    <link>https://abdullahalfahad.me/blog/semantic-tree-method</link>
+    <guid>https://abdullahalfahad.me/blog/semantic-tree-method</guid>
+    <category>Learning</category>
+    <pubDate>Wed, 16 Dec 2026 10:00:00 +0600</pubDate>
+    <description>Learn the Semantic Tree Method Elon Musk used to learn rocket science: trunk first, then branches, then leaves. The science, his story and 4 steps.</description>
+  </item>
+  <item>
+    <title>The morning after a viral campaign</title>
+    <link>https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain</link>
+    <guid>https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain</guid>
+    <category>Supply chain</category>
+    <pubDate>Fri, 11 Dec 2026 10:00:00 +0600</pubDate>
+    <description>A viral reel brings 8,000 orders to a brand that bottles 500 a day. Why a marketing campaign ends in a stockout, and 5 fixes that keep shelves full.</description>
+  </item>
+  <item>
+    <title>How to change your Claude Code theme</title>
+    <link>https://abdullahalfahad.me/blog/claude-code-theme</link>
+    <guid>https://abdullahalfahad.me/blog/claude-code-theme</guid>
+    <category>AI &amp; tools</category>
+    <pubDate>Mon, 07 Dec 2026 10:00:00 +0600</pubDate>
+    <description>To change your Claude Code theme, type /theme in the terminal. In the desktop app, pick light or dark in Settings, or ask Claude to build your own look.</description>
+  </item>
+  <item>
+    <title>n8n vs Hermes vs OpenClaw: which is best for beginners?</title>
+    <link>https://abdullahalfahad.me/blog/n8n-hermes-openclaw</link>
+    <guid>https://abdullahalfahad.me/blog/n8n-hermes-openclaw</guid>
+    <category>AI &amp; tools</category>
+    <pubDate>Sat, 05 Dec 2026 10:00:00 +0600</pubDate>
+    <description>n8n runs the same steps every time, Hermes learns your work, and OpenClaw lives in your chat apps. Which should a beginner start with, and why.</description>
+  </item>
+  <item>
+    <title>Import 101: the import process in Bangladesh, step by step</title>
+    <link>https://abdullahalfahad.me/blog/import-101</link>
+    <guid>https://abdullahalfahad.me/blog/import-101</guid>
+    <category>Supply chain</category>
+    <pubDate>Sat, 05 Dec 2026 10:00:00 +0600</pubDate>
+    <description>How to import into Bangladesh, step by step: the LC or sales contract, a document checklist, customs clearance and how long each stage takes.</description>
+  </item>
+  <item>
+    <title>Will vibe coding make you money?</title>
+    <link>https://abdullahalfahad.me/blog/vibe-coding-money</link>
+    <guid>https://abdullahalfahad.me/blog/vibe-coding-money</guid>
+    <category>AI &amp; tools</category>
+    <pubDate>Sat, 05 Dec 2026 10:00:00 +0600</pubDate>
+    <description>Vibe coding alone won’t pay you, because anyone can build the same app. What pays is pairing it with a field you know. My honest take and real numbers.</description>
+  </item>
+  <item>
+    <title>Do you still need a portfolio in the AI era?</title>
+    <link>https://abdullahalfahad.me/blog/portfolio-with-claude-code</link>
+    <guid>https://abdullahalfahad.me/blog/portfolio-with-claude-code</guid>
+    <category>AI &amp; tools</category>
+    <pubDate>Fri, 04 Dec 2026 10:00:00 +0600</pubDate>
+    <description>AI can write anyone&#x27;s CV, so proof stands out. How I built my portfolio by talking to Claude Code: no WordPress, free GitHub Pages hosting, $15 and one week.</description>
+  </item>
+</channel>
+</rss>
